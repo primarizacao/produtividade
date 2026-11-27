@@ -6379,6 +6379,20 @@ function painelCardBind(){
   var sy = document.getElementById("nmSync"); if (sy) sy.onclick = function(){ go(); };
   var sa = document.getElementById("nmSair"); if (sa) sa.onclick = function(){ try { localStorage.removeItem("painelRT"); } catch(e){} A.toast("Desconectado do Painel (a lista atual continua salva).", "ok"); renderCurrentPage(); };
 }
+/* acha o colaborador oficial pelo que foi digitado: nome exato, trecho do nome ou todas as palavras (em qualquer ordem) */
+function acharOficial(txt){
+  var STOPN = { DA:1, DE:1, DO:1, DAS:1, DOS:1, E:1 };
+  var v = A.normKey(txt); if (!v) return { achou:null, cands:[] };
+  var idx = {}; var base = A.painelIdx(); Object.keys(base).forEach(function(k){ idx[k] = base[k]; });
+  if (!Object.keys(idx).length){ pdaOficiais().forEach(function(n){ idx[A.normKey(n)] = n; }); }
+  var ks = Object.keys(idx);
+  if (idx[v]) return { achou:idx[v], cands:[idx[v]] };
+  var sub = ks.filter(function(k){ return k.indexOf(v)!==-1; });
+  var tk = v.split(" ").filter(function(t){ return t && !STOPN[t]; });
+  var todas = tk.length ? ks.filter(function(k){ var kt = k.split(" "); return tk.every(function(t){ return kt.indexOf(t)!==-1; }); }) : [];
+  var cands = sub.length ? sub : todas;
+  return { achou: cands.length===1 ? idx[cands[0]] : null, cands: cands.map(function(k){ return idx[k]; }) };
+}
 function renderNomes(){
   var el = document.getElementById("page-nomes");
   var p = A.painelCfg(), ativo = A.painelAtivo(), conf = nomesConferencia();
@@ -6395,7 +6409,7 @@ function renderNomes(){
     + '<div class="nm2-intro"><b>Para que serve:</b> os nomes das planilhas nem sempre batem com o cadastro do Painel (acento, apelido, PDA emprestado). Resolva aqui uma vez — a escolha fica salva para as próximas importações.</div>'
     + '<div class="nm2-steps">'
       + passo("conferir", "1", "Conferir nomes", "nomes da planilha que não bateram com o Painel", fmtInt(pendN.length), pendN.length ? "warn" : "ok")
-      + passo("pda", "2", "Ligar OS de PDA", "OS feitas com aparelho genérico: diga quem fez", fmtInt(pend), pend ? "warn" : "ok")
+      + passo("pda", "2", "Ligar OS uma a uma", "OS de PDA ou de nome que não bate: diga quem fez", fmtInt(pend), pend ? "warn" : "ok")
       + passo("todos", "3", "Todos os nomes", "ver e desfazer o que já foi decidido", fmtInt(conf.length), "")
     + '</div>'
     + '<datalist id="nmOficiais">'+oficiais.map(function(c){ return '<option value="'+esc(titleCase(c.nome))+'">'+esc(A.painelBaseNome(c.base))+'</option>'; }).join("")+'</datalist>'
@@ -6407,7 +6421,7 @@ function renderNomes(){
       + (x.st==="sug" ? '<button type="button" class="btn btn-sm btn-primary" data-act="confirmar" data-alvo="'+esc(x.sug)+'">'+IC('check','i-sm')+' Sim, é essa pessoa</button>' : '')
       + '<div class="nm-pick"><input type="text" list="nmOficiais" placeholder="'+(x.st==="sug" ? "Não, é outra pessoa…" : "Quem é? digite o nome…")+'" data-pick="1"><button type="button" class="btn btn-sm" data-act="ligar">Ligar</button></div>'
       + '<button type="button" class="btn btn-sm btn-ghost" data-act="ignorar" title="Não entra nos números">Não é da equipe</button>'
-      + '<button type="button" class="btn btn-sm btn-ghost nm-bpda" data-act="pda" title="Aparelho genérico: as OS serão ligadas uma a uma">'+IC('phone','i-sm')+' É PDA</button>'
+      + '<button type="button" class="btn btn-sm btn-ghost nm-bpda" data-act="pda" title="Nome que não bate com ninguém (ou aparelho genérico): você escolhe, OS por OS, quem fez">'+IC('phone','i-sm')+' Ligar OS uma a uma</button>'
     + '</div>';
   };
   if (secao==="conferir"){
@@ -6455,15 +6469,15 @@ function renderNomes(){
     var row = b.closest("[data-k]"), k = row.dataset.k, orig = row.dataset.o, act = b.dataset.act, mapa = A.nomeMap(), pdas = A.pdaNomes();
     if (act==="confirmar") aplicar(function(){ mapa[k] = b.dataset.alvo; }, titleCase(orig)+" ligado a "+titleCase(b.dataset.alvo));
     else if (act==="ligar"){
-      var v = up(row.querySelector("[data-pick]").value.trim()); if (!v){ A.toast("Digite o nome do colaborador.", "err"); return; }
-      var idx = A.painelIdx(), off = idx[A.normKey(v)];
-      if (!off){ var cs = Object.keys(idx).filter(function(kk){ return kk.indexOf(A.normKey(v))!==-1; }); if (cs.length===1) off = idx[cs[0]]; }
-      if (!off && A.painelAtivo()){ A.toast("Escolha um nome da lista do Painel.", "err"); return; }
+      var raw = row.querySelector("[data-pick]").value.trim(), v = up(raw); if (!v){ A.toast("Digite o nome do colaborador.", "err"); return; }
+      var rs = acharOficial(raw), off = rs.achou;
+      if (!off && rs.cands.length>1){ A.toast("Mais de um colaborador combina: "+rs.cands.slice(0,4).map(titleCase).join(", ")+". Escolha um da lista.", "err"); return; }
+      if (!off && A.painelAtivo() && !confirm("“"+titleCase(v)+"” não está na lista do Painel.\n\nLigar mesmo assim? As OS de “"+titleCase(orig)+"” passam a contar para esse nome.")) return;
       aplicar(function(){ mapa[k] = off || v; }, titleCase(orig)+" ligado a "+titleCase(off || v));
     }
     else if (act==="ignorar") aplicar(function(){ mapa[k] = "__IGNORAR"; }, titleCase(orig)+" não conta mais nos números");
     else if (act==="desfazer") aplicar(function(){ delete mapa[k]; }, "Desfeito");
-    else if (act==="pda") aplicar(function(){ delete mapa[k]; if (pdas.indexOf(k)===-1) pdas.push(k); UI.pdaFiltroNome = k; UI.nmSecao = "pda"; }, orig+" agora é PDA — ligue as OS a quem fez");
+    else if (act==="pda") aplicar(function(){ delete mapa[k]; if (pdas.indexOf(k)===-1) pdas.push(k); UI.pdaFiltroNome = k; UI.nmSecao = "pda"; }, titleCase(orig)+" agora é ligado OS a OS — escolha quem fez cada uma");
     else if (act==="despda") aplicar(function(){ var i = pdas.indexOf(k); if (i!==-1) pdas.splice(i, 1); }, orig+" não é mais PDA");
   });
   el.querySelectorAll(".nm2-step").forEach(function(b){ b.onclick = function(){ UI.nmSecao = b.dataset.sec; renderNomes(); }; });
@@ -6535,7 +6549,7 @@ function renderPDA(){
   box.innerHTML =
     '<div class="grid pda-g">'
     + '<div class="card pda-sel">'
-      + cardHead("Quais nomes são PDA?", "marque os nomes genéricos ou de terceiros · as OS deles só contam depois de ligadas a um colaborador")
+      + cardHead("Quais nomes ligar OS a OS?", "marque os nomes de PDA ou que não batem com ninguém · as OS deles só contam depois de ligadas a um colaborador")
       + '<div class="pda-st"><div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBN" placeholder="Buscar nome da planilha..." value="'+esc(UI.pdaBuscaNome||"")+'"></div>'
         + '<div class="seg">'+[["fora", temPainel ? "Fora do Painel" : "Sugeridos"],["pda","Só PDA ("+pdas.length+")"],["todos","Todos"]].map(function(o){ return '<button type="button" data-mo="'+o[0]+'" class="'+(mostra===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div></div>'
       + '<div class="pda-nl">'+(lista.length ? lista.slice(0, 300).map(function(x){
@@ -6545,7 +6559,7 @@ function renderPDA(){
     + '</div>'
 
     + '<div class="card pda-os">'
-      + cardHead("OS dos PDAs", fmtInt(todas.length)+" OS em "+fmtInt(Object.keys(porPda).length)+" PDA(s) · "+fmtInt(nPend)+" sem dono · todos os meses importados")
+      + cardHead("OS para ligar", fmtInt(todas.length)+" OS em "+fmtInt(Object.keys(porPda).length)+" nome(s) · "+fmtInt(nPend)+" sem dono · todos os meses importados")
       + (todas.length ? (
         '<div class="pda-fl">'
           + '<div class="field"><select id="pdaFP"><option value="todos">Todos os PDAs</option>'+Object.keys(porPda).map(function(k){ return '<option value="'+esc(k)+'"'+(fP===k?" selected":"")+'>'+esc(porPda[k].orig)+' ('+fmtInt(porPda[k].pend)+' sem dono)</option>'; }).join("")+'</select></div>'
@@ -6604,16 +6618,16 @@ function renderPDA(){
   var mais = document.getElementById("pdaMais"); if (mais) mais.onclick = function(){ UI.pdaLimite = limite + 20; renderPDA(); };
   box.querySelectorAll("[data-rec]").forEach(function(b){ b.onclick = function(){ document.getElementById("pdaPara").value = titleCase(b.dataset.rec); }; });
   var resolvePara = function(){
-    var v = A.normKey(document.getElementById("pdaPara").value);
-    if (!v) return null;
-    var achou = oficiais.filter(function(n){ return A.normKey(n)===v; })[0];
-    if (!achou){ var cands = oficiais.filter(function(n){ return A.normKey(n).indexOf(v)!==-1; }); if (cands.length===1) achou = cands[0]; }
-    return achou || null;
+    var raw = document.getElementById("pdaPara").value; if (!A.normKey(raw)) return null;
+    var rs = acharOficial(raw); if (rs.achou) return rs.achou;
+    if (rs.cands.length>1){ A.toast("Mais de um colaborador combina: "+rs.cands.slice(0,4).map(titleCase).join(", ")+". Escolha um da lista.", "err"); return false; }
+    if (A.painelAtivo() && !confirm("“"+titleCase(up(raw.trim()))+"” não está na lista do Painel.\n\nLigar as OS a esse nome mesmo assim?")) return false;
+    return up(raw.trim());
   };
   document.getElementById("pdaAtribuir").onclick = function(){
     var ks = Array.prototype.map.call(box.querySelectorAll("[data-os]:checked"), function(c){ return c.dataset.os; });
     if (!ks.length){ A.toast("Selecione as OS (ou marque o dia inteiro).", "err"); return; }
-    var para = resolvePara(); if (!para){ A.toast("Escolha um colaborador da lista.", "err"); return; }
+    var para = resolvePara(); if (!para){ if (para===null) A.toast("Digite o colaborador a quem ligar as OS.", "err"); return; }
     ks.forEach(function(k){ atr[k] = para; });
     UI.pdaRecentes = [para].concat((UI.pdaRecentes||[]).filter(function(n){ return n!==para; })).slice(0, 6);
     nomesAplicar(fmtInt(ks.length)+" OS ligada(s) a "+titleCase(para));
