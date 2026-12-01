@@ -3467,27 +3467,38 @@ function pdaAtrib(){ var S = SET(); if (!S.pdaAtrib) S.pdaAtrib = {}; return S.p
    com o horário mais próximo (até 12 h). Quando acha assim, grava a chave nova também. */
 var OSIDX_CACHE = { src:null, n:-1, idx:null };
 function osIdx(map){
+  /* o índice vale durante um recálculo; é zerado no começo de cada um (osIdxReset) */
+  if (OSIDX_CACHE.src===map) return OSIDX_CACHE.idx;
   var ks = Object.keys(map);
-  if (OSIDX_CACHE.src===map && OSIDX_CACHE.n===ks.length) return OSIDX_CACHE.idx;
   var idx = {}; ks.forEach(function(k){ var p = k.lastIndexOf("|"), os = k.slice(0, p), t = +k.slice(p+1); (idx[os] || (idx[os] = [])).push({ k:k, t:isFinite(t) && k.slice(p+1)!=="" ? t : null }); });
   OSIDX_CACHE = { src:map, n:ks.length, idx:idx }; return idx;
 }
 var OSMAP_MIGROU = false;
+function osIdxReset(){ OSIDX_CACHE = { src:null, n:-1, idx:null }; OS_KEYS = null; }
 /* tira a ligação de uma OS (e das cópias com horário vizinho) */
 function osDesliga(map, k){
+  osIdxReset();
   var p = k.lastIndexOf("|"), os = k.slice(0, p), t = +k.slice(p+1);
   (osIdx(map)[os] || []).forEach(function(e){ if (e.k===k || (e.t!=null && isFinite(t) && Math.abs(e.t - t) <= 12*3600*1000)) delete map[e.k]; });
   delete map[k];
 }
+var OS_KEYS = null;   /* chaves das OS já na base — montado uma vez por recálculo */
 function osBusca(map, r){
+  if (!map) return null;
   var k = osKey(r); if (map[k]) return map[k];
-  var lst = osIdx(map)[String(r.numOS||"")]; if (!lst || !lst.length) return null;
+  var idx = osIdx(map); if (OSIDX_CACHE.n===0) return null;
+  var lst = idx[String(r.numOS||"")]; if (!lst || !lst.length) return null;
   var t = r.dataInicio ? r.dataInicio.getTime() : (r.dataFim ? r.dataFim.getTime() : null), best = null, bd = Infinity;
   lst.forEach(function(e){ var d = (t==null || e.t==null) ? (t==null && e.t==null ? 0 : Infinity) : Math.abs(e.t - t); if (d<bd){ bd = d; best = e; } });
   if (!best || bd > 12*3600*1000) return null;
   /* a OS já tem uma linha na base com essa chave exata? então esta é outra visita — não herda */
-  if (best.t!=null && STATE.records.some(function(x){ return x!==r && osKey(x)===best.k; })) return null;
-  map[k] = map[best.k]; OSMAP_MIGROU = true; return map[k];
+  if (best.t!=null){
+    if (!OS_KEYS){ OS_KEYS = new Set(); for (var i=0;i<STATE.records.length;i++) OS_KEYS.add(osKey(STATE.records[i])); }
+    if (OS_KEYS.has(best.k)) return null;
+  }
+  map[k] = map[best.k]; OSMAP_MIGROU = true;
+  lst.push({ k:k, t:(r.dataInicio ? r.dataInicio.getTime() : (r.dataFim ? r.dataFim.getTime() : null)) }); OSIDX_CACHE.n++;
+  return map[k];
 }
 /* modo de cada nome PDA: "so" (padrão — toda OS precisa ser ligada) ou "comp" (PDA de alguém que outros também usam: a OS fica com o dono até você trocar) */
 function pdaModo(){ var S = SET(); if (!S.pdaModo) S.pdaModo = {}; return S.pdaModo; }
@@ -3501,7 +3512,9 @@ function osKey(r){ return String(r.numOS||"")+"|"+(r.dataInicio ? r.dataInicio.g
 function semExcluidas(arr, ex){
   ex = ex || (STATE.settings && STATE.settings.osExcluidas); if (!ex) return arr;
   var ks = Object.keys(ex); if (!ks.length) return arr;
+  osIdxReset();
   var f = arr.filter(function(r){ return !osBusca(ex, r); });
+  osIdxReset();
   if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
   return f;
 }
@@ -3544,12 +3557,14 @@ function resolveNome(orig, r){
 }
 function aplicaNomes(){
   var recs = STATE.records;
+  osIdxReset();
   for (var i=0;i<recs.length;i++){
     var r = recs[i];
     if (r._orig===undefined) r._orig = r.equipe;
     var x = resolveNome(r._orig, r);
     r.equipe = x.nome; r._fora = !!x.fora; r._pda = !!x.pda; r._pdaPend = !!x.pend; r._pdaPad = !!x.padrao;
   }
+  osIdxReset();
   if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
   (STATE.bancoRows||[]).forEach(function(b){
     if (b._orig===undefined) b._orig = b.equipe;
