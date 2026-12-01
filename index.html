@@ -2191,14 +2191,14 @@ body.pres-on{overflow:hidden;}
 .pda-dh2 b{font-size:13px;color:var(--text-primary);}
 .pda-dh2 .pn{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--brand);} .pda-dh2 .pn svg{stroke:var(--brand);}
 .pda-dh2 em{margin-left:auto;font-style:normal;font-weight:700;color:var(--good);}
-.pda-r2{display:grid;grid-template-columns:20px 46px 92px 110px 140px minmax(0,1fr) 170px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--border);font-size:12.5px;cursor:pointer;}
+.pda-r2{display:grid;grid-template-columns:20px 46px 92px 110px 140px minmax(0,1fr) 64px 170px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--border);font-size:12.5px;cursor:pointer;}
 .pda-r2:hover{background:rgba(var(--ink),.025);}
 .pda-r2:has(input:checked){background:var(--brand-soft-2);}
 .pda-r2 .h{font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;} .pda-r2 .n{color:var(--text-secondary);}
 .pda-r2 .t, .pda-r2 .e, .pda-r2 .res{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-muted);} .pda-r2 .res.p{color:var(--brand);font-weight:600;}
 .pda-r2 .w{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-weight:600;color:var(--good);white-space:nowrap;overflow:hidden;} .pda-r2 .w em{font-style:normal;font-weight:500;color:var(--text-muted);}
 .pda-r2.atr .h{color:var(--good);}
-@media (max-width:900px){ .pda-r2{grid-template-columns:20px 44px 1fr auto;} .pda-r2 .t, .pda-r2 .e, .pda-r2 .res{display:none;} .pda-sel{position:static;} .pda-bar2{top:0;} }
+@media (max-width:900px){ .pda-r2{grid-template-columns:20px 44px 1fr auto auto;} .pda-r2 .nt{grid-column:2 / -1 !important;} .pda-r2 .t, .pda-r2 .e, .pda-r2 .res{display:none;} .pda-sel{position:static;} .pda-bar2{top:0;} }
 .pda-r2 .o{grid-column:3 / -1;display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.45;color:var(--text-secondary);background:rgba(var(--ink),.035);border-radius:8px;padding:6px 9px;margin-top:-2px;}
 .pda-r2 .o svg{flex:none;margin-top:2px;stroke:var(--text-muted);}
 .pda-r2 .o mark{background:rgba(var(--ac-rgb),.22);color:var(--text-primary);border-radius:3px;padding:0 2px;}
@@ -2685,6 +2685,13 @@ body.pres-on{overflow:hidden;}
 .mp-tl image{opacity:.8;} .mp-tl image.ref{opacity:.9;} :root[data-theme="light"] .mp-tl image{opacity:.85;}
 :root{ --ac:#2f6bff; --ac2:#5b8cff; --ac3:#1d4ed8; --ac-rgb:47,107,255; --ac2-rgb:91,140,255; }
 :root[data-emp="etypa"]{ --ac:#e5252a; --ac2:#f05252; --ac3:#b91c1c; --ac-rgb:229,37,42; --ac2-rgb:240,82,82; }
+.pda-nb{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:26px;padding:0 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-secondary);font:600 11.5px/1 inherit;font-family:inherit;cursor:pointer;}
+.pda-nb:hover{border-color:var(--brand);color:var(--brand);} .pda-nb.on{background:var(--brand);border-color:var(--brand);color:#fff;} .pda-nb.on svg{stroke:#fff;}
+.pda-r2 .nt{grid-column:3 / -1;display:block;font-size:12.5px;line-height:1.5;color:var(--text-primary);background:var(--brand-soft-2, rgba(var(--ac-rgb),.07));border:1px solid rgba(var(--ac-rgb),.25);border-radius:10px;padding:8px 11px;cursor:text;user-select:text;white-space:pre-wrap;}
+.pda-r2 .nt[hidden]{display:none;}
+.pda-r2 .nt b{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin-bottom:2px;}
+.pda-r2 .nt mark{background:rgba(var(--ac-rgb),.25);color:var(--text-primary);border-radius:3px;padding:0 2px;}
+.pda-ntall{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--text-muted);}
 </style>
 
 
@@ -3354,7 +3361,7 @@ function buildRecord(row){
     endereco: row.endereco ? String(row.endereco).replace(/\s+/g," ").trim() : "",
     obs: row.obs ? String(row.obs).replace(/\s+/g," ").trim().slice(0, 600) : "",
     sf: row.sf ? String(row.sf).trim().slice(0, 20) : "",
-    fin: row.fin ? String(row.fin).replace(/\s+/g," ").trim().slice(0, 80) : "",
+    fin: row.fin ? String(row.fin).replace(/\s+/g," ").trim().slice(0, 1000) : "",
     atcp: row.atcp ? String(row.atcp).trim().slice(0, 30) : "",
     tss: row.tss ? String(row.tss).trim().slice(0, 40) : "",
     resultado: row.resultado || "",
@@ -6541,7 +6548,7 @@ function renderPDA(){
     if (fP!=="todos" && A.normKey(r._orig)!==fP) return false;
     if (fM!=="todos" && (!r.dataInicio || (r.dataInicio.getFullYear()+"-"+String(r.dataInicio.getMonth()+1).padStart(2,"0"))!==fM)) return false;
     if (fS==="pend" && !r._pdaPend) return false; if (fS==="atr" && r._pdaPend) return false;
-    if (qOS && String(r.numOS||"").indexOf(qOS)===-1 && A.normKey(r.obs||"").indexOf(A.normKey(qOS))===-1) return false;
+    if (qOS && String(r.numOS||"").indexOf(qOS)===-1 && A.normKey((r.obs||"")+" "+(r.fin||"")).indexOf(A.normKey(qOS))===-1) return false;
     return true;
   }).sort(function(a,b){ return b._t-a._t; });
   var nPend = todas.filter(function(r){ return r._pdaPend; }).length;
@@ -6550,7 +6557,7 @@ function renderPDA(){
   var limite = UI.pdaLimite || 12;
   var oficiais = pdaOficiais(), recentes = (UI.pdaRecentes||[]).filter(function(n){ return oficiais.indexOf(n)!==-1; });
   var idxN = pdaIndiceNomes(oficiais), sug = {}, nSug = 0, temObs = todas.some(function(r){ return r.obs; });
-  filtradas.forEach(function(r){ var k = A.osKey(r); if (!atr[k]){ var x = pdaSugere(r.obs, idxN); if (x){ sug[k] = x; nSug++; } } });
+  filtradas.forEach(function(r){ var k = A.osKey(r); if (!atr[k]){ var x = pdaSugere((r.obs||"")+" "+(r.fin||""), idxN); if (x){ sug[k] = x; nSug++; } } });
   var MC = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 
   box.innerHTML =
@@ -6575,6 +6582,7 @@ function renderPDA(){
           + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBO" placeholder="Nº da OS ou texto da observação" value="'+esc(UI.pdaBuscaOS||"")+'"></div>'
         + '</div>'
         + (!temObs ? '<div class="note" style="margin-bottom:10px;">'+IC('alert','i-sm')+' As observações das OS ainda não foram lidas. Importe de novo as planilhas de Execução (nada é duplicado) para trazer a coluna de observação.</div>' : '')
+        + (todas.some(function(r){ return r.fin; }) ? '<div class="pda-ntall"><button type="button" class="btn btn-sm'+(UI.pdaNotas?" btn-primary":"")+'" id="pdaNotasTodas">'+IC('file','i-sm')+(UI.pdaNotas ? ' Esconder as notas' : ' Abrir todas as notas')+'</button><span>A nota (coluna U) costuma dizer quem fez a OS. Clique em <b>Nota</b> numa linha para ver só aquela.</span></div>' : '')
         + '<div class="pda-bar2">'
           + '<label class="pda-all"><input type="checkbox" id="pdaTodasVis"> <span id="pdaSelN">0 selecionada(s)</span></label>'
           + '<div class="pda-to2"><input type="text" id="pdaPara" list="pdaOf" placeholder="Ligar ao colaborador…"><datalist id="pdaOf">'+oficiais.map(function(n){ return '<option value="'+esc(titleCase(n))+'">'; }).join("")+'</datalist>'
@@ -6589,7 +6597,8 @@ function renderPDA(){
             return '<div class="pda-d2"><label class="pda-dh2"><input type="checkbox" data-dia="'+esc(dk)+'"><b>'+(dt ? fmtDateBR(dt)+' · '+DOW[dt.getDay()] : d)+'</b><span class="pn">'+IC('phone','i-sm')+esc(rs[0]._orig)+'</span><span>'+fmtInt(rs.length)+' OS · '+(rs[0].dataInicio ? rs[0].dataInicio.toTimeString().slice(0,5) : "")+' → '+(rs[rs.length-1].dataInicio ? rs[rs.length-1].dataInicio.toTimeString().slice(0,5) : "")+'</span>'
               + (Object.keys(donos).length ? '<em>'+Object.keys(donos).map(function(n){ return esc(titleCase(n).split(" ")[0]); }).join(", ")+'</em>' : '')+'</label>'
               + rs.map(function(r){ var key = A.osKey(r), dono = atr[key];
-                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'">'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span><span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
+                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'">'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span>'+(r.fin ? '<button type="button" class="pda-nb'+(UI.pdaNotas?" on":"")+'" data-nota="'+esc(key)+'" title="Ver a nota da OS (coluna U)">'+IC('file','i-sm')+'Nota</button>' : '<span></span>')+'<span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
+                    + (r.fin ? '<span class="nt" data-nt="'+esc(key)+'"'+(UI.pdaNotas ? '' : ' hidden')+'><b>Nota</b>'+pdaMarca(r.fin, sug[key] || dono)+'</span>' : '')
                     + (r.obs ? '<span class="o">'+IC('file','i-sm')+pdaMarca(r.obs, sug[key] || dono)+'</span>' : '')+'</label>';
                 }).join("")
             + '</div>';
@@ -6619,6 +6628,9 @@ function renderPDA(){
   document.getElementById("pdaFM").onchange = function(e){ UI.pdaMes = e.target.value; UI.pdaLimite = 12; renderPDA(); };
   box.querySelectorAll("[data-fs]").forEach(function(b){ b.onclick = function(){ UI.pdaFiltro = b.dataset.fs; UI.pdaLimite = 12; renderPDA(); }; });
   var bo = document.getElementById("pdaBO"); bo.addEventListener("input", debounce(function(){ UI.pdaBuscaOS = bo.value; renderPDA(); var b3 = document.getElementById("pdaBO"); b3.focus(); b3.setSelectionRange(b3.value.length, b3.value.length); }, 250));
+  box.querySelectorAll(".pda-r2 .nt").forEach(function(t){ t.onclick = function(e){ e.preventDefault(); e.stopPropagation(); }; });
+  box.querySelectorAll("[data-nota]").forEach(function(b){ b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); var t = box.querySelector('[data-nt="'+b.dataset.nota+'"]'); if (t){ t.hidden = !t.hidden; b.classList.toggle("on", !t.hidden); } }; });
+  var nt = document.getElementById("pdaNotasTodas"); if (nt) nt.onclick = function(){ UI.pdaNotas = !UI.pdaNotas; renderPDA(); };
   box.querySelectorAll("[data-sug]").forEach(function(b){ b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); var n = b.dataset.sn; atr[b.dataset.sug] = n; UI.pdaRecentes = [n].concat((UI.pdaRecentes||[]).filter(function(x){ return x!==n; })).slice(0, 6); nomesAplicar("OS ligada a "+titleCase(n)); }; });
   var st = document.getElementById("pdaSugTodos");
   if (st) st.onclick = function(){ if (!confirm("Ligar "+nSug+" OS ao colaborador citado na observação de cada uma?")) return; Object.keys(sug).forEach(function(k){ atr[k] = sug[k]; }); nomesAplicar(fmtInt(nSug)+" OS ligadas pelo nome na observação"); };
@@ -7702,7 +7714,7 @@ function mapaTipos(recs){
   var c = {}; recs.forEach(function(r){ var t = titleCase(r.tipo || "Sem tipo"); c[t] = (c[t]||0)+1; });
   return Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0, 8).map(function(t){ return [t, c[t]]; });
 }
-function mapaRes(r){ return titleCase(r.fin || r.resultado || "Sem resultado"); }
+function mapaRes(r){ return titleCase((r.fin && r.fin.length<=60 ? r.fin : "") || r.resultado || "Sem resultado"); }
 function mapaDados(filtroTipo, pessoa){
   var f = currentFilter(), recs = A.filterRecords(f);
   var porSet = {}, semSf = 0, foraMapa = {}, total = 0, comSet = 0;
