@@ -3324,11 +3324,11 @@ function persistNewBanco(rows){
   return idbBulkAdd("banco", toChunks(rows, serializeBanco));
 }
 function serializeRecord(r){
-  return { u:r.unidade, o:r.numOS, t:r.tipo||"", la:r.lat, lo:r.lng, ga:r.geoAprox?1:0, en:r.endereco||"", ob:r.obs||"", sf:r.sf||"", fi:r.fin||"", ap:r.atcp||"", r:r.resultado, c:r.classificacao, e:(r._orig!==undefined ? r._orig : r.equipe), a:r.area,
+  return { u:r.unidade, o:r.numOS, t:r.tipo||"", la:r.lat, lo:r.lng, ga:r.geoAprox?1:0, en:r.endereco||"", ob:r.obs||"", sf:r.sf||"", fi:r.fin||"", ap:r.atcp||"", ts:r.tss||"", r:r.resultado, c:r.classificacao, e:(r._orig!==undefined ? r._orig : r.equipe), a:r.area,
     di: r.dataInicio? r.dataInicio.getTime():null, df: r.dataFim? r.dataFim.getTime():null, an:r.ano, me:r.mes };
 }
 function deserializeRecord(o){
-  return { unidade:o.u, numOS:o.o, tipo:o.t||"", lat:o.la!=null?o.la:null, lng:o.lo!=null?o.lo:null, geoAprox:o.ga?1:0, endereco:o.en||"", obs:o.ob||"", sf:o.sf||"", fin:o.fi||"", atcp:o.ap||"", resultado:o.r, classificacao:o.c, equipe:o.e, area:o.a,
+  return { unidade:o.u, numOS:o.o, tipo:o.t||"", lat:o.la!=null?o.la:null, lng:o.lo!=null?o.lo:null, geoAprox:o.ga?1:0, endereco:o.en||"", obs:o.ob||"", sf:o.sf||"", fin:o.fi||"", atcp:o.ap||"", tss:o.ts||"", resultado:o.r, classificacao:o.c, equipe:o.e, area:o.a,
     dataInicio: o.di!=null? new Date(o.di):null, dataFim: o.df!=null? new Date(o.df):null, ano:o.an, mes:o.me };
 }
 function serializeBanco(b){ return { n:(b._orig!==undefined ? b._orig : b.equipe), a:b.area, d:b.day, an:b.ano, me:b.mes, p:b.prim, u:b.ult }; }
@@ -3356,6 +3356,7 @@ function buildRecord(row){
     sf: row.sf ? String(row.sf).trim().slice(0, 20) : "",
     fin: row.fin ? String(row.fin).replace(/\s+/g," ").trim().slice(0, 80) : "",
     atcp: row.atcp ? String(row.atcp).trim().slice(0, 30) : "",
+    tss: row.tss ? String(row.tss).trim().slice(0, 40) : "",
     resultado: row.resultado || "",
     classificacao: classificacao(row.resultado),
     equipe: equipe,
@@ -3890,6 +3891,10 @@ function findGeoCols(headerRow, map){
   if (g.sf<0 && normed.length>16){ var nuc = {}; Object.keys(map).forEach(function(kk){ if (map[kk]>=0) nuc[map[kk]] = 1; }); if (!nuc[16]) g.sf = 16; }
   ["end","num","bairro","cidade","tlog","cep"].forEach(function(k){ if (g.sf>=0 && g[k]===g.sf) g[k] = -1; });
   if (g.sf>=0) usados[g.sf] = 1;
+  /* número do TSS: coluna D (ou cabeçalho "TSS", "Nº TSS", "Código TSS") */
+  g.tss = -1;
+  for (var qt=0; qt<normed.length; qt++){ if (/^((N|NO|NUM|NUMERO|COD|CODIGO)( D[AO])? ?TSS|TSS( N| NO| NUM| NUMERO| COD| CODIGO)?)$/.test(normed[qt])){ g.tss = qt; break; } }
+  if (g.tss<0 && normed.length>3 && !/DESCRICAO|DESC\b/.test(normed[3] || "")){ var nuc3 = {}; Object.keys(map).forEach(function(kk){ if (map[kk]>=0) nuc3[map[kk]] = 1; }); if (!nuc3[3]) g.tss = 3; }
   /* finalização / resultado de cada TSS: coluna U */
   g.fin = normed.length>20 ? 20 : -1;
   /* ATC de cada OS: coluna P (ou cabeçalho "ATC") — separa setores que caem em duas ATCs */
@@ -4009,6 +4014,7 @@ function parseWorkbookExecucao(workbook, fileName){
       sf: geo.sf>=0 && row[geo.sf]!=null ? String(row[geo.sf]).trim() : "",
       fin: geo.fin>=0 && row[geo.fin]!=null ? String(row[geo.fin]).trim() : "",
       atcp: geo.atcp>=0 && row[geo.atcp]!=null ? String(row[geo.atcp]).trim() : "",
+      tss: geo.tss>=0 && geo.tss!==tipoIdx && row[geo.tss]!=null ? String(row[geo.tss]).trim() : "",
       obs: (geo.obs||[]).map(function(ix){ var v = row[ix]; return v==null ? "" : String(v).trim(); }).filter(function(v){ return v && v!=="-" && v!=="0"; }).join(" · "),
       unidade: row[map.unidade],
       numOS: row[map.numOS],
@@ -4171,6 +4177,7 @@ function importOneFile(file, type){
           if (r.sf && r.sf!==old.sf){ old.sf = r.sf; mudou = true; }
           if (r.fin && r.fin!==old.fin){ old.fin = r.fin; mudou = true; }
           if (r.atcp && r.atcp!==old.atcp){ old.atcp = r.atcp; mudou = true; }
+          if (r.tss && r.tss!==old.tss){ old.tss = r.tss; mudou = true; }
           if (old.lat==null && r.lat!=null){ old.lat = r.lat; old.lng = r.lng; mudou = true; }
           if (r.endereco && r.endereco!==old.endereco){
             old.endereco = r.endereco; mudou = true;
@@ -8418,9 +8425,9 @@ function exportarResultadosOSCSV(f){
   }).sort(function(a,b){ return (a._t||0)-(b._t||0); });
   var q = function(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; };
   var NOME = { P:"Produtiva", N:"Nao produtiva", X:"Ignorada" };
-  var linhas = [["Numero OS","Tipo de OS","Resultado","Classificacao","Colaborador","Base do colaborador","Regiao da OS","Unidade","Inicio","Fim","ATC"].join(";")];
+  var linhas = [["Numero OS","Numero TSS","Tipo de OS","Resultado","Classificacao","Colaborador","Base do colaborador","Regiao da OS","Unidade","Inicio","Fim","ATC"].join(";")];
   recs.forEach(function(r){
-    linhas.push([q(r.numOS), q(r.tipo?titleCase(r.tipo):""), q(r.resultado), NOME[r._cls]||"", q(titleCase(r.equipe)), q(r._area), q(r._areaExec), q(r.unidade),
+    linhas.push([q(r.numOS), q(r.tss||""), q(r.tipo?titleCase(r.tipo):""), q(r.resultado), NOME[r._cls]||"", q(titleCase(r.equipe)), q(r._area), q(r._areaExec), q(r.unidade),
       r.dataInicio?fmtDateTimeBR(r.dataInicio):"", r.dataFim?fmtDateTimeBR(r.dataFim):"", q(r.atcp||"")].join(";"));
   });
   var blob = new Blob(["\ufeff"+linhas.join("\r\n")], { type:"text/csv;charset=utf-8;" });
@@ -10550,11 +10557,11 @@ function osAtualiza(voltarAoTopo, manterScroll){
 function exportarOSColaborador(name, rows){
   var q = function(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; };
   var NOME = { P:"Produtiva", N:"Nao produtiva", X:"Ignorada" };
-  var linhas = [["Colaborador","Base do colaborador","Inicio","Fim","Duracao","Numero OS","Tipo de OS","Regiao da OS","Unidade","Resultado","Classificacao"].join(";")];
+  var linhas = [["Colaborador","Base do colaborador","Inicio","Fim","Duracao","Numero OS","Numero TSS","Tipo de OS","Regiao da OS","Unidade","Resultado","Classificacao"].join(";")];
   var baseC = employeeArea(name);
   rows.forEach(function(r){
     linhas.push([q(titleCase(name)), q(baseC), fmtDateTimeBR(r.dataInicio), r.dataFim?fmtDateTimeBR(r.dataFim):"", durTxt(durMin(r)),
-      q(r.numOS), q(r.tipo?titleCase(r.tipo):""), q(r._areaExec), q(r.unidade), q(r.resultado), NOME[r._cls]||""].join(";"));
+      q(r.numOS), q(r.tss||""), q(r.tipo?titleCase(r.tipo):""), q(r._areaExec), q(r.unidade), q(r.resultado), NOME[r._cls]||""].join(";"));
   });
   var blob = new Blob(["\ufeff"+linhas.join("\r\n")], { type:"text/csv;charset=utf-8;" });
   var url = URL.createObjectURL(blob);
@@ -11880,21 +11887,21 @@ function gerarRelatorioExcel(){
 
   /* ===== 6. OS detalhadas ===== */
   var D = new XR.Sheet("OS detalhadas", "A8AAAE");
-  cabec(D, "OS detalhadas", 10);
-  [13,26,34,15,30,15,15,26,17,17].forEach(function(w,i){ D.widths[i+1] = w; });
-  D.row(4,1,["Nº OS","Tipo de OS","Resultado","Classificação","Colaborador","Base do colaborador","Região da OS","Unidade","Início","Fim"], S.headL);
+  cabec(D, "OS detalhadas", 11);
+  [13,13,26,34,15,30,15,15,26,17,17].forEach(function(w,i){ D.widths[i+1] = w; });
+  D.row(4,1,["Nº OS","Nº TSS","Tipo de OS","Resultado","Classificação","Colaborador","Base do colaborador","Região da OS","Unidade","Início","Fim"], S.headL);
   var NOME = { P:"Produtivo", N:"Não produtivo", X:"Ignorado" };
   recs.forEach(function(r, i){
     var n = 5+i;
-    D.set(n,1,r.numOS||"",S.txt).set(n,2,r.tipo?titleCase(r.tipo):"",S.txt).set(n,3,titleCase(r.resultado||""),S.txt).set(n,4,NOME[r._cls]||"",S.txt)
-      .set(n,5,titleCase(r.equipe),S.txt).set(n,6,r._area||"",S.txt).set(n,7,r._areaExec||"",S.txt).set(n,8,r.unidade||"",S.txt)
-      .set(n,9,r.dataInicio||"",S.dt).set(n,10,r.dataFim||"",S.dt);
+    D.set(n,1,r.numOS||"",S.txt).set(n,2,r.tss||"",S.txt).set(n,3,r.tipo?titleCase(r.tipo):"",S.txt).set(n,4,titleCase(r.resultado||""),S.txt).set(n,5,NOME[r._cls]||"",S.txt)
+      .set(n,6,titleCase(r.equipe),S.txt).set(n,7,r._area||"",S.txt).set(n,8,r._areaExec||"",S.txt).set(n,9,r.unidade||"",S.txt)
+      .set(n,10,r.dataInicio||"",S.dt).set(n,11,r.dataFim||"",S.dt);
   });
   var dEnd = 4+Math.max(1,recs.length);
-  D.filter = "A4:J"+dEnd; D.freeze = { r:4, c:0 };
+  D.filter = "A4:K"+dEnd; D.freeze = { r:4, c:0 };
   if (recs.length){
-    D.cf.push({ sqref:"D5:D"+dEnd, rule: XR.CF.expr("$D5=\"Produtivo\"", 0) });
-    D.cf.push({ sqref:"D5:D"+dEnd, rule: XR.CF.expr("$D5=\"Não produtivo\"", 1) });
+    D.cf.push({ sqref:"E5:E"+dEnd, rule: XR.CF.expr("$E5=\"Produtivo\"", 0) });
+    D.cf.push({ sqref:"E5:E"+dEnd, rule: XR.CF.expr("$E5=\"Não produtivo\"", 1) });
   }
   sheets.push(D);
 
@@ -12875,13 +12882,13 @@ function itinBaixa(nome, linhas){
 }
 function itinCSVDia(seqs){
   var q = function(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }, n1 = function(v){ return v==null ? "" : (Math.round(v*10)/10).toString().replace(".",","); };
-  var L = [["Data","Colaborador","Base","Ordem","Inicio","Fim","Duracao (min)","Intervalo desde anterior (min)","Distancia estimada pelas ruas (km)","Deslocamento estimado (min)","Almoco (min)","Ocioso (min)","Intervalo longo","Numero OS","Tipo de OS","Resultado","Classificacao","Endereco","Latitude","Longitude"].join(";")];
+  var L = [["Data","Colaborador","Base","Ordem","Inicio","Fim","Duracao (min)","Intervalo desde anterior (min)","Distancia estimada pelas ruas (km)","Deslocamento estimado (min)","Almoco (min)","Ocioso (min)","Intervalo longo","Numero OS","Numero TSS","Tipo de OS","Resultado","Classificacao","Endereco","Latitude","Longitude"].join(";")];
   var NOME = { P:"Produtiva", N:"Nao produtiva", X:"Ignorada" };
   seqs.forEach(function(s){ s.itens.forEach(function(it, i){
     var r = it.r;
     L.push([fmtDateBR(isoToDate(s.iso)), q(titleCase(s.nome)), q(employeeArea(s.nome)), i+1, hm(it.ini), hm(it.fim), Math.round(it.dur), it.gap==null?"":Math.round(it.gap),
       it.dist==null?"":n1(it.dist*FATOR_RUA), it.desl==null?"":Math.round(it.desl), it.almoco?Math.round(it.almoco):"", it.parado==null?"":Math.round(it.parado), it.longo?"Sim":"",
-      q(r.numOS), q(r.tipo?titleCase(r.tipo):""), q(titleCase(r.resultado||"")), NOME[r._cls]||"", q(r.endereco||""), r.lat!=null?String(r.lat).replace(".",","):"", r.lng!=null?String(r.lng).replace(".",","):""].join(";"));
+      q(r.numOS), q(r.tss||""), q(r.tipo?titleCase(r.tipo):""), q(titleCase(r.resultado||"")), NOME[r._cls]||"", q(r.endereco||""), r.lat!=null?String(r.lat).replace(".",","):"", r.lng!=null?String(r.lng).replace(".",","):""].join(";"));
   }); });
   itinBaixa("itinerario-"+(seqs[0]?seqs[0].iso:"dia")+".csv", L);
   A.toast("CSV do itinerário gerado.", "ok");
