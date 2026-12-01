@@ -11885,6 +11885,37 @@ function gerarRelatorioExcel(){
   if (tCols.length===1 && tCols[0]===SEM_TIPO) PD.set(3,1,"As OS não têm tipo — reimporte as planilhas de Execução (coluna Descrição TSS) para preencher.",S.note);
   sheets.push(PD);
 
+  /* ===== TSS do período ===== */
+  var TS = new XR.Sheet("TSS do mês", "2F6BFF");
+  cabec(TS, "TSS vistos no período", 9);
+  [14,40,10,12,14,13,14,17,17].forEach(function(w,i){ TS.widths[i+1] = w; });
+  TS.heights[4] = 32;
+  TS.row(4,1,["Nº TSS","Descrição TSS","OS","Produtivas","Não produtivas","% produtiva","Colaboradores","Primeira OS","Última OS"], [S.headL,S.headL,S.head,S.head,S.head,S.head,S.head,S.head,S.head]);
+  var porTss = {};
+  recs.forEach(function(r){
+    var k = r.tss ? String(r.tss) : "(sem nº TSS)";
+    var e = porTss[k] || (porTss[k] = { k:k, os:0, p:0, n:0, desc:{}, pes:{}, ini:null, fim:null });
+    e.os++; if (r._cls==="P") e.p++; else if (r._cls==="N") e.n++;
+    var t = r.tipo ? titleCase(r.tipo) : ""; if (t) e.desc[t] = (e.desc[t]||0)+1;
+    e.pes[up(r.equipe)] = 1;
+    if (r.dataInicio){ if (!e.ini || r.dataInicio < e.ini) e.ini = r.dataInicio; if (!e.fim || r.dataInicio > e.fim) e.fim = r.dataInicio; }
+  });
+  var tssL = Object.keys(porTss).map(function(k){ return porTss[k]; }).sort(function(a,b){ return (a.k==="(sem nº TSS)") - (b.k==="(sem nº TSS)") || b.os-a.os || a.k.localeCompare(b.k, "pt-BR", { numeric:true }); });
+  var tEnd = 4+Math.max(1,tssL.length), tTot = tEnd+1;
+  tssL.forEach(function(e, i){
+    var n = 5+i, ds = Object.keys(e.desc).sort(function(a,b){ return e.desc[b]-e.desc[a]; });
+    TS.set(n,1,e.k,S.bold).set(n,2,ds.join(" / "),S.txt).set(n,3,e.os,S.int).set(n,4,e.p,S.int).set(n,5,e.n,S.int)
+      .set(n,6,(e.p+e.n) ? e.p/(e.p+e.n) : 0,S.pct,"IFERROR(D"+n+"/(D"+n+"+E"+n+"),0)").set(n,7,Object.keys(e.pes).length,S.int)
+      .set(n,8,e.ini||"",S.dt).set(n,9,e.fim||"",S.dt);
+  });
+  var sP = tssL.reduce(function(a,e){ return a+e.p; },0), sN = tssL.reduce(function(a,e){ return a+e.n; },0);
+  TS.set(tTot,1,"Total",S.tTxt).set(tTot,2,fmtInt(tssL.filter(function(e){ return e.k!=="(sem nº TSS)"; }).length)+" TSS diferentes",S.tTxt)
+    .set(tTot,3,recs.length,S.tInt,"SUM(C5:C"+tEnd+")").set(tTot,4,sP,S.tInt,"SUM(D5:D"+tEnd+")").set(tTot,5,sN,S.tInt,"SUM(E5:E"+tEnd+")")
+    .set(tTot,6,(sP+sN) ? sP/(sP+sN) : 0,S.tPct,"IFERROR(D"+tTot+"/(D"+tTot+"+E"+tTot+"),0)");
+  if (tssL.length){ TS.cf.push({ sqref:"F5:F"+tEnd, rule: XR.CF.bar("8FB0FF") }); TS.filter = "A4:I"+tEnd; }
+  TS.freeze = { r:4, c:1 };
+  sheets.push(TS);
+
   /* ===== 6. OS detalhadas ===== */
   var D = new XR.Sheet("OS detalhadas", "A8AAAE");
   cabec(D, "OS detalhadas", 11);
