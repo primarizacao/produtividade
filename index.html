@@ -2172,6 +2172,14 @@ body.pres-on{overflow:hidden;}
 .pda-nl{display:flex;flex-direction:column;gap:5px;max-height:560px;overflow:auto;padding-right:2px;}
 .pda-n{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;}
 .pda-n input{display:none;}
+.pda-st .seg{flex-wrap:nowrap;} .pda-st .seg button{padding:6px 8px !important;font-size:11.5px !important;white-space:nowrap;flex:1;}
+.pda-nw{display:flex;flex-direction:column;gap:0;}
+.pda-nw.on{border-radius:11px;background:var(--brand-soft-2);border:1px solid rgba(var(--ac-rgb),.45);} .pda-nw.on .pda-n{border:0;background:none;}
+.pda-md{display:flex;gap:4px;margin:0 10px 0 54px;padding:3px;border-radius:9px;background:rgba(var(--ink),.06);}
+.pda-md button{flex:1;border:0;background:none;padding:5px 6px;border-radius:7px;font:inherit;font-size:11.5px;font-weight:600;color:var(--text-muted);cursor:pointer;}
+.pda-md button.on{background:var(--surface-1);color:var(--brand);box-shadow:var(--shadow-sm);}
+.pda-mdx{margin:5px 10px 9px 54px;font-size:11px;line-height:1.35;color:var(--text-muted);} .pda-mdx b{color:var(--text-primary);}
+.pda-r2 .w em.pad{font-style:normal;color:var(--text-muted);border:1px dashed var(--border-strong);border-radius:7px;padding:2px 7px;}
 .pda-sw{width:34px;height:20px;border-radius:99px;background:rgba(var(--ink),.14);position:relative;flex:none;transition:background .15s;}
 .pda-sw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s;}
 .pda-n.on{border-color:rgba(var(--ac-rgb),.45);background:var(--brand-soft-2);} .pda-n.on .pda-sw{background:var(--brand);} .pda-n.on .pda-sw i{left:17px;}
@@ -3454,12 +3462,48 @@ function painelAtivo(){ var p = painelCfg(); return !!(p.ativo && p.lista && p.l
 function nomeMap(){ var S = SET(); if (!S.nomeMap) S.nomeMap = {}; return S.nomeMap; }
 function pdaNomes(){ var S = SET(); if (!Array.isArray(S.pdaNomes)) S.pdaNomes = []; return S.pdaNomes; }
 function pdaAtrib(){ var S = SET(); if (!S.pdaAtrib) S.pdaAtrib = {}; return S.pdaAtrib; }
+/* Ligações feitas à mão valem "de vez": acha a OS pelo nº + horário exato e, se a planilha
+   nova trouxer o horário um pouco diferente (segundos, arredondamento, fuso), pelo nº da OS
+   com o horário mais próximo (até 12 h). Quando acha assim, grava a chave nova também. */
+var OSIDX_CACHE = { src:null, n:-1, idx:null };
+function osIdx(map){
+  var ks = Object.keys(map);
+  if (OSIDX_CACHE.src===map && OSIDX_CACHE.n===ks.length) return OSIDX_CACHE.idx;
+  var idx = {}; ks.forEach(function(k){ var p = k.lastIndexOf("|"), os = k.slice(0, p), t = +k.slice(p+1); (idx[os] || (idx[os] = [])).push({ k:k, t:isFinite(t) && k.slice(p+1)!=="" ? t : null }); });
+  OSIDX_CACHE = { src:map, n:ks.length, idx:idx }; return idx;
+}
+var OSMAP_MIGROU = false;
+/* tira a ligação de uma OS (e das cópias com horário vizinho) */
+function osDesliga(map, k){
+  var p = k.lastIndexOf("|"), os = k.slice(0, p), t = +k.slice(p+1);
+  (osIdx(map)[os] || []).forEach(function(e){ if (e.k===k || (e.t!=null && isFinite(t) && Math.abs(e.t - t) <= 12*3600*1000)) delete map[e.k]; });
+  delete map[k];
+}
+function osBusca(map, r){
+  var k = osKey(r); if (map[k]) return map[k];
+  var lst = osIdx(map)[String(r.numOS||"")]; if (!lst || !lst.length) return null;
+  var t = r.dataInicio ? r.dataInicio.getTime() : (r.dataFim ? r.dataFim.getTime() : null), best = null, bd = Infinity;
+  lst.forEach(function(e){ var d = (t==null || e.t==null) ? (t==null && e.t==null ? 0 : Infinity) : Math.abs(e.t - t); if (d<bd){ bd = d; best = e; } });
+  if (!best || bd > 12*3600*1000) return null;
+  /* a OS já tem uma linha na base com essa chave exata? então esta é outra visita — não herda */
+  if (best.t!=null && STATE.records.some(function(x){ return x!==r && osKey(x)===best.k; })) return null;
+  map[k] = map[best.k]; OSMAP_MIGROU = true; return map[k];
+}
+/* modo de cada nome PDA: "so" (padrão — toda OS precisa ser ligada) ou "comp" (PDA de alguém que outros também usam: a OS fica com o dono até você trocar) */
+function pdaModo(){ var S = SET(); if (!S.pdaModo) S.pdaModo = {}; return S.pdaModo; }
+function pdaDonoPadrao(k, orig){
+  var m = nomeMap()[k]; if (m && m!=="__IGNORAR") return m;
+  if (painelAtivo()) return painelIdx()[k] || null;
+  return orig;
+}
 function osKey(r){ return String(r.numOS||"")+"|"+(r.dataInicio ? r.dataInicio.getTime() : (r.dataFim ? r.dataFim.getTime() : "")); }
 /* OS excluídas à mão (menu Nomes & PDA): não voltam ao importar de novo */
 function semExcluidas(arr, ex){
   ex = ex || (STATE.settings && STATE.settings.osExcluidas); if (!ex) return arr;
   var ks = Object.keys(ex); if (!ks.length) return arr;
-  return arr.filter(function(r){ return !ex[osKey(r)]; });
+  var f = arr.filter(function(r){ return !osBusca(ex, r); });
+  if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
+  return f;
 }
 /* índice da lista oficial: chave normalizada -> nome oficial (maiúsculas) */
 function painelIdx(){
@@ -3483,8 +3527,10 @@ function painelInfo(nome){
 /* decide quem é o nome que veio na planilha */
 function resolveNome(orig, r){
   var k = normKey(orig);
+  /* OS já ligada à mão: fica com quem você escolheu, mesmo reimportando */
+  if (r){ var a0 = osBusca(pdaAtrib(), r); if (a0) return { nome:a0, pda:true }; }
   if (pdaNomes().indexOf(k)!==-1){
-    if (r){ var a = pdaAtrib()[osKey(r)]; if (a) return { nome:a, pda:true }; }
+    if (pdaModo()[k]==="comp"){ var dn = pdaDonoPadrao(k, orig); if (dn) return { nome:dn, pda:true, padrao:true }; }
     return { nome:"PDA · "+orig, pda:true, pend:true };
   }
   var m = nomeMap()[k];
@@ -3502,12 +3548,13 @@ function aplicaNomes(){
     var r = recs[i];
     if (r._orig===undefined) r._orig = r.equipe;
     var x = resolveNome(r._orig, r);
-    r.equipe = x.nome; r._fora = !!x.fora; r._pda = !!x.pda; r._pdaPend = !!x.pend;
+    r.equipe = x.nome; r._fora = !!x.fora; r._pda = !!x.pda; r._pdaPend = !!x.pend; r._pdaPad = !!x.padrao;
   }
+  if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
   (STATE.bancoRows||[]).forEach(function(b){
     if (b._orig===undefined) b._orig = b.equipe;
     var x = resolveNome(b._orig, null);
-    b.equipe = x.pda ? "PDA · "+b._orig : x.nome; b._fora = !!x.fora || !!x.pda;
+    b.equipe = x.pda && !x.padrao ? "PDA · "+b._orig : x.nome; b._fora = !!x.fora || (!!x.pda && !x.padrao);
   });
 }
 /* nomes distintos que vieram nas planilhas, com contagem e situação */
@@ -4389,7 +4436,13 @@ function aplicarBackup(data){
     STATE.bancoSeen = new Set(); STATE.bancoRows.forEach(function(b){ STATE.bancoSeen.add(b.equipe+"|"+b.day); });
     STATE.importedFiles = (data.importedFiles||[]).map(function(f){ return Object.assign({}, f, { date:new Date(f.date) }); });
     STATE.fileSignatures = new Set(); STATE.importedFiles.forEach(function(f){ if (f.sig) STATE.fileSignatures.add(f.sig); });
-    if (data.settings) STATE.settings = Object.assign(STATE.settings, data.settings);
+    if (data.settings){
+      /* ligações de OS, PDAs, exclusões e nomes: junta com o que já está aqui (o que você fez neste computador não se perde) */
+      var loc = STATE.settings, ns = data.settings, junta = {};
+      ["pdaAtrib","osExcluidas","pdaModo","nomeMap"].forEach(function(c){ if (loc[c] || ns[c]) junta[c] = Object.assign({}, ns[c]||{}, loc[c]||{}); });
+      if (Array.isArray(loc.pdaNomes) || Array.isArray(ns.pdaNomes)){ var u = (ns.pdaNomes||[]).slice(); (loc.pdaNomes||[]).forEach(function(x){ if (u.indexOf(x)===-1) u.push(x); }); junta.pdaNomes = u; }
+      STATE.settings = Object.assign(STATE.settings, ns, junta);
+    }
     STATE.filters.metaPct = STATE.settings.metaPct;
     recomputeDailyAgg();
     return Promise.all([
@@ -4414,7 +4467,7 @@ window.__APP__ = {
   employeeSummary: employeeSummary, scopeSummary: scopeSummary,
   employeesForScope: employeesForScope, employeeOSList: employeeOSList,
   importFiles: importFiles, removeImportedFile: removeImportedFile, clearAllData: clearAllData,
-  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, normKey: normKey, nomeScore: nomeScore, osKey: osKey, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
+  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, normKey: normKey, nomeScore: nomeScore, osKey: osKey, osDesliga: osDesliga, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, pdaModo: pdaModo, pdaDonoPadrao: pdaDonoPadrao, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
   effClass: effClass, recArea: recArea, colabBaseOf: colabBaseOf, isInactive: isInactive,
   scopeRange: scopeRange, scopeWorkdays: scopeWorkdays, isoToDate: isoToDate, dateToISO: dateToISO,
   dayKeyToDate: dayKeyToDate, saveSettings: saveSettings, distinctResultados: distinctResultados,
@@ -6547,24 +6600,24 @@ function pdaSugere(obs, idx){
 }
 function renderPDA(){
   var box = document.getElementById("pdaCard"); if (!box) return;
-  var pdas = A.pdaNomes(), atr = A.pdaAtrib();
+  var pdas = A.pdaNomes(), atr = A.pdaAtrib(), modos = A.pdaModo();
   var nomes = A.nomesPlanilha(), idx = A.painelIdx(), temPainel = A.painelAtivo();
   var conf = {}; nomesConferencia().forEach(function(x){ conf[x.k] = x; });
   /* ---------- 1) quais nomes são PDA ---------- */
   var qN = A.normKey(UI.pdaBuscaNome||""), mostra = UI.pdaMostra || (temPainel ? "fora" : "todos");
   var lista = nomes.map(function(x){ var k = A.normKey(x.orig), c = conf[k]; return { orig:x.orig, k:k, os:x.os, pda: pdas.indexOf(k)!==-1, st: c ? c.st : "", noPainel: !!idx[k] }; })
-    .filter(function(x){ if (qN && x.k.indexOf(qN)===-1) return false; if (mostra==="pda") return x.pda; if (mostra==="fora") return x.pda || !x.noPainel; return true; })
+    .filter(function(x){ if (qN && x.k.indexOf(qN)===-1) return false; if (mostra==="pda") return x.pda; if (mostra==="fora") return x.pda || !x.noPainel; if (mostra==="painel") return x.noPainel; return true; })
     .sort(function(a,b){ return (b.pda-a.pda) || b.os-a.os || a.orig.localeCompare(b.orig); });
   /* ---------- 2) todas as OS dos PDAs ---------- */
   var todas = STATE.records.filter(function(r){ return r._pda; });
   var meses = {}; todas.forEach(function(r){ if (r.dataInicio){ var k = r.dataInicio.getFullYear()+"-"+String(r.dataInicio.getMonth()+1).padStart(2,"0"); meses[k] = (meses[k]||0)+1; } });
   var mesK = Object.keys(meses).sort().reverse();
   var fP = UI.pdaFiltroNome || "todos", fM = UI.pdaMes || "todos", fS = UI.pdaFiltro || "pend", qOS = String(UI.pdaBuscaOS||"").trim();
-  var porPda = {}; todas.forEach(function(r){ var k = A.normKey(r._orig); var e = porPda[k] || (porPda[k] = { orig:r._orig, n:0, pend:0 }); e.n++; if (r._pdaPend) e.pend++; });
+  var porPda = {}; todas.forEach(function(r){ var k = A.normKey(r._orig); var e = porPda[k] || (porPda[k] = { orig:r._orig, n:0, pend:0 }); e.n++; if (r._pdaPend || r._pdaPad) e.pend++; });
   var filtradas = todas.filter(function(r){
     if (fP!=="todos" && A.normKey(r._orig)!==fP) return false;
     if (fM!=="todos" && (!r.dataInicio || (r.dataInicio.getFullYear()+"-"+String(r.dataInicio.getMonth()+1).padStart(2,"0"))!==fM)) return false;
-    if (fS==="pend" && !r._pdaPend) return false; if (fS==="atr" && r._pdaPend) return false;
+    if (fS==="pend" && !r._pdaPend && !r._pdaPad) return false; if (fS==="atr" && (r._pdaPend || r._pdaPad)) return false;
     if (qOS && String(r.numOS||"").indexOf(qOS)===-1 && A.normKey((r.obs||"")+" "+(r.nota||"")).indexOf(A.normKey(qOS))===-1) return false;
     return true;
   }).sort(function(a,b){ return b._t-a._t; });
@@ -6582,10 +6635,14 @@ function renderPDA(){
     + '<div class="card pda-sel">'
       + cardHead("Quais nomes ligar OS a OS?", "marque os nomes de PDA ou que não batem com ninguém · as OS deles só contam depois de ligadas a um colaborador")
       + '<div class="pda-st"><div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBN" placeholder="Buscar nome da planilha..." value="'+esc(UI.pdaBuscaNome||"")+'"></div>'
-        + '<div class="seg">'+[["fora", temPainel ? "Fora do Painel" : "Sugeridos"],["pda","Só PDA ("+pdas.length+")"],["todos","Todos"]].map(function(o){ return '<button type="button" data-mo="'+o[0]+'" class="'+(mostra===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div></div>'
+        + '<div class="seg">'+[["fora", temPainel ? "Fora do Painel" : "Sugeridos"]].concat(temPainel ? [["painel","No Painel"]] : []).concat([["pda","PDA ("+pdas.length+")"],["todos","Todos"]]).map(function(o){ return '<button type="button" data-mo="'+o[0]+'" class="'+(mostra===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div></div>'
       + '<div class="pda-nl">'+(lista.length ? lista.slice(0, 300).map(function(x){
-          return '<label class="pda-n'+(x.pda?" on":"")+'"><input type="checkbox" data-pk="'+esc(x.k)+'" data-po="'+esc(x.orig)+'"'+(x.pda?" checked":"")+'>'
-            + '<span class="pda-sw"><i></i></span><div><b>'+esc(x.orig)+'</b><span>'+fmtInt(x.os)+' OS'+(x.pda ? (porPda[x.k] && porPda[x.k].pend ? ' · <em class="p">'+fmtInt(porPda[x.k].pend)+' sem dono</em>' : ' · <em class="ok">todas ligadas</em>') : (x.noPainel ? ' · no Painel' : (temPainel ? ' · fora do Painel' : '')))+'</span></div></label>';
+          var comp = x.pda && modos[x.k]==="comp", donoP = comp ? A.pdaDonoPadrao(x.k, x.orig) : null, pd = porPda[x.k] && porPda[x.k].pend;
+          return '<div class="pda-nw'+(x.pda?" on":"")+'"><label class="pda-n'+(x.pda?" on":"")+'"><input type="checkbox" data-pk="'+esc(x.k)+'" data-po="'+esc(x.orig)+'"'+(x.pda?" checked":"")+'>'
+            + '<span class="pda-sw"><i></i></span><div><b>'+esc(x.orig)+'</b><span>'+fmtInt(x.os)+' OS'+(x.pda ? (pd ? ' · <em class="p">'+fmtInt(pd)+(comp ? ' com o dono' : ' sem dono')+'</em>' : ' · <em class="ok">todas ligadas</em>') : (x.noPainel ? ' · no Painel' : (temPainel ? ' · fora do Painel' : '')))+'</span></div></label>'
+            + (x.pda ? '<div class="pda-md"><button type="button" data-pmk="'+esc(x.k)+'" data-pm="so" class="'+(!comp?"on":"")+'" title="Nenhuma OS conta para ninguém até você ligar">Só PDA</button><button type="button" data-pmk="'+esc(x.k)+'" data-pm="comp" class="'+(comp?"on":"")+'" title="As OS contam para o dono do PDA; você troca só as que outra pessoa fez">Dele + outros</button></div>'
+              + '<div class="pda-mdx">'+(comp ? (donoP ? 'As OS contam para <b>'+esc(titleCase(donoP))+'</b> até você ligar a outra pessoa.' : 'Esse nome não está no Painel — as OS ficam sem dono.') : 'Nenhuma OS conta para ninguém até ser ligada a quem fez.')+'</div>' : '')
+            + '</div>';
         }).join("") : '<div class="empty-state">Nenhum nome neste filtro.</div>')+'</div>'
     + '</div>'
 
@@ -6593,7 +6650,7 @@ function renderPDA(){
       + cardHead("OS para ligar", fmtInt(todas.length)+" OS em "+fmtInt(Object.keys(porPda).length)+" nome(s) · "+fmtInt(nPend)+" sem dono · todos os meses importados")
       + (todas.length ? (
         '<div class="pda-fl">'
-          + '<div class="field"><select id="pdaFP"><option value="todos">Todos os PDAs</option>'+Object.keys(porPda).map(function(k){ return '<option value="'+esc(k)+'"'+(fP===k?" selected":"")+'>'+esc(porPda[k].orig)+' ('+fmtInt(porPda[k].pend)+' sem dono)</option>'; }).join("")+'</select></div>'
+          + '<div class="field"><select id="pdaFP"><option value="todos">Todos os PDAs</option>'+Object.keys(porPda).map(function(k){ return '<option value="'+esc(k)+'"'+(fP===k?" selected":"")+'>'+esc(porPda[k].orig)+' ('+fmtInt(porPda[k].pend)+(modos[k]==="comp" ? ' com o dono' : ' sem dono')+')</option>'; }).join("")+'</select></div>'
           + '<div class="field"><select id="pdaFM"><option value="todos">Todos os meses</option>'+mesK.map(function(k){ var p2 = k.split("-"); return '<option value="'+k+'"'+(fM===k?" selected":"")+'>'+MC[+p2[1]-1]+'/'+p2[0]+' ('+fmtInt(meses[k])+')</option>'; }).join("")+'</select></div>'
           + '<div class="seg">'+[["pend","Sem dono"],["atr","Ligadas"],["todas","Todas"]].map(function(o){ return '<button type="button" data-fs="'+o[0]+'" class="'+(fS===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'
           + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBO" placeholder="Nº da OS ou texto da observação" value="'+esc(UI.pdaBuscaOS||"")+'"></div>'
@@ -6615,7 +6672,7 @@ function renderPDA(){
             return '<div class="pda-d2"><label class="pda-dh2"><input type="checkbox" data-dia="'+esc(dk)+'"><b>'+(dt ? fmtDateBR(dt)+' · '+DOW[dt.getDay()] : d)+'</b><span class="pn">'+IC('phone','i-sm')+esc(rs[0]._orig)+'</span><span>'+fmtInt(rs.length)+' OS · '+(rs[0].dataInicio ? rs[0].dataInicio.toTimeString().slice(0,5) : "")+' → '+(rs[rs.length-1].dataInicio ? rs[rs.length-1].dataInicio.toTimeString().slice(0,5) : "")+'</span>'
               + (Object.keys(donos).length ? '<em>'+Object.keys(donos).map(function(n){ return esc(titleCase(n).split(" ")[0]); }).join(", ")+'</em>' : '')+'</label>'
               + rs.map(function(r){ var key = A.osKey(r), dono = atr[key];
-                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'">'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span>'+(r.nota ? '<button type="button" class="pda-nb'+(UI.pdaNotas?" on":"")+'" data-nota="'+esc(key)+'" title="Ver a nota da OS (coluna V)">'+IC('file','i-sm')+'Nota</button>' : '<span></span>')+'<span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
+                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'">'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span>'+(r.nota ? '<button type="button" class="pda-nb'+(UI.pdaNotas?" on":"")+'" data-nota="'+esc(key)+'" title="Ver a nota da OS (coluna V)">'+IC('file','i-sm')+'Nota</button>' : '<span></span>')+'<span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (r._pdaPad && !sug[key] ? '<em class="pad" title="PDA compartilhado: conta para o dono até você ligar a outra pessoa">com '+esc(titleCase(r.equipe).split(" ").slice(0,2).join(" "))+'</em>' : sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
                     + (r.nota ? '<span class="nt" data-nt="'+esc(key)+'"'+(UI.pdaNotas ? '' : ' hidden')+'><b>Nota</b>'+pdaMarca(r.nota, sug[key] || dono)+'</span>' : '')
                     + (r.obs ? '<span class="o">'+IC('file','i-sm')+pdaMarca(r.obs, sug[key] || dono)+'</span>' : '')+'</label>';
                 }).join("")
@@ -6631,9 +6688,14 @@ function renderPDA(){
   var bn = document.getElementById("pdaBN");
   bn.addEventListener("input", debounce(function(){ UI.pdaBuscaNome = bn.value; renderPDA(); var b2 = document.getElementById("pdaBN"); b2.focus(); b2.setSelectionRange(b2.value.length, b2.value.length); }, 200));
   box.querySelectorAll("[data-mo]").forEach(function(b){ b.onclick = function(){ UI.pdaMostra = b.dataset.mo; renderPDA(); }; });
+  box.querySelectorAll("[data-pm]").forEach(function(b){ b.onclick = function(e){
+    e.preventDefault(); var k = b.dataset.pmk;
+    if (b.dataset.pm==="comp") modos[k] = "comp"; else delete modos[k];
+    nomesAplicar(b.dataset.pm==="comp" ? "As OS desse PDA contam para o dono até você trocar" : "Agora toda OS desse PDA precisa ser ligada a alguém");
+  }; });
   box.querySelectorAll("[data-pk]").forEach(function(c){ c.onchange = function(){
     var k = c.dataset.pk, i = pdas.indexOf(k);
-    if (c.checked){ if (i===-1) pdas.push(k); delete A.nomeMap()[k]; } else if (i!==-1) pdas.splice(i, 1);
+    if (c.checked){ if (i===-1) pdas.push(k); if (!A.painelIdx()[k]) delete A.nomeMap()[k]; } else { if (i!==-1) pdas.splice(i, 1); delete modos[k]; }
     nomesAplicar(c.checked ? c.dataset.po+" agora é PDA" : c.dataset.po+" não é mais PDA");
   }; });
   if (!todas.length) return;
@@ -6674,7 +6736,7 @@ function renderPDA(){
     if (!ks.length){ A.toast("Selecione as OS que quer excluir.", "err"); return; }
     if (!confirm("Excluir "+ks.length+" OS do painel?\n\nElas somem de todos os indicadores e não voltam quando você importar a planilha de novo.")) return;
     var ex = SETTINGS.osExcluidas || (SETTINGS.osExcluidas = {}), set = {};
-    ks.forEach(function(k){ ex[k] = 1; set[k] = 1; delete atr[k]; });
+    ks.forEach(function(k){ ex[k] = 1; set[k] = 1; A.osDesliga(atr, k); });
     STATE.records = STATE.records.filter(function(r){ return !set[A.osKey(r)]; });
     A.compactDB();
     nomesAplicar(fmtInt(ks.length)+" OS excluída(s)");
@@ -6687,7 +6749,7 @@ function renderPDA(){
   };
   document.getElementById("pdaLimpar").onclick = function(){
     var ks = Array.prototype.map.call(box.querySelectorAll("[data-os]:checked"), function(c){ return c.dataset.os; }); if (!ks.length) return;
-    ks.forEach(function(k){ delete atr[k]; }); nomesAplicar(fmtInt(ks.length)+" OS sem dono novamente");
+    ks.forEach(function(k){ A.osDesliga(atr, k); }); nomesAplicar(fmtInt(ks.length)+" OS sem dono novamente");
   };
 }
 
