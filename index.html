@@ -2466,6 +2466,24 @@ body.pres-on{overflow:hidden;}
 .co-sem{font-size:12.5px;color:var(--text-muted);padding:10px 0 4px;}
 .co-tag{position:absolute;top:12px;right:12px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--warning-bg);color:var(--warning);}
 #page-colaboradores{display:flex;flex-direction:column;gap:16px;}
+.mz-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+@media (max-width:1000px){ .mz-g{grid-template-columns:1fr;} }
+.mz-side{display:flex;flex-direction:column;gap:16px;position:sticky;top:120px;}
+.mz-l{display:flex;flex-direction:column;gap:5px;max-height:620px;overflow:auto;padding-right:2px;}
+.mz-i,.mz-p{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;}
+.mz-i input{width:16px;height:16px;accent-color:var(--brand);flex:none;}
+.mz-i.on{border-color:rgba(var(--ac-rgb),.45);background:var(--brand-soft-2);}
+.mz-av{width:30px !important;height:30px !important;font-size:11px !important;flex:none;overflow:hidden;} .mz-av img{width:100%;height:100%;object-fit:cover;}
+.mz-i div,.mz-p div,.mz-s div,.mz-f div{min-width:0;flex:1;} .mz-i b,.mz-p b,.mz-s b,.mz-f b{display:block;font-size:12.5px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mz-i span,.mz-p span,.mz-s span,.mz-f span{font-size:11px;color:var(--text-muted);}
+.mz-ps{display:flex;flex-direction:column;gap:6px;}
+.mz-p input{display:none;} .mz-p i{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-strong);flex:none;}
+.mz-p.on{border-color:var(--brand);background:var(--brand-soft-2);} .mz-p.on i{border:5px solid var(--brand);}
+.mz-p em{font-style:normal;font-size:11px;font-weight:700;color:var(--brand);} .mz-p em.x{color:var(--text-muted);font-weight:600;}
+.mz-ac{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
+.mz-sg{display:flex;flex-direction:column;gap:6px;}
+.mz-s,.mz-f{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap;}
+.mz-eq{font-weight:800;color:var(--brand) !important;font-size:13px !important;}
 /* perfil: voltar sempre visível */
 .pv-volta{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 0;background:linear-gradient(var(--page-plane) 70%, transparent);}
 .pv-volta button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:var(--shadow-sm);}
@@ -3501,6 +3519,13 @@ function osBusca(map, r){
   return map[k];
 }
 /* modo de cada nome PDA: "so" (padrão — toda OS precisa ser ligada) ou "comp" (PDA de alguém que outros também usam: a OS fica com o dono até você trocar) */
+/* perfis mesclados: { "NOME DUPLICADO": "NOME QUE FICA" } — vale de vez, em toda importação */
+function mesclas(){ var S = SET(); if (!S.mesclas) S.mesclas = {}; return S.mesclas; }
+function mesclaFinal(n){
+  var m = SET().mesclas; if (!m || !n) return n;
+  var x = n, i = 0; while (m[upc(x)] && i++ < 8) x = m[upc(x)];
+  return x;
+}
 function pdaModo(){ var S = SET(); if (!S.pdaModo) S.pdaModo = {}; return S.pdaModo; }
 function pdaDonoPadrao(k, orig){
   var m = nomeMap()[k]; if (m && m!=="__IGNORAR") return m;
@@ -3562,14 +3587,14 @@ function aplicaNomes(){
     var r = recs[i];
     if (r._orig===undefined) r._orig = r.equipe;
     var x = resolveNome(r._orig, r);
-    r.equipe = x.nome; r._fora = !!x.fora; r._pda = !!x.pda; r._pdaPend = !!x.pend; r._pdaPad = !!x.padrao;
+    r.equipe = x.pend ? x.nome : mesclaFinal(x.nome); r._fora = !!x.fora; r._pda = !!x.pda; r._pdaPend = !!x.pend; r._pdaPad = !!x.padrao;
   }
   osIdxReset();
   if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
   (STATE.bancoRows||[]).forEach(function(b){
     if (b._orig===undefined) b._orig = b.equipe;
     var x = resolveNome(b._orig, null);
-    b.equipe = x.pda && !x.padrao ? "PDA · "+b._orig : x.nome; b._fora = !!x.fora || (!!x.pda && !x.padrao);
+    b.equipe = x.pda && !x.padrao ? "PDA · "+b._orig : mesclaFinal(x.nome); b._fora = !!x.fora || (!!x.pda && !x.padrao);
   });
 }
 /* nomes distintos que vieram nas planilhas, com contagem e situação */
@@ -4454,7 +4479,7 @@ function aplicarBackup(data){
     if (data.settings){
       /* ligações de OS, PDAs, exclusões e nomes: junta com o que já está aqui (o que você fez neste computador não se perde) */
       var loc = STATE.settings, ns = data.settings, junta = {};
-      ["pdaAtrib","osExcluidas","pdaModo","nomeMap"].forEach(function(c){ if (loc[c] || ns[c]) junta[c] = Object.assign({}, ns[c]||{}, loc[c]||{}); });
+      ["pdaAtrib","osExcluidas","pdaModo","nomeMap","mesclas"].forEach(function(c){ if (loc[c] || ns[c]) junta[c] = Object.assign({}, ns[c]||{}, loc[c]||{}); });
       if (Array.isArray(loc.pdaNomes) || Array.isArray(ns.pdaNomes)){ var u = (ns.pdaNomes||[]).slice(); (loc.pdaNomes||[]).forEach(function(x){ if (u.indexOf(x)===-1) u.push(x); }); junta.pdaNomes = u; }
       STATE.settings = Object.assign(STATE.settings, ns, junta);
     }
@@ -4482,7 +4507,7 @@ window.__APP__ = {
   employeeSummary: employeeSummary, scopeSummary: scopeSummary,
   employeesForScope: employeesForScope, employeeOSList: employeeOSList,
   importFiles: importFiles, removeImportedFile: removeImportedFile, clearAllData: clearAllData,
-  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, normKey: normKey, nomeScore: nomeScore, osKey: osKey, osDesliga: osDesliga, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, pdaModo: pdaModo, pdaDonoPadrao: pdaDonoPadrao, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
+  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, normKey: normKey, nomeScore: nomeScore, osKey: osKey, osDesliga: osDesliga, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, mesclas: mesclas, mesclaFinal: mesclaFinal, pdaModo: pdaModo, pdaDonoPadrao: pdaDonoPadrao, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
   effClass: effClass, recArea: recArea, colabBaseOf: colabBaseOf, isInactive: isInactive,
   scopeRange: scopeRange, scopeWorkdays: scopeWorkdays, isoToDate: isoToDate, dateToISO: dateToISO,
   dayKeyToDate: dayKeyToDate, saveSettings: saveSettings, distinctResultados: distinctResultados,
@@ -6586,7 +6611,7 @@ function renderNomes(){
 
 /* ---------- PDA ---------- */
 function pdaOficiais(){
-  var p = A.painelCfg(), l = (p.lista||[]).map(function(c){ return up(c.nome); });
+  var p = A.painelCfg(), mz = A.mesclas(), l = (p.lista||[]).map(function(c){ return up(c.nome); }).filter(function(n){ return !mz[n]; });
   if (!l.length) l = A.distinctEmployees({}).filter(function(n){ return n.indexOf("PDA · ")!==0; });
   return l.sort(function(a,b){ return a.localeCompare(b, "pt-BR"); });
 }
@@ -7471,9 +7496,83 @@ function gestaoBind(){}
 
 function colabPessoas(){
   var set = {};
+  var mz = A.mesclas();
   A.allEmployees().forEach(function(n){ if (n.indexOf("PDA · ")!==0) set[up(n)] = 1; });
   (A.painelCfg().lista||[]).forEach(function(c){ set[up(c.nome)] = 1; });
-  return Object.keys(set);
+  return Object.keys(set).filter(function(n){ return !mz[n]; });
+}
+/* ---------- Mesclar perfis duplicados ---------- */
+function mesclarAplicar(dups, principal){
+  var mz = A.mesclas(), P = up(principal), cods = acessoCfg().codigos || {}, vm = veicMapa(), cb = SETTINGS.colabBase || (SETTINGS.colabBase = {});
+  dups.forEach(function(d){
+    d = up(d); if (d===P) return;
+    mz[d] = P;
+    Object.keys(mz).forEach(function(k){ if (mz[k]===d) mz[k] = P; });   /* quem apontava pro duplicado agora aponta pro principal */
+    if (!cods[P] && cods[d]) cods[P] = cods[d];                          /* a chave do duplicado passa pro principal se ele não tiver */
+    delete cods[d];
+    if (!vm[P] && vm[d]) vm[P] = vm[d]; delete vm[d];
+    if (!cb[P] && cb[d]) cb[P] = cb[d]; delete cb[d];
+  });
+  delete mz[P];
+  nomesAplicar(null);
+}
+function mesclarSugestoes(pessoas){
+  var mz = A.mesclas(), out = [], porTok = {};
+  pessoas.forEach(function(n){ A.normKey(n).split(" ").filter(function(t){ return t.length>=3; }).slice(0, 1).forEach(function(t){ (porTok[t] || (porTok[t] = [])).push(n); }); });
+  var visto = {};
+  Object.keys(porTok).forEach(function(t){
+    var l = porTok[t]; if (l.length<2 || l.length>60) return;
+    for (var i=0;i<l.length;i++) for (var j=i+1;j<l.length;j++){
+      var a = l[i], b = l[j], k = a<b ? a+"|"+b : b+"|"+a; if (visto[k]) continue; visto[k] = 1;
+      var sc = A.nomeScore(a, b); if (sc>=0.75) out.push({ a:a, b:b, sc:sc });
+    }
+  });
+  var ign = SETTINGS.mesclaIgnora || {};
+  return out.filter(function(x){ return !ign[x.a<x.b ? x.a+"|"+x.b : x.b+"|"+x.a]; }).sort(function(x, y){ return y.sc-x.sc; }).slice(0, 40);
+}
+function renderMesclar(el){
+  var mz = A.mesclas(), pessoas = colabPessoas().sort(function(a,b){ return a.localeCompare(b, "pt-BR"); });
+  var nOS = {}; STATE.records.forEach(function(r){ if (r._pdaPend) return; var n = up(r.equipe); nOS[n] = (nOS[n]||0)+1; });
+  var info = function(n){ var p = A.painelAtivo() ? A.painelInfo(n) : null; return fmtInt(nOS[n]||0)+' OS'+(p ? ' · no Painel'+(p.matricula ? ' · mat. '+esc(p.matricula) : '') : '')+' · '+esc(employeeArea(n)||"sem base"); };
+  var sel = UI.mzSel || (UI.mzSel = []), q = A.normKey(UI.mzBusca||"");
+  sel = UI.mzSel = sel.filter(function(n){ return pessoas.indexOf(n)!==-1; });
+  var princ = sel.indexOf(UI.mzPrinc)!==-1 ? UI.mzPrinc : (sel[0] || "");
+  var sug = mesclarSugestoes(pessoas);
+  var lista = pessoas.filter(function(n){ return !q || A.normKey(n).indexOf(q)!==-1; }).slice(0, 200);
+  var feitos = {}; Object.keys(mz).forEach(function(d){ var p = mz[d]; (feitos[p] || (feitos[p] = [])).push(d); });
+  el.innerHTML =
+    '<div class="mz-g">'
+    + '<div class="card">'
+      + cardHead("Juntar perfis", "marque os perfis que são a mesma pessoa e escolha qual fica · vale de vez, mesmo importando novos relatórios")
+      + '<div class="search-input-wrap" style="margin-bottom:10px;"><span class="sic">'+IC('search')+'</span><input type="search" id="mzBusca" placeholder="Buscar nome..." value="'+esc(UI.mzBusca||"")+'"></div>'
+      + '<div class="mz-l">'+lista.map(function(n){ var on = sel.indexOf(n)!==-1;
+          return '<label class="mz-i'+(on?" on":"")+'"><input type="checkbox" data-mzs="'+esc(n)+'"'+(on?" checked":"")+'><span class="co-av mz-av">'+(painelFoto(n) ? '<img src="'+painelFoto(n)+'" alt="">' : esc(initials(n)))+'</span><div><b>'+esc(titleCase(n))+'</b><span>'+info(n)+'</span></div></label>'; }).join("")+'</div>'
+    + '</div>'
+    + '<div class="mz-side">'
+      + '<div class="card mz-box">'
+        + cardHead("Qual perfil fica?", sel.length<2 ? "marque pelo menos 2 perfis na lista" : "os outros "+(sel.length-1)+" passam a contar como este")
+        + (sel.length ? '<div class="mz-ps">'+sel.map(function(n){ return '<label class="mz-p'+(n===princ?" on":"")+'"><input type="radio" name="mzPr" value="'+esc(n)+'"'+(n===princ?" checked":"")+'><i></i><div><b>'+esc(titleCase(n))+'</b><span>'+info(n)+'</span></div>'+(n===princ ? '<em>fica</em>' : '<em class="x">some</em>')+'</label>'; }).join("")+'</div>' : '<div class="empty-state" style="padding:18px;">Nenhum perfil marcado.</div>')
+        + '<div class="mz-ac"><button type="button" class="btn btn-sm btn-ghost" id="mzLimpa"'+(sel.length?"":" disabled")+'>Limpar</button><button type="button" class="btn btn-sm btn-primary" id="mzOk"'+(sel.length>=2?"":" disabled")+'>'+IC('check','i-sm')+' Mesclar</button></div>'
+      + '</div>'
+      + (sug.length ? '<div class="card">'+cardHead("Parecem a mesma pessoa", fmtInt(sug.length)+" sugestão(ões) pelo nome")
+          + '<div class="mz-sg">'+sug.map(function(x, i){ return '<div class="mz-s"><div><b>'+esc(titleCase(x.a))+'</b><span>'+fmtInt(nOS[x.a]||0)+' OS</span></div><span class="mz-eq">=</span><div><b>'+esc(titleCase(x.b))+'</b><span>'+fmtInt(nOS[x.b]||0)+' OS</span></div><button type="button" class="btn btn-sm" data-mzsug="'+i+'">Escolher</button><button type="button" class="btn btn-sm btn-ghost" data-mzign="'+i+'" title="Não são a mesma pessoa">✕</button></div>'; }).join("")+'</div></div>' : '')
+      + (Object.keys(feitos).length ? '<div class="card">'+cardHead("Perfis já mesclados", "desfaça se juntou errado")
+          + '<div class="mz-sg">'+Object.keys(feitos).sort().map(function(p){ return '<div class="mz-f"><div><b>'+esc(titleCase(p))+'</b><span>recebe: '+feitos[p].map(function(d){ return esc(titleCase(d)); }).join(", ")+'</span></div>'+feitos[p].map(function(d){ return '<button type="button" class="btn btn-sm btn-ghost" data-mzdes="'+esc(d)+'" title="Separar de novo">Separar '+esc(titleCase(d).split(" ")[0])+'</button>'; }).join("")+'</div>'; }).join("")+'</div></div>' : '')
+    + '</div></div>';
+  var bus = document.getElementById("mzBusca");
+  bus.oninput = A.debounce(function(){ UI.mzBusca = bus.value; renderMesclar(el); var b2 = document.getElementById("mzBusca"); b2.focus(); b2.setSelectionRange(b2.value.length, b2.value.length); }, 200);
+  el.querySelectorAll("[data-mzs]").forEach(function(c){ c.onchange = function(){ var n = c.dataset.mzs; if (c.checked){ if (sel.indexOf(n)===-1) sel.push(n); } else UI.mzSel = sel.filter(function(x){ return x!==n; }); renderMesclar(el); }; });
+  el.querySelectorAll('input[name="mzPr"]').forEach(function(r){ r.onchange = function(){ UI.mzPrinc = r.value; renderMesclar(el); }; });
+  document.getElementById("mzLimpa").onclick = function(){ UI.mzSel = []; UI.mzPrinc = ""; renderMesclar(el); };
+  document.getElementById("mzOk").onclick = function(){
+    var dups = sel.filter(function(n){ return n!==princ; });
+    if (!confirm("Mesclar "+dups.map(titleCase).join(", ")+" em "+titleCase(princ)+"?\n\nTodas as OS passam a contar para "+titleCase(princ)+", inclusive nas próximas importações. Dá para separar depois.")) return;
+    mesclarAplicar(dups, princ); UI.mzSel = []; UI.mzPrinc = "";
+    A.toast(dups.length+" perfil(is) mesclado(s) em "+titleCase(princ), "ok"); renderColaboradores();
+  };
+  el.querySelectorAll("[data-mzsug]").forEach(function(b){ b.onclick = function(){ var x = sug[+b.dataset.mzsug]; UI.mzSel = [x.a, x.b]; UI.mzPrinc = (nOS[x.b]||0)>(nOS[x.a]||0) ? x.b : x.a; renderMesclar(el); el.querySelector(".mz-box").scrollIntoView({ behavior:"smooth", block:"center" }); }; });
+  el.querySelectorAll("[data-mzign]").forEach(function(b){ b.onclick = function(){ var x = sug[+b.dataset.mzign], ig = SETTINGS.mesclaIgnora || (SETTINGS.mesclaIgnora = {}); ig[x.a<x.b ? x.a+"|"+x.b : x.b+"|"+x.a] = 1; saveSettings(); renderMesclar(el); }; });
+  el.querySelectorAll("[data-mzdes]").forEach(function(b){ b.onclick = function(){ var d = b.dataset.mzdes; if (!confirm("Separar "+titleCase(d)+" de novo? As OS dele voltam para o próprio nome.")) return; delete mz[d]; nomesAplicar(titleCase(d)+" separado de novo"); renderColaboradores(); }; });
 }
 function renderColaboradores(){
   if (UI.perfil) return renderPerfil(UI.perfil);
@@ -7513,9 +7612,9 @@ function renderColaboradores(){
         + '<div><b>'+fmtInt(nCarro)+'<small> / '+fmtInt(nMoto)+'</small></b><span>carro / moto</span></div>'
         + '<div class="g"><b>'+fmtInt(nChave)+'</b><span>com chave de acesso</span></div>'
         + '<div><b>'+fmtInt(dados.filter(function(d){ return d.foto; }).length)+'</b><span>com foto do Painel</span></div></div>'
-      + '<div class="seg co-abas">'+[["cards","Cartões"],["lista","Lista"],["ajustes","Ajustes de base"]].map(function(o){ return '<button type="button" data-aba="'+o[0]+'" class="'+(aba===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'
+      + '<div class="seg co-abas">'+[["cards","Cartões"],["lista","Lista"],["mesclar","Mesclar perfis"+(Object.keys(A.mesclas()).length ? " ("+Object.keys(A.mesclas()).length+")" : "")],["ajustes","Ajustes de base"]].map(function(o){ return '<button type="button" data-aba="'+o[0]+'" class="'+(aba===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'
     + '</div>'
-    + (aba==="ajustes" ? '<div id="colAjustes"></div>' :
+    + (aba==="ajustes" ? '<div id="colAjustes"></div>' : aba==="mesclar" ? '<div id="colMesclar"></div>' :
       '<div class="co-bar">'
         + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="colBusca" placeholder="Buscar nome ou matrícula..." value="'+esc(UI.colBusca||"")+'"></div>'
         + '<div class="co-chips">'+[["todas","Todas", dados.length]].concat(bases.map(function(b){ return [b, b, porBase[b]]; })).map(function(x){
@@ -7555,6 +7654,7 @@ function renderColaboradores(){
   el.querySelectorAll(".co-abas [data-aba]").forEach(function(b){ b.onclick = function(){ UI.colAba = b.dataset.aba; renderColaboradores(); }; });
   el.onclick = null;
   if (aba==="ajustes"){ renderColabAjustes(document.getElementById("colAjustes")); return; }
+  if (aba==="mesclar"){ renderMesclar(document.getElementById("colMesclar")); return; }
   el.querySelectorAll("[data-cb]").forEach(function(b){ b.onclick = function(){ UI.colBase = b.dataset.cb; renderColaboradores(); }; });
   document.getElementById("colOrd").onchange = function(e){ UI.colOrd = e.target.value; renderColaboradores(); };
   document.getElementById("colSit").onchange = function(e){ UI.colSit = e.target.value; renderColaboradores(); };
