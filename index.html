@@ -2412,6 +2412,28 @@ body.pres-on{overflow:hidden;}
 .tb-nuvem.s-erro{border-color:rgba(239,68,68,.45);color:var(--critical);} .tb-nuvem.s-erro i{background:var(--critical);}
 .tb-nuvem.s-off{border-style:dashed;color:var(--brand);border-color:rgba(var(--ac-rgb),.5);}
 @keyframes nvPulse{50%{opacity:.35;}}
+.ex-box{max-width:520px;}
+.nv-box .nv-h .nv-i.ex-i{background:rgba(229,72,77,.16) !important;background-image:none !important;color:#e5484d !important;box-shadow:none !important;} .nv-box .nv-h .nv-i.ex-i svg{stroke:#e5484d !important;}
+.ex-bar .search-input-wrap input{width:100%;height:36px;}
+.ex-box input[type=password]{width:100%;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:14px;} .ex-box input[type=password]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(var(--ac-rgb),.18);}
+.ex-l{display:flex;flex-direction:column;gap:4px;max-height:170px;overflow:auto;padding:8px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);}
+.ex-l div{display:flex;gap:10px;align-items:baseline;font-size:12.5px;} .ex-l b{color:var(--text-primary);font-variant-numeric:tabular-nums;} .ex-l span{color:var(--text-muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ex-l em{font-size:11.5px;color:var(--text-muted);}
+.ex-lb{font-size:12px;font-weight:700;color:var(--text-primary);margin-bottom:-6px;} .ex-lb em{font-style:normal;font-weight:500;color:#e5484d;margin-left:4px;}
+.ex-ch{display:flex;flex-wrap:wrap;gap:6px;}
+.ex-ch button{border:1px solid var(--border-strong);background:transparent;color:var(--text-secondary);border-radius:999px;padding:5px 11px;font:600 11.5px/1.2 inherit;font-family:inherit;cursor:pointer;}
+.ex-ch button:hover{border-color:var(--brand);color:var(--brand);} .ex-ch button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);}
+.ex-box textarea{width:100%;resize:vertical;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:13px;}
+.ex-box textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(var(--ac-rgb),.18);}
+.ex-nt{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--text-muted);padding:10px 12px;border-radius:12px;background:rgba(var(--ink),.04);margin-top:4px;} .ex-nt svg{flex:none;margin-top:1px;}
+.btn-danger{background:#e5484d !important;border-color:#e5484d !important;color:#fff !important;} .btn-danger svg{stroke:#fff;} .btn-danger:hover{filter:brightness(1.08);}
+.ex-ck{width:34px;text-align:center;} .ex-ck input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer;}
+tr.ex-sel td{background:rgba(var(--ac-rgb),.08);}
+.ex-td{width:40px;text-align:right;}
+.ex-b{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.45;transition:all .12s;}
+.os-table tr:hover .ex-b{opacity:1;} .ex-b:hover{border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.1);color:#e5484d;} .ex-b:hover svg{stroke:#e5484d;}
+#osFoot .btn-danger{margin-left:auto;}
+.ex-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;} .ex-bar .search-input-wrap{flex:1;min-width:240px;}
+.ex-t td{vertical-align:top;} .ex-sub{display:block;font-size:11px;font-weight:500;margin-top:2px;} .ex-mot{max-width:320px;color:var(--text-primary);}
 .nv-back{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s ease;}
 .nv-box{width:100%;max-width:460px;background:var(--surface-1);border:1px solid var(--border-strong);border-radius:20px;padding:22px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:14px;}
 .nv-h{display:flex;align-items:center;gap:12px;}
@@ -2434,6 +2456,38 @@ body.pres-on{overflow:hidden;}
 .nv-colab span{flex:1;display:flex;flex-direction:column;gap:2px;} .nv-colab b{font-size:13.5px;} .nv-colab em{font-style:normal;font-size:12px;color:var(--text-muted);} .nv-colab i{font-style:normal;font-size:18px;color:var(--text-muted);}
 /* ===== Colaboradores ===== */
 .co-top{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;}
+/* cartão de colaborador (v46) */
+.co-grid{grid-template-columns:repeat(auto-fill,minmax(258px,1fr)) !important;gap:16px !important;}
+.co-c2{padding:0 !important;gap:0 !important;border-radius:22px !important;background:var(--surface-1);box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 6px 20px -14px rgba(0,0,0,.5);}
+.co-c2::before{display:none;}
+.co-c2:hover{transform:translateY(-4px) !important;border-color:color-mix(in srgb, var(--cb) 55%, transparent) !important;box-shadow:0 18px 40px -22px color-mix(in srgb, var(--cb) 70%, transparent) !important;}
+.co-band{position:relative;height:74px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;padding:12px 12px 0;
+  background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--cb) 42%, transparent) 0%, transparent 62%), linear-gradient(135deg, color-mix(in srgb, var(--cb) 22%, var(--surface-2)) 0%, var(--surface-2) 100%);
+  border-bottom:1px solid color-mix(in srgb, var(--cb) 18%, var(--border));}
+.co-bp{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--text-primary);background:color-mix(in srgb, var(--surface-1) 70%, transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb, var(--cb) 35%, transparent);}
+.co-bp i{width:7px;height:7px;border-radius:50%;background:var(--cb);box-shadow:0 0 0 3px color-mix(in srgb, var(--cb) 25%, transparent);}
+.co-st{margin-left:auto;display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--text-muted);background:color-mix(in srgb, var(--surface-1) 70%, transparent);backdrop-filter:blur(6px);}
+.co-st + .co-st{margin-left:0;}
+.co-st.ok{color:var(--good);} .co-st.ok svg{stroke:var(--good);}
+.co-id{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;margin-top:-38px;position:relative;}
+.co-ring{position:relative;padding:3px;border-radius:50%;background:conic-gradient(from 210deg, var(--cb), color-mix(in srgb, var(--cb) 30%, var(--ac2)), var(--cb));box-shadow:0 8px 22px -10px color-mix(in srgb, var(--cb) 80%, transparent);}
+.co-c2 .co-av{width:68px !important;height:68px !important;border-radius:50% !important;border:3px solid var(--surface-1);font-size:20px !important;background:color-mix(in srgb, var(--cb) 18%, var(--surface-2)) !important;color:var(--text-primary) !important;}
+.co-on{position:absolute;right:4px;bottom:4px;width:13px;height:13px;border-radius:50%;background:var(--good);border:2.5px solid var(--surface-1);}
+.co-nm{margin-top:10px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text-primary);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.co-cg{font-size:11.5px;color:var(--text-muted);margin-top:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.co-d2{margin:14px 14px 0 !important;gap:6px !important;}
+.co-d2 > div{padding:9px 10px;border-radius:12px;background:rgba(var(--ink),.035);border:1px solid rgba(var(--ink),.05);min-width:0;}
+.co-d2 span{display:flex !important;align-items:center;gap:5px;font-size:9.5px !important;letter-spacing:.07em !important;}
+.co-d2 span svg{width:12px;height:12px;stroke:var(--text-muted);}
+.co-d2 b{margin-top:3px;font-size:12.5px !important;}
+.co-f3{margin:12px 14px 14px;padding-top:12px !important;justify-content:space-between;flex-wrap:nowrap !important;}
+.co-key{display:inline-flex;align-items:center;gap:6px;min-width:0;height:30px;padding:0 10px;border-radius:9px;background:var(--brand-soft);color:var(--brand);} .co-key svg{stroke:var(--brand);flex:none;}
+.co-key code{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.co-f3 .co-p.gera{height:30px;border-radius:9px;}
+.co-c2 .co-perf{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 12px;border-radius:9px;border:0;background:var(--text-primary);color:var(--surface-1);flex:none;transition:transform .12s ease, background .12s;}
+.co-c2 .co-perf svg{stroke:currentColor;width:13px;height:13px;}
+.co-c2 .co-perf:hover{background:var(--brand);color:#fff;transform:translateX(2px);}
+@media (max-width:760px){ .co-grid{grid-template-columns:1fr !important;} .co-c2 .co-av{width:58px !important;height:58px !important;} .co-band{height:64px;} .co-id{margin-top:-32px;} }
 .co-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1;min-width:280px;}
 .co-k div{padding:14px 16px;border-radius:16px;border:1px solid var(--border);background:var(--surface-1);}
 .co-k b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--text-primary);}
@@ -2907,6 +2961,11 @@ window.__ICON_PATHS__ = {
   layers:'<path d="M12 3.4 3.4 7.6 12 11.8l8.6-4.2L12 3.4Z"/><path d="M3.4 12.2 12 16.4l8.6-4.2"/><path d="M3.4 16.6 12 20.8l8.6-4.2"/>',
   clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 1.9"/>',
   file:'<path d="M13.6 3.4H7.4a1.8 1.8 0 0 0-1.8 1.8v13.6a1.8 1.8 0 0 0 1.8 1.8h9.2a1.8 1.8 0 0 0 1.8-1.8V8.2l-4.8-4.8Z"/><path d="M13.6 3.4v4.8h4.8"/><path d="M8.8 13h6.4"/><path d="M8.8 16.6h6.4"/><path d="M12 13v3.6"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><path d="M12 14.6v2"/>',
+  info:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><path d="M12 7.8h.01"/>',
+  idCard:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><circle cx="9" cy="11.2" r="2"/><path d="M6.2 15.6c.6-1.3 1.6-2 2.8-2s2.2.7 2.8 2"/><path d="M14 10h3.6M14 13.2h2.6"/>',
+  key:'<circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4 19 4"/><path d="M16.2 6.8l2.2 2.2"/><path d="M14.2 8.8l1.8 1.8"/>',
+  chevronRight:'<path d="m9.5 6 6 6-6 6"/>',
   trash:'<path d="M4.6 7h14.8"/><path d="M9.6 7V5.6A1.4 1.4 0 0 1 11 4.2h2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="M6.6 7l.8 11.9a1.9 1.9 0 0 0 1.9 1.8h5.4a1.9 1.9 0 0 0 1.9-1.8L17.4 7"/><path d="M10.4 11v6"/><path d="M13.6 11v6"/>',
   upload:'<path d="M7.6 17.8a4.4 4.4 0 0 1-.4-8.8 6 6 0 0 1 11.3 1.6 3.9 3.9 0 0 1-1 7.2"/><path d="M12 12v8.4"/><path d="M9 15l3-3 3 3"/>',
   pulse:'<path d="M3.6 12h3.6l2-5.4 3.4 10.8 2.2-5.4h5.6"/>',
@@ -3501,7 +3560,7 @@ function osDesliga(map, k){
   delete map[k];
 }
 var OS_KEYS = null;   /* chaves das OS já na base — montado uma vez por recálculo */
-function osBusca(map, r){
+function osBusca(map, r, semMigrar){
   if (!map) return null;
   var k = osKey(r); if (map[k]) return map[k];
   var idx = osIdx(map); if (OSIDX_CACHE.n===0) return null;
@@ -3514,6 +3573,7 @@ function osBusca(map, r){
     if (!OS_KEYS){ OS_KEYS = new Set(); for (var i=0;i<STATE.records.length;i++) OS_KEYS.add(osKey(STATE.records[i])); }
     if (OS_KEYS.has(best.k)) return null;
   }
+  if (semMigrar) return map[best.k];
   map[k] = map[best.k]; OSMAP_MIGROU = true;
   lst.push({ k:k, t:(r.dataInicio ? r.dataInicio.getTime() : (r.dataFim ? r.dataFim.getTime() : null)) }); OSIDX_CACHE.n++;
   return map[k];
@@ -3538,10 +3598,31 @@ function semExcluidas(arr, ex){
   ex = ex || (STATE.settings && STATE.settings.osExcluidas); if (!ex) return arr;
   var ks = Object.keys(ex); if (!ks.length) return arr;
   osIdxReset();
-  var f = arr.filter(function(r){ return !osBusca(ex, r); });
+  var f = arr.filter(function(r){ return !osBusca(ex, r, true); });
   osIdxReset();
-  if (OSMAP_MIGROU){ OSMAP_MIGROU = false; try { idbSetMeta("settings", JSON.parse(JSON.stringify(STATE.settings))); } catch(e){} }
   return f;
+}
+/* exclui OS da produtividade, com justificativa; guarda a OS inteira para poder restaurar na hora */
+function excluirOS(lista, motivo, origem){
+  var S = SET(), ex = S.osExcluidas || (S.osExcluidas = {}), set = {}, agora = Date.now();
+  lista.forEach(function(r){
+    var k = osKey(r); set[k] = 1;
+    ex[k] = { motivo:String(motivo||"").slice(0, 500), em:agora, origem:origem||"", nome:r.equipe||"", orig:r._orig||"", os:r.numOS||"", tss:r.tss||"",
+              di:r.dataInicio ? r.dataInicio.getTime() : null, tipo:r.tipo||"", res:r.resultado||"", cls:r._cls||"", rec:serializeRecord(r) };
+    if (S.pdaAtrib) osDesliga(S.pdaAtrib, k);
+  });
+  STATE.records = STATE.records.filter(function(r){ return !set[osKey(r)]; });
+  return lista.length;
+}
+function restaurarOS(chaves){
+  var ex = SET().osExcluidas || {}, volta = [], tem = {};
+  STATE.records.forEach(function(r){ tem[osKey(r)] = 1; });
+  chaves.forEach(function(k){
+    var e = ex[k]; delete ex[k];
+    if (e && typeof e==="object" && e.rec){ var r = deserializeRecord(e.rec); if (!tem[osKey(r)]){ volta.push(r); tem[osKey(r)] = 1; } }
+  });
+  if (volta.length) STATE.records = STATE.records.concat(volta);
+  return volta.length;
 }
 /* índice da lista oficial: chave normalizada -> nome oficial (maiúsculas) */
 function painelIdx(){
@@ -4507,7 +4588,7 @@ window.__APP__ = {
   employeeSummary: employeeSummary, scopeSummary: scopeSummary,
   employeesForScope: employeesForScope, employeeOSList: employeeOSList,
   importFiles: importFiles, removeImportedFile: removeImportedFile, clearAllData: clearAllData,
-  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, normKey: normKey, nomeScore: nomeScore, osKey: osKey, osDesliga: osDesliga, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, mesclas: mesclas, mesclaFinal: mesclaFinal, pdaModo: pdaModo, pdaDonoPadrao: pdaDonoPadrao, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
+  loadPersisted: loadPersisted, toast: toast, montarBackup: montarBackup, aplicarBackup: aplicarBackup, setNuvemHook: function(fn){ NUVEM_HOOK = fn; }, recomputeDailyAgg: recomputeDailyAgg, semExcluidas: semExcluidas, excluirOS: excluirOS, restaurarOS: restaurarOS, serializeRecord: serializeRecord, normKey: normKey, nomeScore: nomeScore, osKey: osKey, osDesliga: osDesliga, painelCfg: painelCfg, painelAtivo: painelAtivo, painelIdx: painelIdx, painelInfo: painelInfo, painelBaseNome: painelBaseNome, nomeMap: nomeMap, pdaNomes: pdaNomes, pdaAtrib: pdaAtrib, mesclas: mesclas, mesclaFinal: mesclaFinal, pdaModo: pdaModo, pdaDonoPadrao: pdaDonoPadrao, nomesPlanilha: nomesPlanilha, resolveNome: resolveNome, filterRecords: filterRecords, filterDaily: filterDaily,
   effClass: effClass, recArea: recArea, colabBaseOf: colabBaseOf, isInactive: isInactive,
   scopeRange: scopeRange, scopeWorkdays: scopeWorkdays, isoToDate: isoToDate, dateToISO: dateToISO,
   dayKeyToDate: dayKeyToDate, saveSettings: saveSettings, distinctResultados: distinctResultados,
@@ -6392,6 +6473,76 @@ function renderApresentacao(){
    NOMES & PDA — Painel de Controle, conferência de nomes e OS de PDA
    ===================================================================== */
 var PAINEL_PADRAO = { url:"https://tfzloojivxgeshjijfee.supabase.co", key:"sb_publishable_FMA-XVIcZcByo1zZUVffwA_KFo8dJvY" };
+/* ===== Exclusão de OS (só o administrador) ===== */
+/* pede a senha do administrador uma vez por sessão; confere no Supabase */
+function adminOk(cb){
+  var ch = acessoSenha(); if (ch) return cb(ch);
+  var ant = document.getElementById("exModal"); if (ant) ant.remove();
+  var m = document.createElement("div"); m.id = "exModal"; m.className = "nv-back";
+  m.innerHTML = '<div class="nv-box ex-box" role="dialog" aria-modal="true">'
+    + '<div class="nv-h"><span class="nv-i">'+IC('lock')+'</span><div><b>Só o administrador</b><span>Confirme com a senha do administrador</span></div><button type="button" class="nv-x" data-x>×</button></div>'
+    + '<p class="nv-p">Excluir ou restaurar OS muda a produtividade de todos. Digite a <b>senha do administrador</b> — ela fica guardada só até fechar o navegador.</p>'
+    + '<input type="password" id="exSenha" placeholder="Senha do administrador" autocomplete="current-password">'
+    + '<div class="nv-acts"><button type="button" class="btn btn-primary" id="exSenhaOk">Confirmar</button><button type="button" class="btn btn-ghost" data-x>Cancelar</button></div></div>';
+  document.body.appendChild(m);
+  var fecha = function(){ m.remove(); };
+  m.querySelectorAll("[data-x]").forEach(function(b){ b.onclick = fecha; });
+  m.addEventListener("mousedown", function(e){ if (e.target===m) fecha(); });
+  var inp = document.getElementById("exSenha"), ok = document.getElementById("exSenhaOk");
+  setTimeout(function(){ inp.focus(); }, 30);
+  inp.onkeydown = function(e){ if (e.key==="Enter") ok.click(); };
+  ok.onclick = function(){
+    var v = inp.value; if (!v){ inp.focus(); return; }
+    ok.disabled = true; ok.textContent = "Conferindo…";
+    acessoRpc("admin_status", { chave:v }).then(function(){
+      try { sessionStorage.setItem("acChave", v); } catch(e){} UI.acChave = v; fecha(); cb(v);
+    }).catch(function(err){
+      ok.disabled = false; ok.textContent = "Confirmar";
+      A.toast(/incorret|inv[aá]lid|senha/i.test(err && err.message || "") ? "Senha do administrador incorreta." : "Não deu para conferir a senha: "+(err && err.message || "sem conexão"), "err");
+      inp.select();
+    });
+  };
+}
+var EX_MOTIVOS = ["OS duplicada", "Serviço cancelado", "Erro de baixa / apontamento", "Não foi feita por este colaborador", "Fora do escopo da produtividade"];
+/* janela de exclusão com justificativa obrigatória */
+function excluirOSModal(lista, depois){
+  if (!lista.length){ A.toast("Selecione as OS que quer excluir.", "err"); return; }
+  var ant = document.getElementById("exModal"); if (ant) ant.remove();
+  var m = document.createElement("div"); m.id = "exModal"; m.className = "nv-back";
+  var pessoas = {}; lista.forEach(function(r){ pessoas[r.equipe] = (pessoas[r.equipe]||0)+1; });
+  var np = Object.keys(pessoas);
+  m.innerHTML = '<div class="nv-box ex-box" role="dialog" aria-modal="true">'
+    + '<div class="nv-h"><span class="nv-i ex-i">'+IC('trash')+'</span><div><b>Excluir '+fmtInt(lista.length)+' OS da produtividade</b><span>'+(np.length===1 ? esc(titleCase(np[0])) : fmtInt(np.length)+' colaboradores')+'</span></div><button type="button" class="nv-x" data-x>×</button></div>'
+    + '<div class="ex-l">'+lista.slice(0, 6).map(function(r){ return '<div><b>'+esc(r.numOS||"—")+'</b><span>'+(r.dataInicio ? fmtDateTimeBR(r.dataInicio) : "")+' · '+esc(titleCase(r.resultado||r.tipo||""))+'</span></div>'; }).join("")
+      + (lista.length>6 ? '<em>e mais '+fmtInt(lista.length-6)+'…</em>' : '')+'</div>'
+    + '<div class="ex-lb">Justificativa <em>obrigatória</em></div>'
+    + '<div class="ex-ch">'+EX_MOTIVOS.map(function(t){ return '<button type="button" data-mt="'+esc(t)+'">'+esc(t)+'</button>'; }).join("")+'</div>'
+    + '<textarea id="exMotivo" rows="3" maxlength="500" placeholder="Explique por que essas OS não devem contar…"></textarea>'
+    + '<div class="ex-nt">'+IC('info','i-sm')+'<span>Elas saem de todos os indicadores e da página do colaborador, e <b>não voltam</b> ao importar as planilhas de novo. Ficam guardadas em <b>Configurações › OS excluídas</b>, onde dá para restaurar.</span></div>'
+    + '<div class="nv-acts"><button type="button" class="btn btn-danger" id="exOk">'+IC('trash','i-sm')+' Excluir</button><button type="button" class="btn btn-ghost" data-x>Cancelar</button></div></div>';
+  document.body.appendChild(m);
+  var fecha = function(){ m.remove(); };
+  m.querySelectorAll("[data-x]").forEach(function(b){ b.onclick = fecha; });
+  m.addEventListener("mousedown", function(e){ if (e.target===m) fecha(); });
+  var ta = document.getElementById("exMotivo");
+  m.querySelectorAll("[data-mt]").forEach(function(b){ b.onclick = function(){
+    m.querySelectorAll("[data-mt]").forEach(function(x){ x.classList.toggle("on", x===b); });
+    var v = ta.value.trim(); var base = EX_MOTIVOS.filter(function(t){ return v.indexOf(t)===0; })[0];
+    ta.value = b.dataset.mt + (base ? v.slice(base.length) : (v ? " — "+v : "")); ta.focus();
+  }; });
+  setTimeout(function(){ ta.focus(); }, 30);
+  document.getElementById("exOk").onclick = function(){
+    var mot = ta.value.trim();
+    if (mot.length < 4){ A.toast("Escreva a justificativa da exclusão.", "err"); ta.focus(); return; }
+    adminOk(function(){
+      fecha();
+      var n = A.excluirOS(lista, mot, "painel");
+      A.compactDB();
+      nomesAplicar(fmtInt(n)+" OS excluída(s) da produtividade");
+      if (depois) depois(n);
+    });
+  };
+}
 function nomesAplicar(msg){
   A.recomputeDailyAgg();
   saveSettings();
@@ -6695,7 +6846,7 @@ function renderPDA(){
           + '<div class="seg">'+[["pend","Sem dono"],["atr","Ligadas"],["todas","Todas"]].map(function(o){ return '<button type="button" data-fs="'+o[0]+'" class="'+(fS===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'
           + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBO" placeholder="Nº da OS ou texto da observação" value="'+esc(UI.pdaBuscaOS||"")+'"></div>'
         + '</div>'
-        + (Object.keys(SETTINGS.osExcluidas||{}).length ? '<div class="pda-exc">'+IC('trash','i-sm')+' <span>'+fmtInt(Object.keys(SETTINGS.osExcluidas).length)+' OS excluída(s) — não voltam ao importar de novo.</span><button type="button" class="btn btn-sm btn-ghost" id="pdaRestaurar">Permitir que voltem</button></div>' : '')
+        + (Object.keys(SETTINGS.osExcluidas||{}).length ? '<div class="pda-exc">'+IC('trash','i-sm')+' <span>'+fmtInt(Object.keys(SETTINGS.osExcluidas).length)+' OS excluída(s) da produtividade — não voltam ao importar de novo.</span><button type="button" class="btn btn-sm btn-ghost" id="pdaRestaurar">Ver em Configurações</button></div>' : '')
         + (!temObs ? '<div class="note" style="margin-bottom:10px;">'+IC('alert','i-sm')+' As observações das OS ainda não foram lidas. Importe de novo as planilhas de Execução (nada é duplicado) para trazer a coluna de observação.</div>' : '')
         + (todas.some(function(r){ return r.nota; }) ? '<div class="pda-ntall"><button type="button" class="btn btn-sm'+(UI.pdaNotas?" btn-primary":"")+'" id="pdaNotasTodas">'+IC('file','i-sm')+(UI.pdaNotas ? ' Esconder as notas' : ' Abrir todas as notas')+'</button><span>A nota (coluna V) costuma dizer quem fez a OS. Clique em <b>Nota</b> numa linha para ver só aquela.</span></div>' : '')
         + '<div class="pda-bar2">'
@@ -6773,19 +6924,12 @@ function renderPDA(){
   };
   document.getElementById("pdaExcluir").onclick = function(){
     var ks = Array.prototype.map.call(box.querySelectorAll("[data-os]:checked"), function(c){ return c.dataset.os; });
-    if (!ks.length){ A.toast("Selecione as OS que quer excluir.", "err"); return; }
-    if (!confirm("Excluir "+ks.length+" OS do painel?\n\nElas somem de todos os indicadores e não voltam quando você importar a planilha de novo.")) return;
-    var ex = SETTINGS.osExcluidas || (SETTINGS.osExcluidas = {}), set = {};
-    ks.forEach(function(k){ ex[k] = 1; set[k] = 1; A.osDesliga(atr, k); });
-    STATE.records = STATE.records.filter(function(r){ return !set[A.osKey(r)]; });
-    A.compactDB();
-    nomesAplicar(fmtInt(ks.length)+" OS excluída(s)");
+    var set = {}; ks.forEach(function(k){ set[k] = 1; });
+    excluirOSModal(STATE.records.filter(function(r){ return set[A.osKey(r)]; }));
   };
   var rest = document.getElementById("pdaRestaurar");
   if (rest) rest.onclick = function(){
-    var n = Object.keys(SETTINGS.osExcluidas||{}).length;
-    if (!confirm("Liberar as "+n+" OS excluídas?\n\nElas voltam ao painel na próxima vez que você importar as planilhas de Execução.")) return;
-    SETTINGS.osExcluidas = {}; nomesAplicar("As OS excluídas voltam na próxima importação");
+    UI.configTab = "excluidas"; switchPage("config");
   };
   document.getElementById("pdaLimpar").onclick = function(){
     var ks = Array.prototype.map.call(box.querySelectorAll("[data-os]:checked"), function(c){ return c.dataset.os; }); if (!ks.length) return;
@@ -7626,20 +7770,23 @@ function renderColaboradores(){
       + (vis.length ? (aba==="cards"
         ? '<div class="co-grid">'+vis.map(function(d, i){
             var cor = BASE_COLORS_HEX[d.base] || "#94a3b8";
-            return '<div class="co-c'+(d.off?" off":"")+'" data-n="'+esc(d.nome)+'" style="--cb:'+cor+';animation-delay:'+Math.min(i*18, 400)+'ms">'
-              + '<div class="co-h">'+(d.foto ? '<img class="co-av" src="'+d.foto+'" alt="">' : '<span class="co-av">'+esc(initials(d.nome))+'</span>')
-                + '<div class="co-n"><b>'+esc(d.info ? titleCase(d.info.nome) : titleCase(d.nome))+'</b><span><i></i>'+esc(d.base)+(d.info && d.info.cargo ? ' · '+esc(d.info.cargo) : '')+'</span></div></div>'
-              + '<div class="co-d">'
-                + '<div><span>Matrícula</span><b>'+esc(d.info && d.info.matricula ? d.info.matricula : "—")+'</b></div>'
-                + '<div><span>Veículo</span><b>'+(d.veic ? IC(VEIC[d.veic].ic,'i-sm')+VEIC[d.veic].nome : '<em>não definido</em>')+'</b></div>'
-                + '<div><span>Telefone</span><b>'+(tel(d) ? esc(tel(d)) : "—")+'</b></div>'
-                + '<div><span>Última OS</span><b>'+dt(d.ult)+'</b></div>'
+            var recente = d.ult && (Date.now()-d.ult) < 3*86400000;
+            return '<div class="co-c co-c2'+(d.off?" off":"")+'" data-n="'+esc(d.nome)+'" style="--cb:'+cor+';animation-delay:'+Math.min(i*18, 400)+'ms">'
+              + '<div class="co-band"><span class="co-bp"><i></i>'+esc(d.base)+'</span>'
+                + (temPainel ? '<span class="co-st '+(d.noPainel?"ok":"")+'" title="'+(d.noPainel ? 'Cadastrado no Painel de Controle' : 'Só aparece nas planilhas')+'">'+(d.noPainel ? IC('check','i-sm')+'Painel' : 'Planilha')+'</span>' : '')
+                + (d.off ? '<span class="co-st">inativo</span>' : '')+'</div>'
+              + '<div class="co-id"><div class="co-ring">'+(d.foto ? '<img class="co-av" src="'+d.foto+'" alt="">' : '<span class="co-av">'+esc(initials(d.nome))+'</span>')+(recente ? '<i class="co-on" title="Fez OS nos últimos 3 dias"></i>' : '')+'</div>'
+                + '<b class="co-nm">'+esc(d.info ? titleCase(d.info.nome) : titleCase(d.nome))+'</b>'
+                + '<span class="co-cg">'+(d.info && d.info.cargo ? esc(titleCase(d.info.cargo)) : '&nbsp;')+'</span></div>'
+              + '<div class="co-d co-d2">'
+                + '<div><span>'+IC('idCard','i-sm')+'Matrícula</span><b>'+esc(d.info && d.info.matricula ? d.info.matricula : "—")+'</b></div>'
+                + '<div><span>'+(d.veic ? IC(VEIC[d.veic].ic,'i-sm') : IC('car','i-sm'))+'Veículo</span><b>'+(d.veic ? VEIC[d.veic].nome : '<em>—</em>')+'</b></div>'
+                + '<div><span>'+IC('phone','i-sm')+'Telefone</span><b>'+(tel(d) ? esc(tel(d)) : "—")+'</b></div>'
+                + '<div><span>'+IC('calendar','i-sm')+'Última OS</span><b>'+dt(d.ult)+'</b></div>'
               + '</div>'
-              + '<div class="co-f2">'
-                + (temPainel ? '<span class="co-p '+(d.noPainel?"ok":"")+'">'+(d.noPainel ? IC('check','i-sm')+'No Painel' : 'Só na planilha')+'</span>' : '')
-                + (d.chave ? '<span class="co-p ch" title="Chave de acesso">'+IC('phone','i-sm')+esc(d.chave)+'</span>' : '<button type="button" class="co-p gera" data-chave="'+esc(d.nome)+'">'+IC('plus','i-sm')+'Criar chave</button>')
-                + (d.off ? '<span class="co-p">inativo</span>' : '')
-                + '<button type="button" class="co-perf" data-perfil="'+esc(d.nome)+'">Perfil ›</button>'
+              + '<div class="co-f2 co-f3">'
+                + (d.chave ? '<span class="co-key" title="Chave de acesso à página do colaborador">'+IC('key','i-sm')+'<code>'+esc(d.chave)+'</code></span>' : '<button type="button" class="co-p gera" data-chave="'+esc(d.nome)+'">'+IC('plus','i-sm')+'Criar chave</button>')
+                + '<button type="button" class="co-perf" data-perfil="'+esc(d.nome)+'">Ver perfil'+IC('chevronRight','i-sm')+'</button>'
               + '</div>'
             + '</div>';
           }).join("")+'</div>'
@@ -7831,6 +7978,7 @@ var CFG_SECOES = [
   ["metas", "Meta", "meta de % produtiva", "target"],
   ["resultados", "Classificação das OS", "o que é produtivo ou não", "checkCircle"],
   ["planilha", "Colunas da planilha", "tipo e endereço das OS", "layers"],
+  ["excluidas", "OS excluídas", "fora da produtividade, com justificativa", "trash"],
   ["dados", "Dados e backup", "banco interno, cópia de segurança", "inbox"]
 ];
 function renderConfig(){
@@ -7844,6 +7992,7 @@ function renderConfig(){
   if (t==="conexoes") return cfgConexoes(host);
   if (t==="resultados") return renderCfgResultados(host);
   if (t==="dados") return renderCfgDados(host);
+  if (t==="excluidas") return renderCfgExcluidas(host);
   /* metas e planilha: reaproveita os cartões da antiga aba Geral */
   var tmp = document.createElement("div"); tmp.style.display = "none"; host.appendChild(tmp);
   renderCfgGeral(tmp);
@@ -7852,6 +8001,66 @@ function renderConfig(){
   var wrap = document.createElement("div"); wrap.className = "cf2-col";
   (t==="metas" ? ["Meta da equipe", "Resumo das regras"] : ["Tipo de OS", "Localização das OS"]).forEach(function(n){ var c = pega(n); if (c) wrap.appendChild(c); });
   host.appendChild(wrap); tmp.remove();
+}
+function renderCfgExcluidas(host){
+  var ex = SETTINGS.osExcluidas || {};
+  var itens = Object.keys(ex).map(function(k){ var e = ex[k]; if (!e || typeof e!=="object"){ var p = k.lastIndexOf("|"), t = +k.slice(p+1); e = { os:k.slice(0, p), di:isFinite(t) && k.slice(p+1)!=="" ? t : null, antiga:true }; } return Object.assign({ k:k }, e); });
+  var q = A.normKey(UI.exBusca||""), fp = UI.exPessoa || "";
+  var pessoas = {}; itens.forEach(function(e){ var n = e.nome ? titleCase(e.nome) : "(sem nome)"; pessoas[n] = (pessoas[n]||0)+1; });
+  var vis = itens.filter(function(e){
+    if (fp && (e.nome ? titleCase(e.nome) : "(sem nome)")!==fp) return false;
+    if (q && A.normKey([e.os, e.nome, e.motivo, e.res, e.tipo, e.tss].join(" ")).indexOf(q)===-1) return false;
+    return true;
+  }).sort(function(a, b){ return (b.em||0)-(a.em||0) || String(a.os).localeCompare(String(b.os)); });
+  var sel = UI.exSel || (UI.exSel = {});
+  Object.keys(sel).forEach(function(k){ if (!ex[k]) delete sel[k]; });
+  var nSel = Object.keys(sel).length;
+  var dt = function(t){ return t ? fmtDateTimeBR(new Date(t)) : "—"; };
+  host.innerHTML = '<div class="cf2-col"><div class="card">'
+    + cardHead("OS excluídas da produtividade", fmtInt(itens.length)+" OS · não contam em nenhum indicador nem na página do colaborador, e não voltam ao reimportar")
+    + (itens.length ? '<div class="ex-bar">'
+        + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="exBusca" placeholder="Buscar nº da OS, colaborador ou justificativa..." value="'+esc(UI.exBusca||"")+'"></div>'
+        + '<div class="field"><select id="exPessoa"><option value="">Todos os colaboradores</option>'+Object.keys(pessoas).sort().map(function(n){ return '<option'+(fp===n?" selected":"")+' value="'+esc(n)+'">'+esc(n)+' ('+pessoas[n]+')</option>'; }).join("")+'</select></div>'
+        + '<button type="button" class="btn btn-sm" id="exCsv">'+IC('download','i-sm')+' CSV</button>'
+        + (nSel ? '<button type="button" class="btn btn-sm btn-primary" id="exRest">'+IC('refresh','i-sm')+' Restaurar '+fmtInt(nSel)+'</button>' : '')
+      + '</div>'
+      + '<div class="table-wrap scroll-y" style="max-height:600px;"><table class="ex-t"><thead><tr><th class="ex-ck"><input type="checkbox" id="exTudo"'+(vis.length && vis.every(function(e){ return sel[e.k]; })?" checked":"")+'></th><th>Nº OS</th><th>Colaborador</th><th>Data da OS</th><th>Tipo / resultado</th><th>Justificativa</th><th>Excluída em</th><th></th></tr></thead><tbody>'
+      + (vis.length ? vis.map(function(e){
+          return '<tr'+(sel[e.k]?' class="ex-sel"':'')+'><td class="ex-ck"><input type="checkbox" data-exr="'+esc(e.k)+'"'+(sel[e.k]?" checked":"")+'></td>'
+            + '<td class="strong">'+esc(e.os||"—")+(e.tss ? '<span class="muted ex-sub">TSS '+esc(e.tss)+'</span>' : '')+'</td>'
+            + '<td>'+(e.nome ? esc(titleCase(e.nome)) : '<span class="muted">—</span>')+(e.orig && up(e.orig)!==up(e.nome) ? '<span class="muted ex-sub">na planilha: '+esc(titleCase(e.orig))+'</span>' : '')+'</td>'
+            + '<td>'+dt(e.di)+'</td>'
+            + '<td class="wrap">'+esc(titleCase(e.tipo||""))+(e.res ? '<span class="muted ex-sub">'+esc(titleCase(e.res))+'</span>' : '')+'</td>'
+            + '<td class="wrap ex-mot">'+(e.motivo ? esc(e.motivo) : '<span class="muted">'+(e.antiga ? 'excluída antes da justificativa existir' : '—')+'</span>')+'</td>'
+            + '<td>'+(e.em ? dt(e.em) : '—')+'</td>'
+            + '<td><button type="button" class="btn btn-sm btn-ghost" data-ex1="'+esc(e.k)+'" title="Volta a contar na produtividade">Restaurar</button></td></tr>';
+        }).join("") : '<tr><td colspan="8"><div class="empty-state">Nada encontrado.</div></td></tr>')
+      + '</tbody></table></div>'
+      + '<div class="ex-nt">'+IC('info','i-sm')+'<span>Restaurar devolve a OS na hora (quando ela foi excluída com justificativa). As antigas, sem justificativa, voltam na próxima importação da planilha. Excluir e restaurar pedem a senha do administrador.</span></div>'
+    : '<div class="empty-state">'+IC('checkCircle','i-xl')+'<div><b>Nenhuma OS excluída.</b><br>Para tirar uma OS da produtividade, abra as OS de um colaborador (no perfil ou no Ranking) e clique na lixeira da linha.</div></div>')
+    + '</div></div>';
+  if (!itens.length) return;
+  var re = function(){ renderCfgExcluidas(host); };
+  var bus = document.getElementById("exBusca");
+  bus.oninput = A.debounce(function(){ UI.exBusca = bus.value; re(); var b2 = document.getElementById("exBusca"); if (b2){ b2.focus(); b2.setSelectionRange(b2.value.length, b2.value.length); } }, 200);
+  document.getElementById("exPessoa").onchange = function(e){ UI.exPessoa = e.target.value; re(); };
+  host.querySelectorAll("[data-exr]").forEach(function(c){ c.onchange = function(){ if (c.checked) sel[c.dataset.exr] = 1; else delete sel[c.dataset.exr]; re(); }; });
+  document.getElementById("exTudo").onchange = function(e){ vis.forEach(function(x){ if (e.target.checked) sel[x.k] = 1; else delete sel[x.k]; }); re(); };
+  var restaura = function(ks){
+    if (!confirm("Restaurar "+ks.length+" OS? Elas voltam a contar na produtividade.")) return;
+    adminOk(function(){
+      var n = A.restaurarOS(ks); ks.forEach(function(k){ delete sel[k]; });
+      A.compactDB();
+      nomesAplicar(n===ks.length ? fmtInt(n)+" OS restaurada(s)" : fmtInt(n)+" OS restaurada(s) agora · "+fmtInt(ks.length-n)+" voltam na próxima importação");
+    });
+  };
+  host.querySelectorAll("[data-ex1]").forEach(function(b){ b.onclick = function(){ restaura([b.dataset.ex1]); }; });
+  var rb = document.getElementById("exRest"); if (rb) rb.onclick = function(){ restaura(Object.keys(sel)); };
+  document.getElementById("exCsv").onclick = function(){
+    var linhas = [["Numero OS","Numero TSS","Colaborador","Nome na planilha","Data da OS","Tipo","Resultado","Justificativa","Excluida em"]].concat(vis.map(function(e){ return [e.os, e.tss||"", titleCase(e.nome||""), titleCase(e.orig||""), dt(e.di), e.tipo||"", e.res||"", e.motivo||"", e.em ? dt(e.em) : ""]; }));
+    var csv = "\ufeff"+linhas.map(function(l){ return l.map(function(v){ v = String(v==null?"":v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(";"); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8" })); a.download = "os-excluidas.csv"; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  };
 }
 function cfgConexoes(host){
   var ch = nuvemChave(), a = acessoCfg();
@@ -10510,6 +10719,7 @@ function openEmployeeOS(name, opts){
   osMontar();
   requestAnimationFrame(function(){ back.classList.add("show"); });
 }
+function osDepoisExcluir(){ OSP.sel = {}; OSP._key = null; if (document.getElementById("osModalBox")) osMontar(); }
 function closeEmployeeOS(instant){
   var el = document.getElementById("osModal");
   if (!el) return;
@@ -10621,9 +10831,16 @@ function osMontar(){
     var th = e.target.closest("th[data-sort]");
     if (th){ var k = th.dataset.sort; if (OSP.sort===k) OSP.dir = -OSP.dir; else { OSP.sort = k; OSP.dir = (k==="t"||k==="dur") ? -1 : 1; } osAtualiza(false); return; }
     var tr = e.target.closest("tr[data-dia]");
-    if (tr){ OSP.de = OSP.ate = tr.dataset.dia; OSP.aba = "lista"; osAtualiza(true); }
+    if (tr){ OSP.de = OSP.ate = tr.dataset.dia; OSP.aba = "lista"; osAtualiza(true); return; }
+    var ck = e.target.closest("[data-exk]");
+    if (ck){ var sl = OSP.sel || (OSP.sel = {}); if (ck.checked) sl[ck.dataset.exk] = 1; else delete sl[ck.dataset.exk]; osAtualiza(false, true); return; }
+    if (e.target.id==="osSelTudo"){ var sl2 = OSP.sel || (OSP.sel = {}), on = e.target.checked; document.querySelectorAll("#osScroll [data-exk]").forEach(function(c){ if (on) sl2[c.dataset.exk] = 1; else delete sl2[c.dataset.exk]; }); osAtualiza(false, true); return; }
+    var ex1 = e.target.closest("[data-exu]");
+    if (ex1){ var k1 = ex1.dataset.exu; excluirOSModal(osDados()._lista.filter(function(r){ return A.osKey(r)===k1; }), osDepoisExcluir); }
   });
   document.getElementById("osFoot").addEventListener("click", function(e){
+    if (e.target.closest("#osExLimpa")){ OSP.sel = {}; osAtualiza(false, true); return; }
+    if (e.target.closest("#osExSel")){ var sl = OSP.sel || {}; excluirOSModal(osDados()._lista.filter(function(r){ return sl[A.osKey(r)]; }), osDepoisExcluir); return; }
     if (e.target.closest("#osMais")){ OSP.limite += OSP_PASSO; osAtualiza(false, true); }
   });
   setTimeout(function(){ var b = document.getElementById("osBusca"); if (b && window.innerWidth>700) b.focus(); }, 60);
@@ -10703,13 +10920,16 @@ function osAtualiza(voltarAoTopo, manterScroll){
       var on = OSP.sort===k;
       return '<th data-sort="'+k+'" class="sortable'+(cls?" "+cls:"")+(on?" on":"")+'">'+label+'<span class="arr">'+(on?(OSP.dir<0?"▼":"▲"):"↕")+'</span></th>';
     };
-    sc.innerHTML = '<table class="os-table"><thead><tr>'
+    var selOS = OSP.sel || (OSP.sel = {});
+    sc.innerHTML = '<table class="os-table"><thead><tr><th class="ex-ck"><input type="checkbox" id="osSelTudo" title="Marcar todas desta página"'+(shown.length && shown.every(function(r){ return selOS[A.osKey(r)]; })?" checked":"")+'></th>'
         + th("t","Início") + '<th>Fim</th>' + th("dur","Duração","num") + th("os","Nº OS") + th("tipo","Tipo de OS") + th("reg","Região da OS")
         + '<th>Unidade</th>' + th("res","Resultado") + th("cls","Classificação")
       + '</tr></thead><tbody>'
       + (shown.length ? shown.map(function(r){
           var bd = BADGE[r._cls] || BADGE.N;
-          return '<tr'+(r._cls==="X"?' style="opacity:.6"':'')+'>'
+          var ko = A.osKey(r);
+          return '<tr'+(r._cls==="X"?' style="opacity:.6"':'')+(selOS[ko]?' class="ex-sel"':'')+'>'
+            + '<td class="ex-ck"><input type="checkbox" data-exk="'+esc(ko)+'"'+(selOS[ko]?" checked":"")+'></td>'
             + '<td>'+fmtDateTimeBR(r.dataInicio)+' <span class="muted">'+(r.dataInicio?DOW[r.dataInicio.getDay()]:"")+'</span></td>'
             + '<td>'+(r.dataFim ? fmtDateTimeBR(r.dataFim) : "—")+'</td>'
             + '<td class="num">'+durTxt(durMin(r))+'</td>'
@@ -10719,11 +10939,14 @@ function osAtualiza(voltarAoTopo, manterScroll){
             + '<td class="wrap">'+esc(r.unidade||"—")+'</td>'
             + '<td class="wrap">'+esc(titleCase(r.resultado||"(vazio)"))+'</td>'
             + '<td><span class="badge '+bd[0]+'">'+bd[1]+'</span></td>'
+            + '<td class="ex-td"><button type="button" class="ex-b" data-exu="'+esc(ko)+'" title="Excluir esta OS da produtividade">'+IC('trash','i-sm')+'</button></td>'
           + '</tr>';
-        }).join("") : '<tr><td colspan="9"><div class="empty-state">Nenhuma OS encontrada com esses filtros.</div></td></tr>')
+        }).join("") : '<tr><td colspan="11"><div class="empty-state">Nenhuma OS encontrada com esses filtros.</div></td></tr>')
       + '</tbody></table>';
+    var nSel = Object.keys(selOS).length;
     foot.innerHTML = '<span>Mostrando <b>'+fmtInt(shown.length)+'</b> de <b>'+fmtInt(rows.length)+'</b> OS'
       + (cc.X && OSP.classe!=="X" ? ' · ignoradas aparecem apagadas e não entram nos totais' : '')+'</span>'
+      + (nSel ? '<button class="btn btn-sm btn-danger" id="osExSel">'+IC('trash','i-sm')+' Excluir '+fmtInt(nSel)+' selecionada(s)</button><button class="btn btn-sm btn-ghost" id="osExLimpa">Desmarcar</button>' : '')
       + (rows.length>shown.length ? '<button class="btn btn-sm" id="osMais">Mostrar mais '+fmtInt(Math.min(OSP_PASSO, rows.length-shown.length))+'</button>' : '');
   } else if (OSP.aba==="dias"){
     var dm = {};
