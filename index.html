@@ -2412,6 +2412,84 @@ body.pres-on{overflow:hidden;}
 .tb-nuvem.s-erro{border-color:rgba(239,68,68,.45);color:var(--critical);} .tb-nuvem.s-erro i{background:var(--critical);}
 .tb-nuvem.s-off{border-style:dashed;color:var(--brand);border-color:rgba(var(--ac-rgb),.5);}
 @keyframes nvPulse{50%{opacity:.35;}}
+
+/* ===== Arrecadação ===== */
+#page-arrecadacao.active{display:flex;flex-direction:column;gap:16px;}
+.ar-top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;}
+.ar-mesnav{display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;border:1px solid var(--border);background:var(--surface-1);}
+.ar-mesnav select{height:32px;border:0;background:transparent;color:var(--text-primary);font:700 13.5px/1 inherit;font-family:inherit;padding:0 6px;cursor:pointer;}
+.ar-mesnav select option{background:var(--surface-1);}
+.ar-mesnav .icon-btn{width:32px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--text-secondary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+.ar-mesnav .icon-btn:hover:not(:disabled){background:rgba(var(--ink),.07);} .ar-mesnav .icon-btn:disabled{opacity:.3;cursor:default;}
+.ar-seg button i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px;vertical-align:1px;}
+.ar-dp{display:flex;align-items:center;gap:8px;margin-left:auto;} .ar-dp > span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
+.ar-syncb{white-space:nowrap;}
+.ar-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr);gap:20px 28px;align-items:center;padding:24px 26px;border-radius:22px;border:1px solid rgba(var(--ac-rgb),.28);
+  background:radial-gradient(120% 160% at 0% 0%, rgba(var(--ac-rgb),.30) 0%, transparent 55%), radial-gradient(90% 120% at 100% 100%, rgba(var(--ac2-rgb),.18) 0%, transparent 60%), var(--surface-1);}
+.ar-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px dashed rgba(var(--ac-rgb),.25);pointer-events:none;}
+.ar-h-l small{display:block;font-size:12.5px;color:var(--text-muted);font-weight:600;}
+.ar-big{display:block;font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:6px 0 10px;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.ar-h-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);}
+.ar-vr{font-style:normal;font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(var(--ink),.07);color:var(--text-muted);white-space:nowrap;}
+.ar-vr.up{background:rgba(48,164,108,.15);color:var(--good);} .ar-vr.down{background:rgba(229,72,77,.14);color:#e5484d;}
+.ar-h-n{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:var(--text-muted);}
+.ar-h-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:1;}
+.ar-h-k div{padding:14px 14px 12px;border-radius:16px;background:color-mix(in srgb, var(--surface-1) 75%, transparent);border:1px solid var(--border);backdrop-filter:blur(8px);min-width:0;}
+.ar-h-k span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
+.ar-h-k b{display:block;font-size:21px;font-weight:750;letter-spacing:-.02em;color:var(--text-primary);margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+.ar-h-k em{display:block;font-style:normal;font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ar-g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;}
+.ar-g3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;}
+.ar-side{display:flex;flex-direction:column;gap:16px;}
+.ar-bs{display:flex;flex-direction:column;gap:8px;}
+.ar-b{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;font-family:inherit;color:inherit;transition:border-color .12s, transform .12s;}
+.ar-b:hover{border-color:color-mix(in srgb, var(--c) 55%, transparent);transform:translateY(-1px);}
+.ar-b.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;}
+.ar-b-h{display:flex;align-items:center;gap:8px;} .ar-b-h i{width:9px;height:9px;border-radius:3px;background:var(--c);} .ar-b-h b{flex:1;font-size:13px;color:var(--text-primary);}
+.ar-b strong{font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.ar-b-bar{display:block;height:6px;border-radius:99px;background:rgba(var(--ink),.08);overflow:hidden;} .ar-b-bar u{display:block;height:100%;border-radius:99px;background:var(--c);}
+.ar-b small{font-size:11.5px;color:var(--text-muted);} .ar-b-top{display:flex;align-items:center;gap:5px;color:var(--text-secondary) !important;}
+.ar-rh,.ar-r{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1.2fr) 66px minmax(0,1fr);gap:10px;align-items:center;}
+.ar-rh{padding:0 10px 8px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);}
+.ar-rk .ar-r{padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .12s;}
+.ar-rk .ar-r:hover{background:rgba(var(--ink),.045);}
+.ar-r + .ar-r{margin-top:2px;}
+.ar-r.zero{opacity:.55;}
+.ar-pos{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;color:var(--text-secondary);font-variant-numeric:tabular-nums;}
+.ar-pos em{font-style:normal;font-size:10px;font-weight:700;} .ar-pos em.up{color:var(--good);} .ar-pos em.down{color:#e5484d;}
+.ar-pos.m0,.ar-pos.m1,.ar-pos.m2{width:max-content;}
+.ar-pos.m0::before,.ar-pos.m1::before,.ar-pos.m2::before{content:"";width:9px;height:9px;border-radius:50%;}
+.ar-pos.m0::before{background:#f5c542;box-shadow:0 0 0 3px rgba(245,197,66,.25);} .ar-pos.m1::before{background:#cfd6db;box-shadow:0 0 0 3px rgba(207,214,219,.2);} .ar-pos.m2::before{background:#e2a878;box-shadow:0 0 0 3px rgba(226,168,120,.22);}
+.ar-pos.m0{color:#f5c542;}
+.ar-who{display:flex;align-items:center;gap:10px;min-width:0;}
+.ar-av{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--text-primary);background:color-mix(in srgb, var(--c) 22%, var(--surface-2));box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent);}
+.ar-av img{width:100%;height:100%;object-fit:cover;}
+.ar-who > span:last-child{min-width:0;} .ar-who b{display:block;font-size:13px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ar-who small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);} .ar-who small i{width:7px;height:7px;border-radius:2px;background:var(--c);}
+.ar-val b{display:block;font-size:13.5px;font-weight:750;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.ar-val u{display:block;height:5px;margin-top:5px;border-radius:99px;background:rgba(var(--ink),.07);overflow:hidden;} .ar-val u i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, transparent), var(--c));}
+.ar-val small{display:block;margin-top:3px;font-size:10.5px;color:var(--text-muted);}
+.ar-sem{font-size:13px;font-weight:600;color:var(--text-secondary);text-align:center;} .ar-sem small{display:block;font-size:10px;color:var(--text-muted);}
+.ar-dup{min-width:0;font-size:11.5px;} .ar-dup em{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-style:normal;color:#0d9488;background:rgba(13,148,136,.12);padding:3px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ar-dup em svg{stroke:#0d9488;flex:none;}
+.ar-dl{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;}
+.ar-d{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);}
+.ar-d-av{display:flex;flex:none;} .ar-d-av span{width:28px;height:28px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--text-primary);background:color-mix(in srgb, var(--c) 22%, var(--surface-1));border:2px solid var(--surface-2);}
+.ar-d-av span + span{margin-left:-9px;} .ar-d-av img{width:100%;height:100%;object-fit:cover;}
+.ar-d-t{flex:1;min-width:0;} .ar-d-t b{display:block;font-size:12.5px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ar-d-t b span{color:var(--text-muted);font-weight:500;}
+.ar-d-t b i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.05em;color:#0d9488;background:rgba(13,148,136,.14);padding:1px 4px;border-radius:4px;vertical-align:1px;}
+.ar-d-t small{font-size:11px;color:var(--text-muted);}
+.ar-d strong{font-size:13px;font-weight:750;color:var(--text-primary);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ar-nt{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--text-muted);padding:12px 14px;border-radius:14px;border:1px dashed var(--border-strong);} .ar-nt svg{flex:none;margin-top:2px;}
+.ar-app-o{display:flex;flex-direction:column;gap:6px;}
+.ar-ao{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;}
+.ar-ao input{display:none;} .ar-ao i{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-strong);flex:none;}
+.ar-ao.on{border-color:var(--brand);background:var(--brand-soft-2);} .ar-ao.on i{border:5px solid var(--brand);}
+.ar-ao b{display:block;font-size:12.5px;color:var(--text-primary);} .ar-ao span{font-size:11px;color:var(--text-muted);}
+.ar-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:46px 24px;}
+.ar-vz-i{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand);} .ar-vz-i svg{width:28px;height:28px;stroke:var(--brand);}
+.ar-vazio b{font-size:16px;color:var(--text-primary);} .ar-vazio p{max-width:460px;font-size:13px;color:var(--text-muted);margin:0 0 6px;}
+@media (max-width:1180px){ .ar-g2,.ar-g3{grid-template-columns:1fr;} .ar-hero{grid-template-columns:1fr;} }
+@media (max-width:760px){ .ar-h-k{grid-template-columns:1fr 1fr;} .ar-dp{margin-left:0;} .ar-rh{display:none;} .ar-rk .ar-r{grid-template-columns:40px minmax(0,1fr) auto;} .ar-sem,.ar-dup{display:none;} .ar-seg{overflow-x:auto;max-width:100%;} }
 .ex-box{max-width:520px;}
 .nv-box .nv-h .nv-i.ex-i{background:rgba(229,72,77,.16) !important;background-image:none !important;color:#e5484d !important;box-shadow:none !important;} .nv-box .nv-h .nv-i.ex-i svg{stroke:#e5484d !important;}
 .ex-bar .search-input-wrap input{width:100%;height:36px;}
@@ -2803,6 +2881,7 @@ tr.ex-sel td{background:rgba(var(--ac-rgb),.08);}
     <button class="nav-item" data-page="apresentacao"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5v3.5M8.5 20h7"/><path d="m10.5 8.4 4 2.1-4 2.1z"/></svg></span>Apresentação</button>
     <button class="nav-item" data-page="metas"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></svg></span>Metas &amp; Bônus</button>
     <button class="nav-item" data-page="ranking"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 4h9.2v4.8a4.6 4.6 0 0 1-9.2 0V4Z"/><path d="M7.4 6H4.6v1.2A3.6 3.6 0 0 0 8 10.8"/><path d="M16.6 6h2.8v1.2a3.6 3.6 0 0 1-3.4 3.6"/><path d="M12 13.4v3.2"/><path d="M8.8 20.4h6.4"/><path d="M9.8 20.4v-3.8h4.4v3.8"/></svg></span>Ranking</button>
+    <button class="nav-item" data-page="arrecadacao"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.6" rx="7" ry="2.9"/><path d="M5 6.6v5.2c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V6.6"/><path d="M5 11.8V17c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9v-5.2"/></svg></span>Arrecadação</button>
     <button class="nav-item" data-page="resultados"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/></svg></span>Resultados das OS</button>
     <button class="nav-item" data-page="servicos"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.2" width="14" height="16.6" rx="2.2"/><path d="M9 4.2V3.4h6v.8"/><path d="M12 9.4v6.2"/><path d="M8.9 12.5h6.2"/></svg></span>Serviços manuais</button>
     <button class="nav-item" data-page="comparacao"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h13"/><path d="M14 5.5 17 8.5l-3 3"/><path d="M20 15.5H7"/><path d="M10 12.5l-3 3 3 3"/></svg></span>Comparação</button>
@@ -2885,6 +2964,7 @@ tr.ex-sel td{background:rgba(var(--ac-rgb),.08);}
 
       <!-- ================= RANKING ================= -->
       <section class="page" id="page-ranking"></section>
+      <section class="page" id="page-arrecadacao"></section>
 
       <!-- ================= COMPARAÇÃO ================= -->
       <section class="page" id="page-comparacao"></section>
@@ -2966,6 +3046,7 @@ window.__ICON_PATHS__ = {
   idCard:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><circle cx="9" cy="11.2" r="2"/><path d="M6.2 15.6c.6-1.3 1.6-2 2.8-2s2.2.7 2.8 2"/><path d="M14 10h3.6M14 13.2h2.6"/>',
   key:'<circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4 19 4"/><path d="M16.2 6.8l2.2 2.2"/><path d="M14.2 8.8l1.8 1.8"/>',
   chevronRight:'<path d="m9.5 6 6 6-6 6"/>',
+  coin:'<ellipse cx="12" cy="6.6" rx="7" ry="2.9"/><path d="M5 6.6v5.2c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V6.6"/><path d="M5 11.8V17c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9v-5.2"/>',
   trash:'<path d="M4.6 7h14.8"/><path d="M9.6 7V5.6A1.4 1.4 0 0 1 11 4.2h2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="M6.6 7l.8 11.9a1.9 1.9 0 0 0 1.9 1.8h5.4a1.9 1.9 0 0 0 1.9-1.8L17.4 7"/><path d="M10.4 11v6"/><path d="M13.6 11v6"/>',
   upload:'<path d="M7.6 17.8a4.4 4.4 0 0 1-.4-8.8 6 6 0 0 1 11.3 1.6 3.9 3.9 0 0 1-1 7.2"/><path d="M12 12v8.4"/><path d="M9 15l3-3 3 3"/>',
   pulse:'<path d="M3.6 12h3.6l2-5.4 3.4 10.8 2.2-5.4h5.6"/>',
@@ -4632,6 +4713,7 @@ var PAGE_META = {
   dashboard:    { title:"Dashboard",         sub:"Visão geral da equipe" },
   metas:        { title:"Metas & Bônus",     sub:"Acompanhamento da meta de vistorias produtivas" },
   ranking:      { title:"Ranking",           sub:"Melhores colocados — geral e por base" },
+  arrecadacao:  { title:"Arrecadação",       sub:"Valores do Painel de Controle por funcionário — ranking geral e por base" },
   resultados:   { title:"Resultados das OS",  sub:"O que aconteceu em cada ordem de serviço" },
   apresentacao: { title:"Apresentação",       sub:"Slides em tela cheia com os dados da equipe, sem nomes" },
   acesso:       { title:"Chaves de acesso", sub:"Crie a chave de cada colaborador para ele ver os próprios resultados no celular" },
@@ -5028,7 +5110,7 @@ function switchPage(page){
   document.getElementById("sidebarBackdrop").classList.remove("show");
   renderCurrentPage();
 }
-var SEM_DADOS_OK = { importar:1, config:1, colaboradores:1 };
+var SEM_DADOS_OK = { importar:1, config:1, colaboradores:1, arrecadacao:1 };
 function renderCurrentPage(){
   resetCharts();
   var page = STATE.currentPage;
@@ -5041,6 +5123,7 @@ function renderCurrentPage(){
       case "dashboard":     renderDashboard(); break;
       case "metas":         renderMetas(); break;
       case "ranking":       renderRanking(); break;
+      case "arrecadacao":   renderArrecadacao(); break;
       case "resultados":    renderResultados(); break;
       case "servicos":      renderServicos(); break;
       case "frota":         renderFrota(); break;
@@ -6575,19 +6658,36 @@ function painelRenovar(){
   if (!rt) return Promise.reject(new Error("Entre com seu e-mail e senha do Painel."));
   return painelReq("/auth/v1/token?grant_type=refresh_token", { body:{ refresh_token:rt } });
 }
+/* arrecadação do Painel, em páginas de 1000 linhas (limite da API do Supabase) */
+function painelArrec(tk){
+  var tudo = [], pag = 1000;
+  var lePagina = function(de){
+    return painelReq("/rest/v1/arrecadacoes?select=id,colaborador_id,base,semana,valor,situacao,dupla_com,mensal&order=semana.asc,id.asc&limit="+pag+"&offset="+de, { token:tk }).then(function(l){
+      l = l || []; tudo = tudo.concat(l);
+      return l.length===pag && de < 200000 ? lePagina(de+pag) : tudo;
+    });
+  };
+  return lePagina(0);
+}
 function painelBaixar(sessao, lembrar){
   try { if (lembrar && sessao.refresh_token) localStorage.setItem("painelRT", sessao.refresh_token); else if (!lembrar) localStorage.removeItem("painelRT"); } catch(e){}
   var tk = sessao.access_token;
   return Promise.all([
-    painelReq("/rest/v1/colaboradores?select=nome,base,matricula,cargo,status,veiculo_id,foto,telefone&order=nome", { token:tk }),
-    painelReq("/rest/v1/veiculos?select=id,tipo", { token:tk }).catch(function(){ return []; })
+    painelReq("/rest/v1/colaboradores?select=id,nome,base,matricula,cargo,status,veiculo_id,foto,telefone&order=nome", { token:tk }),
+    painelReq("/rest/v1/veiculos?select=id,tipo", { token:tk }).catch(function(){ return []; }),
+    painelArrec(tk).catch(function(){ return null; })
   ]).then(function(res){
     var veic = {}; (res[1]||[]).forEach(function(v){ veic[v.id] = String(v.tipo||"").toLowerCase(); });
     var lista = (res[0]||[]).filter(function(c){ return c && c.nome; }).map(function(c){
-      var t = veic[c.veiculo_id] || ""; return { nome:String(c.nome).trim(), base:c.base||"", matricula:c.matricula||"", cargo:c.cargo||"", status:c.status||"", telefone:c.telefone||"", fotoPath:c.foto||"", veic: t==="carro"||t==="moto" ? t : "" };
+      var t = veic[c.veiculo_id] || ""; return { id:c.id||"", nome:String(c.nome).trim(), base:c.base||"", matricula:c.matricula||"", cargo:c.cargo||"", status:c.status||"", telefone:c.telefone||"", fotoPath:c.foto||"", veic: t==="carro"||t==="moto" ? t : "" };
     });
     if (!lista.length) throw new Error("Nenhum colaborador visível para este usuário no Painel.");
     var p = A.painelCfg(); p.lista = lista; p.em = new Date().toISOString(); p.email = (sessao.user && sessao.user.email) || p.email || "";
+    /* arrecadação semanal de cada funcionário (só o que a conta pode ver) */
+    if (Array.isArray(res[2])){
+      p.arrec = res[2].map(function(r){ return { c:r.colaborador_id, b:r.base||"", s:String(r.semana||"").slice(0,10), v:+r.valor||0, t:r.situacao||"normal", d:r.dupla_com||null, m:r.mensal ? 1 : 0 }; });
+      p.arrecEm = p.em;
+    }
     if (p.ativo===undefined) p.ativo = true;
     return painelBaixarFotos(tk, lista).catch(function(){}).then(function(){ return lista; });
   });
@@ -7028,6 +7128,7 @@ function acessoDados(nome, meses, cacheMes){
     out.meses.push(m);
     out.base = base;
   });
+  try { var ar = arDadosColab(nome); if (ar) out.arrec = ar; } catch(e){}
   return out;
 }
 function acessoPublicar(chave, progresso, soNomes){
@@ -8002,6 +8103,268 @@ function renderConfig(){
   (t==="metas" ? ["Meta da equipe", "Resumo das regras"] : ["Tipo de OS", "Localização das OS"]).forEach(function(n){ var c = pega(n); if (c) wrap.appendChild(c); });
   host.appendChild(wrap); tmp.remove();
 }
+/* ===================== ARRECADAÇÃO (vem do Painel de Controle) ===================== */
+/* Regra do Painel: só "Normal" soma para o funcionário; "Em dupla" e "Sem POS" não somam.
+   Modo "dividir": o valor de quem tem a POS na semana é dividido igualmente com quem estava em dupla com ele. */
+var AR_CACHE = { k:null };
+function arRows(){ var p = A.painelCfg(); return p.arrec || []; }
+function arModo(){ return SETTINGS.arDupla==="divide" ? "divide" : "pos"; }
+function arNomes(){
+  var p = A.painelCfg(), k = (p.em||"")+"|"+(p.lista||[]).length+"|"+Object.keys(A.mesclas()).length;
+  if (AR_CACHE.nk===k) return AR_CACHE.nm;
+  var nm = {}; (p.lista||[]).forEach(function(c){ if (c.id) nm[c.id] = c; });
+  (p.arrecEx||[]).forEach(function(c){ if (c.id && !nm[c.id]) nm[c.id] = c; });
+  AR_CACHE.nk = k; AR_CACHE.nm = nm; return nm;
+}
+function arPessoa(cid){ var c = arNomes()[cid]; if (!c) return null; return up(A.mesclaFinal(up(c.nome))); }
+function arBaseDe(nome, slug){ return employeeArea(nome) || A.painelBaseNome(slug) || "Sem base"; }
+function arBRL(v){ return (+v||0).toLocaleString("pt-BR", { style:"currency", currency:"BRL" }); }
+function arBRLc(v){ v = +v||0; var a = Math.abs(v); return a >= 1e6 ? "R$ "+(v/1e6).toLocaleString("pt-BR", { maximumFractionDigits:1 })+" mi" : a >= 1e4 ? "R$ "+(v/1e3).toLocaleString("pt-BR", { maximumFractionDigits:1 })+" mil" : arBRL(v); }
+function arISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function arParse(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function arSeg(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay()+6)%7); return x; }
+function arFim(s){ var d = arParse(s), dom = arSeg(d); dom.setDate(dom.getDate()+6); var ult = new Date(d.getFullYear(), d.getMonth()+1, 0); return arISO(dom < ult ? dom : ult); }
+function arSemanas(ym){ var out = []; for (var s = ym+"-01"; s.slice(0,7)===ym; ){ out.push(s); var f = arParse(arFim(s)); f.setDate(f.getDate()+1); s = arISO(f); } return out; }
+function arLbl(s){ var f = arFim(s); return s===f ? s.slice(8,10)+"/"+s.slice(5,7) : s.slice(8,10)+" a "+f.slice(8,10)+"/"+f.slice(5,7); }
+function arMesNome(ym, curto){ var m = +ym.slice(5,7)-1, n = MESES[m].charAt(0)+MESES[m].slice(1).toLowerCase(); return (curto ? n.slice(0,3) : n)+"/"+ym.slice(0,4); }
+function arMesesDisp(){ var s = {}; arRows().forEach(function(r){ if (r.s) s[r.s.slice(0,7)] = 1; }); return Object.keys(s).sort(); }
+function arMesAnt(ym){ var d = new Date(+ym.slice(0,4), +ym.slice(5,7)-2, 1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+
+/* números do mês: por pessoa, por semana, por base e as duplas */
+function arCalc(ym, modo){
+  modo = modo || arModo();
+  var ck = ym+"|"+modo+"|"+arRows().length+"|"+(A.painelCfg().arrecEm||"")+"|"+AR_CACHE.nk+"|"+JSON.stringify(SETTINGS.colabBase||{}).length;
+  if (AR_CACHE.calc && AR_CACHE.calc[ck]) return AR_CACHE.calc[ck];
+  arNomes();
+  var rows = arRows().filter(function(r){ return r.s && r.s.slice(0,7)===ym; });
+  var P = {}, semanas = arSemanas(ym);
+  var pes = function(cid, slug){
+    var n = arPessoa(cid); if (!n) return null;
+    return P[n] || (P[n] = { nome:n, base:arBaseDe(n, slug), real:0, ajuste:0, sem:{}, mensal:0, nNorm:0, nDupla:0, nSemPos:0, duplaSem:0, parc:{}, comPos:0, deDupla:0 });
+  };
+  var val = {};
+  rows.forEach(function(r){
+    var p = pes(r.c, r.b); if (!p) return;
+    if (r.t==="normal"){ var v = +r.v||0; p.real += v; p.nNorm++; if (r.m) p.mensal += v; else p.sem[r.s] = (p.sem[r.s]||0)+v; val[r.c+"|"+r.s] = (val[r.c+"|"+r.s]||0)+v; }
+    else if (r.t==="dupla") p.nDupla++; else p.nSemPos++;
+  });
+  /* duplas da semana: quem tem a POS -> quem acompanha */
+  var pares = {};
+  var add = function(s, h, c){ if (!h || !c || h===c) return; var k = s+"|"+h; var l = pares[k] || (pares[k] = []); if (l.indexOf(c)===-1) l.push(c); };
+  rows.forEach(function(r){ if (r.m) return; if (r.t==="dupla" && r.d) add(r.s, r.d, r.c); else if (r.t==="normal" && r.d) add(r.s, r.c, r.d); });
+  /* se os dois se marcaram como "em dupla", quem tem valor lançado como Normal fica com a POS */
+  var duplas = {};
+  Object.keys(pares).forEach(function(k){
+    var s = k.split("|")[0], h = k.split("|")[1], comp = pares[k], v = val[h+"|"+s]||0;
+    if (pares[s+"|"+comp[0]] && pares[s+"|"+comp[0]].indexOf(h)!==-1 && !(val[h+"|"+s]) && val[comp[0]+"|"+s]) return;
+    var hp = pes(h), cs = comp.map(function(c){ return pes(c); }).filter(Boolean); if (!hp || !cs.length) return;
+    hp.duplaSem++; hp.comPos += v;
+    cs.forEach(function(cp){ cp.duplaSem++; cp.deDupla += v; cp.parc[hp.nome] = (cp.parc[hp.nome]||0)+1; hp.parc[cp.nome] = (hp.parc[cp.nome]||0)+1; });
+    if (modo==="divide" && v){ var q = v/(cs.length+1); hp.ajuste -= v-q; cs.forEach(function(cp){ cp.ajuste += q; }); }
+    var nomes = [hp.nome].concat(cs.map(function(c){ return c.nome; })), dk = nomes.slice().sort().join(" + ");
+    var d = duplas[dk] || (duplas[dk] = { pos:{}, nomes:nomes.slice().sort(), base:hp.base, sem:0, valor:0, semanas:[] });
+    d.sem++; d.valor += v; d.pos[hp.nome] = (d.pos[hp.nome]||0)+1; d.semanas.push(s);
+  });
+  var lista = Object.keys(P).map(function(n){ var p = P[n]; p.total = p.real + p.ajuste; p.nSem = Object.keys(p.sem).filter(function(s){ return p.sem[s] > 0; }).length; return p; });
+  var semTot = semanas.map(function(s){ return lista.reduce(function(a, p){ return a + (p.sem[s]||0); }, 0); });
+  var mensalTot = lista.reduce(function(a, p){ return a + p.mensal; }, 0);
+  var bases = {};
+  lista.forEach(function(p){ var b = bases[p.base] || (bases[p.base] = { base:p.base, total:0, pessoas:0, comValor:0, sem:semanas.map(function(){ return 0; }) }); b.total += p.total; b.pessoas++; if (p.total > 0) b.comValor++; semanas.forEach(function(s, i){ b.sem[i] += p.sem[s]||0; }); });
+  var out = { ym:ym, modo:modo, pessoas:lista, semanas:semanas, semTot:semTot, mensalTot:mensalTot,
+    total: lista.reduce(function(a, p){ return a + p.real; }, 0), bases:bases, duplas:Object.keys(duplas).map(function(k){ return duplas[k]; }).sort(function(a, b){ return b.valor - a.valor; }) };
+  AR_CACHE.calc = AR_CACHE.calc || {}; AR_CACHE.calc[ck] = out;
+  return out;
+}
+function arRanking(c, base){
+  return c.pessoas.filter(function(p){ return !base || base==="GERAL" || p.base===base; })
+    .sort(function(a, b){ return b.total - a.total || a.nome.localeCompare(b.nome, "pt-BR"); });
+}
+function arOrdemBases(c){ return Object.keys(c.bases).sort(function(a, b){ var ia = BASE_ORDER.indexOf(a), ib = BASE_ORDER.indexOf(b); if (ia<0) ia = 99; if (ib<0) ib = 99; return ia-ib || a.localeCompare(b); }); }
+function arCor(b){ return BASE_COLORS_HEX[b] || "#94a3b8"; }
+
+/* barras (empilhadas por base) em reais */
+function arChartBarras(w, o){
+  var h = o.height||230, padL = 54, padR = 8, padT = 22, padB = 28, n = o.labels.length;
+  if (!n) return '<div class="empty-state" style="padding:20px;">Sem lançamentos.</div>';
+  var iw = Math.max(40, w-padL-padR), ih = h-padT-padB;
+  var tot = o.labels.map(function(_, i){ return o.series.reduce(function(a, s){ return a + (s.data[i]||0); }, 0); });
+  var mx0 = Math.max.apply(null, tot.concat([1]))*1.1, e10 = Math.pow(10, Math.floor(Math.log10(mx0))), max = [1,1.5,2,2.5,3,4,5,6,8,10].map(function(k){ return k*e10; }).filter(function(v){ return v >= mx0; })[0] || mx0;
+  var step = iw/n, bw = Math.max(8, Math.min(46, step*0.5));
+  var out = svgOpen(w, h);
+  for (var g=0; g<=4; g++){ var yy = padT+ih-ih*g/4; out += gridLine(padL, yy, padL+iw) + txt(padL-8, yy+3.5, arBRLc(max*g/4).replace("R$ ",""), {anchor:"end", size:10, extra:' class="ct"'}); }
+  o.labels.forEach(function(lb, i){
+    var x = padL+step*i+(step-bw)/2, acc = 0, segs = o.series.filter(function(s){ return (s.data[i]||0) > 0; });
+    out += '<rect class="trk" x="'+x+'" y="'+padT+'" width="'+bw+'" height="'+ih+'" rx="'+Math.min(10, bw/2)+'" fill="rgba(var(--ink),0.035)"/>';
+    out += '<g><title>'+esc(lb+" — "+arBRL(tot[i])+(o.series.length>1 ? " · "+segs.map(function(s){ return s.name+": "+arBRLc(s.data[i]); }).join(" · ") : ""))+'</title>';
+    o.series.forEach(function(s){
+      var v = s.data[i]||0; if (v<=0) return;
+      var bh = ih*v/max, y = padT+ih-acc-bh, topo = s===segs[segs.length-1], r = topo ? Math.min(bw/2, 9, bh) : 0;
+      out += '<path d="M'+x+' '+(y+bh)+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' H'+(x+bw-r)+' Q'+(x+bw)+' '+y+' '+(x+bw)+' '+(y+r)+' V'+(y+bh)+' Z" fill="'+s.color+'"'+(segs.length>1 && s!==segs[0] ? ' stroke="var(--surface-1)" stroke-width="1.5"' : '')+'/>';
+      acc += bh;
+    });
+    out += '<rect x="'+(padL+step*i)+'" y="'+padT+'" width="'+step+'" height="'+ih+'" fill="transparent"/></g>';
+    if (tot[i]) out += txt(x+bw/2, padT+ih-acc-7, arBRLc(tot[i]).replace("R$ ",""), {anchor:"middle", size:10.5, weight:700, fill:"var(--text-primary)", extra:' class="cv"'});
+    out += txt(padL+step*i+step/2, h-8, lb, {anchor:"middle", size:10, weight:o.destaque===i ? 700 : 500, fill:o.destaque===i ? "var(--text-primary)" : null, extra:' class="ct"'});
+  });
+  return out + '</svg>';
+}
+
+function arSincronizar(silencioso){
+  var temRT = false; try { temRT = !!localStorage.getItem("painelRT"); } catch(e){}
+  if (!temRT){ if (!silencioso) A.toast("Conecte o Painel de Controle em Configurações › Conexões.", "err"); return Promise.resolve(false); }
+  UI.arSync = true; if (STATE.currentPage==="arrecadacao") renderArrecadacao();
+  return painelSincronizar().then(function(){
+    UI.arSync = false; AR_CACHE = { k:null }; saveSettings(); A.recomputeDailyAgg();
+    if (!silencioso) A.toast("Arrecadação atualizada do Painel", "ok");
+    if (STATE.currentPage==="arrecadacao") renderArrecadacao();
+    return true;
+  }).catch(function(e){ UI.arSync = false; if (!silencioso) A.toast("Não deu para atualizar: "+e.message, "err"); if (STATE.currentPage==="arrecadacao") renderArrecadacao(); return false; });
+}
+
+function renderArrecadacao(){
+  var el = document.getElementById("page-arrecadacao"); if (!el) return;
+  var p = A.painelCfg(), meses = arMesesDisp();
+  var temRT = false; try { temRT = !!localStorage.getItem("painelRT"); } catch(e){}
+  /* atualiza sozinho se a última leitura tem mais de 3 horas */
+  if (temRT && !UI.arSync && !UI.arAuto && (!p.arrecEm || Date.now() - new Date(p.arrecEm).getTime() > 3*3600*1000)){ UI.arAuto = true; setTimeout(function(){ arSincronizar(true); }, 50); }
+  if (!meses.length){
+    el.innerHTML = '<div class="card ar-vazio">'
+      + '<span class="ar-vz-i">'+IC('coin')+'</span><b>'+(UI.arSync ? 'Buscando a arrecadação no Painel…' : 'Nenhuma arrecadação carregada')+'</b>'
+      + '<p>A arrecadação vem do <b>Painel de Controle</b>: o valor lançado toda semana para cada funcionário. '+(temRT ? 'Clique em atualizar para buscar.' : 'Conecte o Painel em Configurações › Conexões com a conta de encarregado para ver os valores.')+'</p>'
+      + (temRT ? '<button type="button" class="btn btn-primary" id="arSync"'+(UI.arSync?" disabled":"")+'>'+IC('refresh','i-sm')+' Atualizar do Painel</button>' : '<button type="button" class="btn btn-primary" id="arCfg">'+IC('link','i-sm')+' Conectar o Painel</button>')
+      + '</div>';
+    var b1 = document.getElementById("arSync"); if (b1) b1.onclick = function(){ arSincronizar(false); };
+    var b2 = document.getElementById("arCfg"); if (b2) b2.onclick = function(){ UI.configTab = "conexoes"; switchPage("config"); };
+    return;
+  }
+  var f = currentFilter();
+  var ymF = f.ano!=null && f.mes!=null && !rangeAtivo() ? f.ano+"-"+String(f.mes+1).padStart(2,"0") : null;
+  var ym = UI.arMes && meses.indexOf(UI.arMes)!==-1 ? UI.arMes : (ymF && meses.indexOf(ymF)!==-1 ? ymF : meses[meses.length-1]);
+  var modo = arModo(), c = arCalc(ym, modo), ant = meses.indexOf(arMesAnt(ym))!==-1 ? arCalc(arMesAnt(ym), modo) : null;
+  var bases = arOrdemBases(c), bf = UI.arBase && (UI.arBase==="GERAL" || c.bases[UI.arBase]) ? UI.arBase : (f.base && f.base!=="GERAL" && c.bases[f.base] ? f.base : "GERAL");
+  var rk = arRanking(c, bf), rkAnt = ant ? arRanking(ant, bf) : [];
+  var totBf = bf==="GERAL" ? c.pessoas.reduce(function(a, x){ return a + x.total; }, 0) : (c.bases[bf] ? c.bases[bf].total : 0);
+  var totAnt = ant ? (bf==="GERAL" ? ant.pessoas.reduce(function(a, x){ return a + x.total; }, 0) : (ant.bases[bf] ? ant.bases[bf].total : 0)) : null;
+  var comValor = rk.filter(function(x){ return x.total > 0; });
+  var media = comValor.length ? totBf/comValor.length : 0;
+  var top = rk[0] && rk[0].total > 0 ? rk[0] : null;
+  var nDuplas = c.duplas.filter(function(d){ return bf==="GERAL" || d.base===bf; });
+  var hoje = arISO(new Date()), semAtual = c.semanas.indexOf(c.semanas.filter(function(s){ return s<=hoje; }).pop());
+  var vr = function(a, b){ if (b==null || !b) return '<em class="ar-vr n">—</em>'; var d = (a-b)/b; return '<em class="ar-vr '+(d>=0?"up":"down")+'">'+(d>=0?"▲ ":"▼ ")+Math.abs(d*100).toFixed(1).replace(".",",")+'%</em>'; };
+  var posAnt = function(n){ var i = rkAnt.map(function(x){ return x.nome; }).indexOf(n); return i>=0 && rkAnt[i].total > 0 ? i+1 : null; };
+  var sync = p.arrecEm ? new Date(p.arrecEm) : null;
+
+  el.innerHTML =
+    '<div class="ar-top">'
+      + '<div class="ar-mesnav"><button type="button" class="icon-btn" id="arPrev"'+(meses.indexOf(ym)>0?"":" disabled")+' title="Mês anterior">'+IC('chevL')+'</button>'
+        + '<select id="arMesSel">'+meses.slice().reverse().map(function(m){ return '<option value="'+m+'"'+(m===ym?" selected":"")+'>'+arMesNome(m)+'</option>'; }).join("")+'</select>'
+        + '<button type="button" class="icon-btn" id="arNext"'+(meses.indexOf(ym)<meses.length-1?"":" disabled")+' title="Próximo mês">'+IC('chevR')+'</button></div>'
+      + '<div class="seg ar-seg" id="arBases">'+[["GERAL","Geral"]].concat(bases.map(function(b){ return [b, b]; })).map(function(x){ return '<button type="button" data-b="'+esc(x[0])+'" class="'+(bf===x[0]?"on":"")+'">'+(x[0]!=="GERAL" ? '<i style="background:'+arCor(x[0])+'"></i>' : '')+esc(x[1])+'</button>'; }).join("")+'</div>'
+      + '<div class="ar-dp" title="Como contar quem trabalhou em dupla"><span>'+IC('users','i-sm')+'Dupla</span><div class="seg" id="arModo"><button type="button" data-m="pos" class="'+(modo==="pos"?"on":"")+'" title="Como no Painel: o valor fica com quem tem a POS">Fica com a POS</button><button type="button" data-m="divide" class="'+(modo==="divide"?"on":"")+'" title="O valor da semana em dupla é dividido igualmente entre os dois">Dividir</button></div></div>'
+      + '<button type="button" class="btn btn-sm ar-syncb" id="arSync"'+(UI.arSync?" disabled":"")+' title="'+(sync ? 'Atualizado em '+fmtDateTimeBR(sync) : '')+'">'+IC('refresh','i-sm')+(UI.arSync ? ' Atualizando…' : ' Painel · '+(sync ? fmtDateBR(sync)+' '+sync.toTimeString().slice(0,5) : 'atualizar'))+'</button>'
+    + '</div>'
+
+    + '<div class="ar-hero">'
+      + '<div class="ar-h-l"><small>Arrecadado em '+esc(arMesNome(ym))+(bf!=="GERAL" ? ' · '+esc(bf) : ' · todas as bases')+'</small>'
+        + '<b class="ar-big">'+arBRL(totBf)+'</b>'
+        + '<div class="ar-h-s">'+vr(totBf, totAnt)+'<span>'+(ant ? 'contra '+arBRLc(totAnt)+' em '+esc(arMesNome(ant.ym)) : 'primeiro mês com lançamentos')+'</span></div>'
+        + (c.mensalTot ? '<div class="ar-h-n">'+IC('info','i-sm')+' '+arBRLc(c.mensalTot)+' lançado como mês completo (sem semanas)</div>' : '')
+      + '</div>'
+      + '<div class="ar-h-k">'
+        + '<div><span>Com arrecadação</span><b>'+fmtInt(comValor.length)+'</b><em>de '+fmtInt(rk.length)+' pessoas</em></div>'
+        + '<div><span>Média por pessoa</span><b>'+arBRLc(media)+'</b><em>só quem arrecadou</em></div>'
+        + '<div><span>Maior do mês</span><b>'+(top ? arBRLc(top.total) : "—")+'</b><em>'+(top ? esc(titleCase(top.nome).split(" ").slice(0,2).join(" ")) : "")+'</em></div>'
+        + '<div><span>Duplas</span><b>'+fmtInt(nDuplas.length)+'</b><em>'+fmtInt(nDuplas.reduce(function(a, d){ return a + d.sem; }, 0))+' semana(s) em dupla</em></div>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="ar-g2">'
+      + '<div class="card">'+cardHead("Semana a semana", "valor lançado em cada semana do mês"+(bf==="GERAL" && bases.length>1 ? " · cor = base do funcionário" : ""))+'<div class="chart-box" id="arChSem"></div></div>'
+      + '<div class="card">'+cardHead("Por base", "participação de cada base no total")
+        + '<div class="ar-bs">'+bases.map(function(b){ var x = c.bases[b], pc = c.pessoas.reduce(function(a, y){ return a + y.total; }, 0), sh = pc ? x.total/pc : 0, xa = ant && ant.bases[b] ? ant.bases[b].total : null, tp = arRanking(c, b)[0];
+            return '<button type="button" class="ar-b'+(bf===b?" on":"")+'" data-b="'+esc(b)+'" style="--c:'+arCor(b)+'"><div class="ar-b-h"><i></i><b>'+esc(b)+'</b>'+vr(x.total, xa)+'</div>'
+              + '<strong>'+arBRL(x.total)+'</strong><span class="ar-b-bar"><u style="width:'+(sh*100).toFixed(1)+'%"></u></span>'
+              + '<small>'+(sh*100).toFixed(1).replace(".",",")+'% do total · '+fmtInt(x.comValor)+' pessoa(s) · média '+arBRLc(x.comValor ? x.total/x.comValor : 0)+'</small>'
+              + (tp && tp.total > 0 ? '<small class="ar-b-top">'+IC('trophy','i-sm')+esc(titleCase(tp.nome).split(" ").slice(0,2).join(" "))+' · '+arBRLc(tp.total)+'</small>' : '')+'</button>'; }).join("")+'</div>'
+      + '</div>'
+    + '</div>'
+
+    + '<div class="card">'+cardHead("Mês a mês", "últimos meses"+(bf==="GERAL" ? " · empilhado por base" : " · "+esc(bf)))+'<div class="chart-box" id="arChMes"></div><div id="arLegMes"></div></div>'
+
+    + '<div class="ar-g3">'
+      + '<div class="card ar-rk">'+cardHead("Ranking de arrecadação", (bf==="GERAL" ? "geral" : esc(bf))+" · "+esc(arMesNome(ym))+" · "+(modo==="divide" ? "valor da dupla dividido entre os dois" : "valor fica com quem tem a POS (como no Painel)"))
+        + '<div class="ar-rh"><span>#</span><span>Funcionário</span><span>Arrecadado</span><span>Semanas</span><span>Dupla</span></div>'
+        + (rk.length ? rk.map(function(x, i){
+            var pa = posAnt(x.nome), mv = pa && x.total > 0 ? pa-(i+1) : null, parc = Object.keys(x.parc);
+            var fo = painelFoto(x.nome);
+            return '<div class="ar-r'+(x.total<=0?" zero":"")+'" data-perfil="'+esc(x.nome)+'" style="--c:'+arCor(x.base)+'">'
+              + '<span class="ar-pos'+(i<3 && x.total>0 ? " m"+i : "")+'">'+(x.total>0 ? (i+1) : "–")+(mv ? '<em class="'+(mv>0?"up":"down")+'">'+(mv>0?"▲":"▼")+Math.abs(mv)+'</em>' : '')+'</span>'
+              + '<span class="ar-who"><span class="ar-av">'+(fo ? '<img src="'+fo+'" alt="">' : esc(initials(x.nome)))+'</span><span><b>'+esc(titleCase(x.nome))+'</b><small><i></i>'+esc(x.base)+(x.nSemPos && !x.nNorm ? ' · sem POS' : '')+'</small></span></span>'
+              + '<span class="ar-val"><b>'+arBRL(x.total)+'</b><u><i style="width:'+(rk[0].total>0 ? Math.max(0, x.total/rk[0].total*100) : 0).toFixed(1)+'%"></i></u>'+(modo==="divide" && x.ajuste ? '<small>'+(x.ajuste>0?"+":"−")+arBRLc(Math.abs(x.ajuste))+' da dupla</small>' : '')+'</span>'
+              + '<span class="ar-sem">'+fmtInt(x.nSem)+(x.mensal ? '<small>+ mês</small>' : '')+'</span>'
+              + '<span class="ar-dup">'+(parc.length ? '<em title="'+esc(parc.map(function(n){ return titleCase(n)+" ("+x.parc[n]+" sem.)"; }).join(", "))+'">'+IC('users','i-sm')+fmtInt(x.duplaSem)+' sem. · '+esc(parc.map(function(n){ return titleCase(n).split(" ")[0]; }).join(", "))+'</em>' : '<span class="muted">—</span>')+'</span>'
+            + '</div>'; }).join("") : '<div class="empty-state">Ninguém nesta base no mês.</div>')
+      + '</div>'
+      + '<div class="ar-side">'
+        + '<div class="card">'+cardHead("Duplas do mês", nDuplas.length ? fmtInt(nDuplas.length)+" dupla(s) · valor arrecadado juntos" : "ninguém lançado em dupla")
+          + (nDuplas.length ? '<div class="ar-dl">'+nDuplas.slice(0, 30).map(function(d){
+              return '<div class="ar-d" style="--c:'+arCor(d.base)+'"><div class="ar-d-av">'+d.nomes.slice(0,2).map(function(n){ var fo = painelFoto(n); return '<span>'+(fo ? '<img src="'+fo+'" alt="">' : esc(initials(n)))+'</span>'; }).join("")+'</div>'
+                + '<div class="ar-d-t"><b>'+d.nomes.map(function(n){ return esc(titleCase(n).split(" ").slice(0,2).join(" "))+(d.pos[n] ? ' <i title="ficou com a POS">POS</i>' : ''); }).join(' <span>+</span> ')+'</b><small>'+fmtInt(d.sem)+' semana(s) · '+esc(d.base)+'</small></div>'
+                + '<strong>'+arBRLc(d.valor)+'</strong></div>'; }).join("")+'</div>' : '<div class="empty-state" style="padding:18px;">Sem duplas lançadas no Painel neste mês.</div>')
+        + '</div>'
+        + '<div class="ar-nt">'+IC('info','i-sm')+'<span>Os valores vêm do <b>Painel de Controle</b> (lançamento semanal). Pela regra do Painel, só "Normal" soma; "Em dupla" e "Sem POS" não somam. Em <b>Dividir</b>, o valor da semana em dupla é repartido igualmente entre a dupla. A mesma escolha vale para o app dos colaboradores.</span></div>'
+        + '<div class="card ar-app">'+cardHead("No app dos colaboradores", "aba Arrecadação no celular · vale na próxima publicação")
+          + '<div class="ar-app-o">'+[["valor","Ranking da base com valores","posição, o próprio valor e o valor dos colegas da base"],["pos","Ranking da base sem valores","posição e o próprio valor; dos colegas só o nome"],["nao","Só o próprio resultado","valor e posição, sem a lista dos colegas"]].map(function(o){ var on = (SETTINGS.arApp||"valor")===o[0];
+              return '<label class="ar-ao'+(on?" on":"")+'"><input type="radio" name="arApp" value="'+o[0]+'"'+(on?" checked":"")+'><i></i><div><b>'+o[1]+'</b><span>'+o[2]+'</span></div></label>'; }).join("")+'</div>'
+        + '</div>'
+      + '</div>'
+    + '</div>';
+
+  /* gráficos */
+  var serSem = bf==="GERAL" ? bases.map(function(b){ return { name:b, color:arCor(b), data:c.bases[b].sem }; }) : [{ name:bf, color:arCor(bf), data:c.bases[bf] ? c.bases[bf].sem : [] }];
+  drawChart("arChSem", function(w){ return arChartBarras(w, { height:300, labels:c.semanas.map(arLbl), series:serSem, destaque:semAtual }); });
+  var ult = meses.slice(Math.max(0, meses.indexOf(ym)-5), meses.indexOf(ym)+1), cs = ult.map(function(m){ return arCalc(m, modo); });
+  var serMes = (bf==="GERAL" ? bases : [bf]).map(function(b){ return { name:b, color:arCor(b), data:cs.map(function(x){ return x.bases[b] ? x.bases[b].total : 0; }) }; });
+  drawChart("arChMes", function(w){ return arChartBarras(w, { height:220, labels:ult.map(function(m){ return arMesNome(m, true); }), series:serMes, destaque:ult.length-1 }); });
+  var lg = document.getElementById("arLegMes"); if (lg && serMes.length>1) lg.innerHTML = chartLegend(serMes.map(function(s){ return { label:s.name, color:s.color }; }));
+
+  /* eventos */
+  var irMes = function(m){ UI.arMes = m; renderArrecadacao(); };
+  document.getElementById("arMesSel").onchange = function(e){ irMes(e.target.value); };
+  document.getElementById("arPrev").onclick = function(){ var i = meses.indexOf(ym); if (i>0) irMes(meses[i-1]); };
+  document.getElementById("arNext").onclick = function(){ var i = meses.indexOf(ym); if (i<meses.length-1) irMes(meses[i+1]); };
+  el.querySelectorAll("[data-b]").forEach(function(b){ b.onclick = function(){ UI.arBase = b.dataset.b===bf && b.classList.contains("ar-b") ? "GERAL" : b.dataset.b; renderArrecadacao(); }; });
+  el.querySelectorAll("#arModo [data-m]").forEach(function(b){ b.onclick = function(){ SETTINGS.arDupla = b.dataset.m; saveSettings(); renderArrecadacao(); }; });
+  document.getElementById("arSync").onclick = function(){ arSincronizar(false); };
+  el.querySelectorAll('input[name="arApp"]').forEach(function(r){ r.onchange = function(){ SETTINGS.arApp = r.value; saveSettings(); renderArrecadacao(); A.toast("Vale na próxima publicação para os colaboradores", "ok"); }; });
+  el.querySelectorAll(".ar-r[data-perfil]").forEach(function(r){ r.onclick = function(){ try { openEmployeeOS(r.dataset.perfil); } catch(e){} }; });
+}
+
+/* dados de arrecadação de uma pessoa para o app do colaborador (posição na base e ranking da base) */
+function arDadosColab(nome){
+  var meses = arMesesDisp(); if (!meses.length) return null;
+  var N = up(nome), modo = arModo(), colegas = SETTINGS.arApp || "valor", out = [];
+  meses.slice(-6).forEach(function(ym){
+    var c = arCalc(ym, modo), eu = c.pessoas.filter(function(p){ return p.nome===N; })[0];
+    if (!eu) return;
+    var rkB = arRanking(c, eu.base), rkG = arRanking(c, "GERAL");
+    var pB = rkB.indexOf(eu), pG = rkG.indexOf(eu);
+    var tb = c.bases[eu.base] ? c.bases[eu.base].total : 0;
+    var curto = function(n){ var t = titleCase(n).split(" "); return t[0]+(t.length>1 ? " "+t[t.length-1].charAt(0)+"." : ""); };
+    out.push({
+      ym:ym, rotulo:arMesNome(ym), valor:Math.round(eu.total*100)/100, real:Math.round(eu.real*100)/100, base:eu.base,
+      pos: eu.total > 0 ? pB+1 : null, de: rkB.filter(function(x){ return x.total > 0; }).length,
+      posGeral: eu.total > 0 ? pG+1 : null, deGeral: rkG.filter(function(x){ return x.total > 0; }).length,
+      mediaBase: (function(){ var v = rkB.filter(function(x){ return x.total > 0; }); return v.length ? Math.round(tb/v.length) : 0; })(),
+      semanas: c.semanas.map(function(s){ return [arLbl(s), Math.round((eu.sem[s]||0)*100)/100]; }),
+      mensal: Math.round(eu.mensal*100)/100,
+      dupla: { sem:eu.duplaSem, com:Object.keys(eu.parc).map(function(n){ return [curto(n), eu.parc[n]]; }), modo:modo, ajuste:Math.round(eu.ajuste*100)/100 },
+      ranking: colegas==="nao" ? [] : rkB.filter(function(x){ return x.total > 0; }).map(function(x){ return [curto(x.nome), colegas==="valor" || x===eu ? Math.round(x.total) : null, x===eu ? 1 : 0]; })
+    });
+  });
+  return out.length ? out : null;
+}
+
 function renderCfgExcluidas(host){
   var ex = SETTINGS.osExcluidas || {};
   var itens = Object.keys(ex).map(function(k){ var e = ex[k]; if (!e || typeof e!=="object"){ var p = k.lastIndexOf("|"), t = +k.slice(p+1); e = { os:k.slice(0, p), di:isFinite(t) && k.slice(p+1)!=="" ? t : null, antiga:true }; } return Object.assign({ k:k }, e); });
@@ -13916,6 +14279,7 @@ function init(){
 
 window.__APP_UI__ = {
   switchPage: switchPage,
+  arDadosColab: arDadosColab,
   selectDashboardEmployee: selectDashboardEmployee,
   selectHorarioEmployee: selectHorarioEmployee,
   selectResultado: selectResultado,
