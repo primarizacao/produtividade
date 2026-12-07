@@ -2572,10 +2572,43 @@ body.pres-on{overflow:hidden;}
 .lid-mt1{display:flex;flex-direction:column;gap:6px;} .lid-mt1 em{font-style:normal;font-size:11.5px;color:var(--text-muted);line-height:1.45;}
 @media (max-width:1100px){ .lid-enc{grid-template-columns:1fr;} }
 @media (max-width:760px){ .lid-ins{grid-template-columns:1fr;} .dds-row{grid-template-columns:1fr;} .dds-ds{grid-template-columns:repeat(10,minmax(0,1fr));} .lid-reg{display:none;} .lid-cr{grid-template-columns:1fr 1fr;} .lid-mt{grid-template-columns:1fr;} }
+
+.lid-abas button{display:inline-flex;align-items:center;gap:6px;} .lid-nal{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e5484d;color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+.lcl-al{padding:16px 18px;border-radius:20px;border:1px solid rgba(229,72,77,.35);background:radial-gradient(100% 140% at 0% 0%, rgba(229,72,77,.14) 0%, transparent 60%), var(--surface-1);}
+.lcl-al.ok{border-color:rgba(48,164,108,.35);background:radial-gradient(100% 140% at 0% 0%, rgba(48,164,108,.12) 0%, transparent 60%), var(--surface-1);}
+.lcl-al-h{display:flex;align-items:center;gap:12px;} .lcl-al-h > div{flex:1;min-width:0;} .lcl-al-h b{display:block;font-size:15px;color:var(--text-primary);} .lcl-al-h span{font-size:12px;color:var(--text-muted);} .lcl-al-h span b{display:inline;font-size:12px;color:var(--text-secondary);}
+.lcl-al-i{width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(229,72,77,.16);} .lcl-al-i svg{stroke:#e5484d;}
+.lcl-al.ok .lcl-al-i{background:rgba(48,164,108,.16);} .lcl-al.ok .lcl-al-i svg{stroke:var(--good);}
+.lcl-al-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:14px;}
+.lcl-ac{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;font-family:inherit;color:inherit;transition:border-color .12s, transform .12s;}
+.lcl-ac:hover{border-color:rgba(229,72,77,.5);transform:translateY(-1px);} .lcl-ac > div{min-width:0;flex:1;}
+.lcl-ac b{display:block;font-size:13px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .lcl-ac small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);} .lcl-ac small i{width:7px;height:7px;border-radius:2px;background:var(--c);flex:none;}
+.lcl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;} .lcl-tags em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(229,72,77,.14);color:#e5484d;} .lcl-tags em svg{stroke:#e5484d;width:12px;height:12px;}
+.lcl-tags em.ar{background:rgba(245,158,11,.15);color:#d97706;} .lcl-tags em.ar svg{stroke:#d97706;}
+.lcl-av{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--text-primary);background:color-mix(in srgb, var(--c) 22%, var(--surface-2));box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent);} .lcl-av img{width:100%;height:100%;object-fit:cover;}
+.lcl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;} .lcl-ord{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);} .lcl-ord select{height:32px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:12.5px;padding:0 8px;}
+.lcl-h,.lcl-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.4fr) 54px 64px minmax(0,1fr) 90px;gap:12px;align-items:center;}
+.lcl-h{padding:0 12px 8px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);}
+.lcl-r{padding:9px 12px;border-radius:12px;cursor:pointer;transition:background .12s;} .lcl-r:hover{background:rgba(var(--ink),.045);} .lcl-r + .lcl-r{margin-top:2px;}
+.lcl-r.al{background:rgba(229,72,77,.05);} .lcl-r.al:hover{background:rgba(229,72,77,.09);}
+.lcl-who{display:flex;align-items:center;gap:10px;min-width:0;} .lcl-who > span:last-child{min-width:0;} .lcl-who b{display:block;font-size:13px;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .lcl-who small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);} .lcl-who small i{width:7px;height:7px;border-radius:2px;background:var(--c);}
+.lcl-os{display:flex;align-items:center;gap:10px;} .lcl-os b{width:38px;font-size:14px;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.lcl-os u{position:relative;flex:1;height:7px;border-radius:99px;background:rgba(var(--ink),.08);} .lcl-os u i{display:block;height:100%;border-radius:99px;background:var(--ac);}
+.lcl-os.bad b{color:#e5484d;} .lcl-os.bad u i{background:#e5484d;} .lcl-os.good u i{background:var(--good);}
+.lcl-os u em{position:absolute;top:-4px;width:2px;height:15px;border-radius:2px;background:var(--text-primary);opacity:.5;} .lcl-os u em.a{background:#e5484d;opacity:.8;}
+.lcl-n{font-size:13px;color:var(--text-secondary);font-variant-numeric:tabular-nums;text-align:center;}
+.lcl-ar b{display:block;font-size:13px;font-weight:750;color:var(--text-primary);font-variant-numeric:tabular-nums;} .lcl-ar b.mu{color:var(--text-muted);font-weight:500;} .lcl-ar small{font-size:10.5px;color:#0d9488;} .lcl-ar.bad b{color:#d97706;}
+.lcl-st{display:flex;align-items:center;justify-content:flex-end;gap:6px;} .lcl-st em{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:10.5px;font-weight:800;color:#e5484d;} .lcl-st em svg{stroke:#e5484d;width:12px;height:12px;}
+.lcl-chev svg{transition:transform .15s;stroke:var(--text-muted);} .lcl-r.open .lcl-chev svg{transform:rotate(90deg);}
+.lcl-det{grid-column:1/-1;padding:10px 4px 4px;cursor:default;}
+.lcl-det-h{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-muted);margin-bottom:4px;} .lcl-det-h > span:first-child{font-weight:700;color:var(--text-secondary);} .lcl-det-h .lg{display:inline-flex;align-items:center;gap:5px;} .lcl-det-h .lg i{width:9px;height:9px;border-radius:3px;margin-left:6px;} .lcl-det-h .lid-tg{margin:0 0 0 auto;}
+.lcl-sv{width:100%;height:120px;display:block;}
+@media (max-width:860px){ .lcl-h{display:none;} .lcl-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;} .lcl-n,.lcl-ar{display:none;} }
 /* slide da liderança */
 .pld{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;width:100%;}
 .pld-c{padding:22px;border-radius:22px;background:var(--surface-1);border:1px solid var(--border);border-top:4px solid var(--c);animation:psUp .6s cubic-bezier(.2,.8,.2,1) both;}
 .pld-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;} .pld-h span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);} .pld-h b{display:block;font-size:24px;font-weight:800;color:var(--text-primary);}
+.pld-pc{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--c);margin-top:4px;}
 .pld-i{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:15px;} .pld-i i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
 .pld-i.ok i{background:rgba(48,164,108,.18);} .pld-i.ok i svg{stroke:var(--good);} .pld-i.no i{background:rgba(229,72,77,.16);} .pld-i.no i svg{stroke:#e5484d;}
 .pld-i span{flex:1;color:var(--text-secondary);} .pld-i span em{font-style:normal;font-size:12px;color:var(--text-muted);} .pld-i b{font-weight:750;color:var(--text-primary);font-variant-numeric:tabular-nums;}
@@ -6466,9 +6499,9 @@ function presSlide(sl, n, total){
         var ymP = f.ano!=null && f.mes!=null ? f.ano+"-"+String(f.mes+1).padStart(2,"0") : lidMeses().slice(-1)[0];
         var cards = [{ t:"Encarregado", s:"todas as bases", r:lidResultado(ymP, null), cor:"var(--ac)" }].concat(lidBasesLider().map(function(b){ return { t:"Líder", s:b, r:lidResultado(ymP, b), cor:arCor(b) }; }));
         var ab = { prod:"Produtividade", pos:"Arrecadação POS", tpn:"TPN ≥ 5", dds:"DDS" };
-        kick = esc(arMesNome(ymP))+" · bônus = "+lidCfg().pct+"% do salário × pesos batidos";
+        kick = esc(arMesNome(ymP))+" · bônus máximo = "+String(lidCfg().pct).replace(".",",")+"% do salário";
         body = '<div class="pld">'+cards.map(function(x, i){
-          return '<div class="pld-c" style="--c:'+x.cor+';animation-delay:'+(0.1+i*0.08)+'s"><div class="pld-h"><div><span>'+esc(x.t)+'</span><b>'+esc(x.s)+'</b></div>'+lidAnel(x.r.score, x.cor, 104)+'</div>'
+          return '<div class="pld-c" style="--c:'+x.cor+';animation-delay:'+(0.1+i*0.08)+'s"><div class="pld-h"><div><span>'+esc(x.t)+'</span><b>'+esc(x.s)+'</b><em class="pld-pc">'+String(+(x.r.score*lidCfg().pct/100).toFixed(2)).replace(".",",")+'% do salário</em></div>'+lidAnel(x.r.score, x.cor, 104)+'</div>'
             + x.r.inds.map(function(d){ return '<div class="pld-i '+(d.ok?"ok":"no")+'"><i>'+(d.ok ? IC('check','i-sm') : IC('x','i-sm'))+'</i><span>'+esc(ab[d.k])+' <em>'+d.peso+'%</em></span><b>'+esc(d.k==="prod" ? dec1(d.valor)+" / "+dec1(d.meta) : d.k==="pos" ? (d.sem ? "—" : arBRLc(d.valor)) : d.txt)+'</b></div>'; }).join("")+'</div>';
         }).join("")+'</div>';
       })();
@@ -8489,7 +8522,11 @@ function lidCfg(){
   if (!c.enc) c.enc = { nome:"", salario:0 };
   if (c.metaProd==null) c.metaProd = 32;
   if (c.metaPos==null) c.metaPos = 40000;
-  if (c.pct==null) c.pct = 10;
+  if (c.alertaOS==null) c.alertaOS = 22;
+  if (c.alertaAr==null) c.alertaAr = 20000;
+  if (c.pct==null) c.pct = 25;
+  /* regra oficial: bônus máximo = 25% do salário (35 pontos de peso = 8,75%) */
+  if (!c.v25){ if (c.pct===10) c.pct = 25; c.v25 = 1; }
   if (!c.prodModo) c.prodModo = "colab";
   if (!c.tpn) c.tpn = {};
   if (!c.ddsOk) c.ddsOk = {};
@@ -8679,9 +8716,11 @@ function lidConfigModal(){
           return '<div class="lid-cr'+(sem?" sem":"")+'"><b><i style="background:'+arCor(b)+'"></i>Líder '+esc(b)+'</b><select data-lb="'+esc(b)+'" data-k="nome"'+(sem?" disabled":"")+'>'+opts(l.nome)+'</select><input type="number" min="0" step="0.01" data-lb="'+esc(b)+'" data-k="salario" value="'+(l.salario||"")+'" placeholder="0,00"'+(sem?" disabled":"")+'><label class="lid-sw"><input type="checkbox" data-sem="'+esc(b)+'"'+(sem?" checked":"")+'><i></i></label></div>'; }).join("")
     + '</div>'
     + '<div class="lid-mt">'
-      + '<label><span>Bônus (% do salário)</span><input type="number" min="0" max="100" step="0.5" id="lcPct" value="'+c.pct+'"></label>'
+      + '<label><span>Bônus máximo (% do salário)</span><input type="number" min="0" max="100" step="0.5" id="lcPct" value="'+c.pct+'"></label>'
       + '<label><span>Meta de produtividade (OS/dia)</span><input type="number" min="0" step="0.5" id="lcProd" value="'+c.metaProd+'"></label>'
       + '<label><span>Meta de arrecadação POS (R$ por POS no mês)</span><input type="number" min="0" step="100" id="lcPos" value="'+c.metaPos+'"></label>'
+      + '<label><span>Alerta: OS por dia abaixo de</span><input type="number" min="0" step="0.5" id="lcAlOS" value="'+c.alertaOS+'"></label>'
+      + '<label><span>Alerta: arrecadação abaixo de (R$ no mês)</span><input type="number" min="0" step="100" id="lcAlAr" value="'+c.alertaAr+'"></label>'
     + '</div>'
     + '<div class="lid-mt1"><span>Como contar a produtividade média</span><div class="seg" id="lcModo"><button type="button" data-m="colab" class="'+(c.prodModo==="colab"?"on":"")+'">Por colaborador por dia</button><button type="button" data-m="equipe" class="'+(c.prodModo==="equipe"?"on":"")+'">Equipe inteira por dia</button></div>'
       + '<em>Por colaborador: total de OS ÷ dias trabalhados de cada pessoa. Equipe inteira: total de OS da base ÷ dias com execução. Produtivas e não produtivas contam.</em></div>'
@@ -8701,6 +8740,7 @@ function lidConfigModal(){
       c.lideres[b] = { nome:m.querySelector('[data-lb="'+b+'"][data-k="nome"]').value, salario:+m.querySelector('[data-lb="'+b+'"][data-k="salario"]').value||0 };
     });
     c.pct = +document.getElementById("lcPct").value||0; c.metaProd = +document.getElementById("lcProd").value||0; c.metaPos = +document.getElementById("lcPos").value||0; c.prodModo = modo;
+    c.alertaOS = +document.getElementById("lcAlOS").value||0; c.alertaAr = +document.getElementById("lcAlAr").value||0;
     saveSettings(); fecha(); A.toast("Configuração da liderança salva", "ok"); renderLideranca();
   };
 }
@@ -8713,12 +8753,13 @@ function lidAnel(score, cor, tam){
     + '<text x="50%" y="50%" text-anchor="middle" dy=".35em" style="font-size:'+(tam*0.24)+'px;font-weight:800;fill:var(--text-primary)">'+Math.round(score)+'%</text></svg>';
 }
 function lidIndHtml(x, ym, base, comAcoes){
+  var vale = x.peso*lidCfg().pct/100;
   var st = x.sem && x.k!=="tpn" && x.k!=="dds" ? "nd" : x.ok ? "ok" : "no";
   var barra = Math.max(0, Math.min(1, x.pct||0));
   var acoes = "";
   if (comAcoes && x.k==="tpn") acoes = '<button type="button" class="lid-tg" data-tpn="'+esc(ym+"|"+(base||"*"))+'">'+(x.ok ? "Marcar não batido" : "Marcar batido")+'</button>';
   if (comAcoes && x.k==="dds" && x.dds && x.dds.exige) acoes = '<button type="button" class="lid-tg" data-ddsreg="'+esc(base||"")+'">'+IC('camera','i-sm')+'Registrar</button>';
-  return '<div class="lid-in '+st+'"><div class="lid-in-h"><span class="lid-pe">'+x.peso+'%</span><b>'+esc(x.nome)+'</b><i class="lid-st">'+(st==="ok" ? IC('check','i-sm')+'Batido' : st==="nd" ? 'Sem dados' : IC('x','i-sm')+'Não batido')+'</i></div>'
+  return '<div class="lid-in '+st+'"><div class="lid-in-h"><span class="lid-pe" title="peso '+x.peso+' · vale '+String(vale).replace(".",",")+'% do salário">'+x.peso+' pts · '+String(+vale.toFixed(2)).replace(".",",")+'%</span><b>'+esc(x.nome)+'</b><i class="lid-st">'+(st==="ok" ? IC('check','i-sm')+'Batido' : st==="nd" ? 'Sem dados' : IC('x','i-sm')+'Não batido')+'</i></div>'
     + '<div class="lid-in-v"><strong>'+esc(x.txt)+'</strong>'+(x.meta!=null ? '<span>meta '+(x.k==="pos" ? arBRLc(x.meta) : dec1(x.meta)+" OS/dia")+'</span>' : '')+'</div>'
     + (x.k==="prod" || x.k==="pos" || (x.k==="dds" && x.dds && x.dds.exige) ? '<span class="lid-bar"><u style="width:'+(barra*100).toFixed(1)+'%"></u>'+(x.k!=="dds" ? '<em style="left:'+Math.min(100, 100/Math.max(1, x.pct||0)).toFixed(1)+'%"></em>' : '')+'</span>' : '')
     + '<small>'+esc(x.sub||"")+'</small>'+acoes+'</div>';
@@ -8728,6 +8769,23 @@ function renderLideranca(){
   var c = lidCfg(), meses = lidMeses(), f = currentFilter();
   var ymF = f.ano!=null && f.mes!=null && !rangeAtivo() ? f.ano+"-"+String(f.mes+1).padStart(2,"0") : null;
   var ym = UI.lidMes && meses.indexOf(UI.lidMes)!==-1 ? UI.lidMes : (ymF && meses.indexOf(ymF)!==-1 ? ymF : meses[meses.length-1]);
+  /* sub-seções */
+  var aba = UI.lidAba==="colab" ? "colab" : "metas", nAl = lidAlertasN(ym);
+  var abasHtml = '<div class="seg lid-abas"><button type="button" data-laba="metas" class="'+(aba==="metas"?"on":"")+'">'+IC('target','i-sm')+' Metas</button><button type="button" data-laba="colab" class="'+(aba==="colab"?"on":"")+'">'+IC('users','i-sm')+' Colaboradores'+(nAl ? '<span class="lid-nal">'+nAl+'</span>' : '')+'</button></div>';
+  var navMes = '<div class="ar-mesnav"><button type="button" class="icon-btn" id="ldPrev"'+(meses.indexOf(ym)>0?"":" disabled")+'>'+IC('chevL')+'</button>'
+        + '<select id="ldMes">'+meses.slice().reverse().map(function(m){ return '<option value="'+m+'"'+(m===ym?" selected":"")+'>'+arMesNome(m)+'</option>'; }).join("")+'</select>'
+        + '<button type="button" class="icon-btn" id="ldNext"'+(meses.indexOf(ym)<meses.length-1?"":" disabled")+'>'+IC('chevR')+'</button></div>';
+  var ligaTopo = function(){
+    var irMes = function(m){ UI.lidMes = m; renderLideranca(); };
+    document.getElementById("ldMes").onchange = function(e){ irMes(e.target.value); };
+    document.getElementById("ldPrev").onclick = function(){ var i = meses.indexOf(ym); if (i>0) irMes(meses[i-1]); };
+    document.getElementById("ldNext").onclick = function(){ var i = meses.indexOf(ym); if (i<meses.length-1) irMes(meses[i+1]); };
+    el.querySelectorAll("[data-laba]").forEach(function(b){ b.onclick = function(){ UI.lidAba = b.dataset.laba; renderLideranca(); }; });
+  };
+  if (aba==="colab"){
+    renderLidColab(el, ym, '<div class="ar-top">'+navMes+abasHtml+'<span class="lid-reg">'+IC('info','i-sm')+'Alerta: menos de '+dec1(c.alertaOS)+' OS/dia ou arrecadação abaixo de '+arBRLc(c.alertaAr)+'</span></div>');
+    ligaTopo(); lidColabEventos(el); return;
+  }
   var enc = lidResultado(ym, null), bl = lidBasesLider(), lids = bl.map(function(b){ return lidResultado(ym, b); });
   var mostra = UI.lidSal !== false;
   var R = function(v){ return mostra ? arBRL(v) : "R$ •••"; };
@@ -8741,10 +8799,8 @@ function renderLideranca(){
   var hist = meses.slice(Math.max(0, meses.indexOf(ym)-5), meses.indexOf(ym)+1);
   el.innerHTML =
     '<div class="ar-top">'
-      + '<div class="ar-mesnav"><button type="button" class="icon-btn" id="ldPrev"'+(meses.indexOf(ym)>0?"":" disabled")+'>'+IC('chevL')+'</button>'
-        + '<select id="ldMes">'+meses.slice().reverse().map(function(m){ return '<option value="'+m+'"'+(m===ym?" selected":"")+'>'+arMesNome(m)+'</option>'; }).join("")+'</select>'
-        + '<button type="button" class="icon-btn" id="ldNext"'+(meses.indexOf(ym)<meses.length-1?"":" disabled")+'>'+IC('chevR')+'</button></div>'
-      + '<span class="lid-reg">'+IC('info','i-sm')+'Bônus = '+c.pct+'% do salário × soma dos pesos batidos</span>'
+      + navMes + abasHtml
+      + '<span class="lid-reg">'+IC('info','i-sm')+'Bônus máximo = '+String(c.pct).replace(".",",")+'% do salário · cada ponto de peso vale '+String(+(c.pct/100).toFixed(3)).replace(".",",")+'%</span>'
       + '<button type="button" class="btn btn-sm btn-ghost" id="ldOlho" title="Mostrar/esconder valores em reais">'+IC('eye','i-sm')+(mostra ? ' Esconder R$' : ' Mostrar R$')+'</button>'
       + '<button type="button" class="btn btn-sm" id="ldDds">'+IC('camera','i-sm')+' Registrar DDS</button>'
       + '<button type="button" class="btn btn-sm btn-primary" id="ldCfg">'+IC('settings','i-sm')+' Líderes e metas</button>'
@@ -8754,7 +8810,7 @@ function renderLideranca(){
     /* encarregado */
     + '<div class="lid-enc">'
       + '<div class="lid-enc-l"><div class="lid-who"><span class="lid-av">'+foto(c.enc.nome)+'</span><div><small>Encarregado · todas as bases</small><b>'+esc(nomeP(c.enc.nome))+'</b></div></div>'
-        + '<div class="lid-sc">'+lidAnel(enc.score, corScore(enc.score), 116)+'<div><span>Atingimento em '+esc(arMesNome(ym))+'</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+' possíveis</em></div></div></div>'
+        + '<div class="lid-sc">'+lidAnel(enc.score, corScore(enc.score), 116)+'<div><span>'+esc(arMesNome(ym))+' · '+String(+(enc.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+' possíveis ('+String(c.pct).replace(".",",")+'%)</em></div></div></div>'
       + '<div class="lid-ins">'+enc.inds.map(function(x){ return lidIndHtml(x, ym, null, false); }).join("")+'</div>'
     + '</div>'
 
@@ -8763,7 +8819,7 @@ function renderLideranca(){
         var b = l.base;
         return '<div class="card lid-c" style="--c:'+arCor(b)+'">'
           + '<div class="lid-c-h"><div class="lid-who"><span class="lid-av">'+foto(l.pessoa.nome)+'</span><div><small><i></i>Líder · '+esc(b)+'</small><b>'+esc(nomeP(l.pessoa.nome))+'</b></div></div>'+lidAnel(l.score, corScore(l.score), 74)+'</div>'
-          + '<div class="lid-c-b"><span>Bônus do mês</span><b>'+R(l.bonus)+'</b><em>de '+R(l.alvo)+'</em></div>'
+          + '<div class="lid-c-b"><span>Bônus · '+String(+(l.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(l.bonus)+'</b><em>de '+R(l.alvo)+'</em></div>'
           + '<div class="lid-ins sm">'+l.inds.map(function(x){ return lidIndHtml(x, ym, b, true); }).join("")+'</div>'
         + '</div>'; }).join("")
       + (c.semLider.length ? '<div class="card lid-c sem">'+cardHead("Sem líder", c.semLider.join(", "))+'<p class="lid-sem-t">Os números '+(c.semLider.length>1 ? 'dessas bases' : 'dessa base')+' entram só na meta do encarregado.</p>'
@@ -8817,10 +8873,7 @@ function renderLideranca(){
   el.querySelectorAll("[data-th]").forEach(function(b){ ddsFoto(b.dataset.th).then(function(c2){ b.innerHTML = c2 && c2.t ? '<img src="'+c2.t+'" alt="">' : IC('camera','i-sm'); }); });
 
   /* eventos */
-  var irMes = function(m){ UI.lidMes = m; renderLideranca(); };
-  document.getElementById("ldMes").onchange = function(e){ irMes(e.target.value); };
-  document.getElementById("ldPrev").onclick = function(){ var i = meses.indexOf(ym); if (i>0) irMes(meses[i-1]); };
-  document.getElementById("ldNext").onclick = function(){ var i = meses.indexOf(ym); if (i<meses.length-1) irMes(meses[i+1]); };
+  ligaTopo();
   document.getElementById("ldCfg").onclick = lidConfigModal;
   document.getElementById("ldOlho").onclick = function(){ UI.lidSal = !mostra; renderLideranca(); };
   document.getElementById("ldDds").onclick = function(){ ddsModal(bl[0] || BASE_ORDER[0], null); };
@@ -8841,6 +8894,108 @@ function renderLideranca(){
   el.querySelectorAll("[data-ver]").forEach(function(b){ b.onclick = function(){ ddsVer(b.dataset.ver); }; });
   ddsSobe().then(function(){ var nuvemOk = !ddsLista().some(function(x){ return (x.fotos||[]).some(function(f){ return !f.up; }); }); if (nuvemOk) el.querySelectorAll(".dds-ith em").forEach(function(e){ e.remove(); }); });
 }
+/* ---------- Liderança › Colaboradores: OS por dia e arrecadação de cada um, com alertas ---------- */
+function lidColabs(ym){
+  var c = lidCfg(), hoje = new Date(), ymHoje = hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0");
+  A.ensurePrepared();
+  var P = {};
+  STATE.records.forEach(function(r){
+    if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio) return;
+    var d = lidISO(r.dataInicio); if (d.slice(0,7)!==ym) return;
+    var n = up(r.equipe), p = P[n] || (P[n] = { nome:n, base:r._area || employeeArea(n) || "Sem base", os:0, prod:0, dias:{}, ar:null });
+    p.os++; if (r._cls==="P") p.prod++; p.dias[d] = (p.dias[d]||0)+1;
+  });
+  /* arrecadação do mês (o valor fica com quem tem a POS) */
+  if (arMesesDisp().indexOf(ym)!==-1){
+    arCalc(ym, "pos").pessoas.forEach(function(a){
+      var p = P[a.nome] || (P[a.nome] = { nome:a.nome, base:a.base, os:0, prod:0, dias:{}, ar:null });
+      p.ar = a;
+    });
+  }
+  /* mês em andamento: a meta de arrecadação é proporcional aos dias que já passaram */
+  var diasMes = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate();
+  var fracao = ym===ymHoje ? Math.max(1, hoje.getDate())/diasMes : (ym > ymHoje ? 0 : 1);
+  var limAr = c.alertaAr * fracao;
+  return Object.keys(P).map(function(n){
+    var p = P[n], nd = Object.keys(p.dias).length;
+    p.nDias = nd; p.osDia = nd ? p.os/nd : 0;
+    p.temPos = !!(p.ar && p.ar.nNorm > 0);
+    p.valor = p.ar ? p.ar.real : 0;
+    p.alertas = [];
+    if (nd && p.osDia < c.alertaOS) p.alertas.push({ k:"os", txt:dec1(p.osDia)+" OS/dia", tit:"Abaixo de "+dec1(c.alertaOS)+" OS por dia" });
+    if (p.temPos && p.valor < limAr) p.alertas.push({ k:"ar", txt:arBRLc(p.valor), tit:"Arrecadação abaixo de "+arBRLc(limAr)+(fracao<1 ? " (proporcional aos dias do mês que já passaram)" : "") });
+    return p;
+  }).filter(function(p){ return p.nDias || p.ar; });
+}
+function lidAlertasN(ym){ try { return lidColabs(ym).filter(function(p){ return p.alertas.length; }).length; } catch(e){ return 0; } }
+function lidMiniDias(p, ym, metaOS, alerta){
+  var diasMes = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate(), W = 620, H = 120, pt = 14, pb = 20, ih = H-pt-pb, step = W/diasMes, bw = Math.max(4, Math.min(16, step*0.6));
+  var mx = Math.max(metaOS*1.15, Math.max.apply(null, Object.keys(p.dias).map(function(d){ return p.dias[d]; }).concat([1]))*1.1);
+  var y = function(v){ return pt + ih - ih*v/mx; };
+  var o = '<svg viewBox="0 0 '+W+' '+H+'" class="lcl-sv" preserveAspectRatio="none">';
+  o += '<line x1="0" x2="'+W+'" y1="'+y(metaOS)+'" y2="'+y(metaOS)+'" stroke="var(--ac)" stroke-dasharray="4 4" stroke-width="1.2"/>';
+  o += '<line x1="0" x2="'+W+'" y1="'+y(alerta)+'" y2="'+y(alerta)+'" stroke="#e5484d" stroke-dasharray="2 4" stroke-width="1.2" opacity=".8"/>';
+  for (var i=1; i<=diasMes; i++){
+    var d = ym+"-"+String(i).padStart(2,"0"), v = p.dias[d]||0, x = step*(i-1)+(step-bw)/2, wd = lid2Date(d).getDay();
+    if (v){ var h = ih*v/mx; o += '<rect x="'+x.toFixed(1)+'" y="'+(pt+ih-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="'+Math.min(4, bw/2)+'" fill="'+(v < alerta ? "#e5484d" : v >= metaOS ? "var(--good)" : "var(--ac)")+'"><title>'+fmtDateBR(lid2Date(d))+': '+v+' OS</title></rect>'; }
+    if (i===1 || i%5===0) o += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-5)+'" text-anchor="middle" style="font-size:10px;fill:var(--text-muted)">'+i+'</text>';
+    else if (wd===0 || wd===6) o += '<circle cx="'+(x+bw/2).toFixed(1)+'" cy="'+(H-8)+'" r="1.2" fill="var(--text-muted)" opacity=".5"/>';
+  }
+  return o + '</svg>';
+}
+function renderLidColab(el, ym, topo){
+  var c = lidCfg(), lista = lidColabs(ym);
+  var bases = BASE_ORDER.filter(function(b){ return lista.some(function(p){ return p.base===b; }); });
+  var bf = UI.lidColBase && (UI.lidColBase==="GERAL" || bases.indexOf(UI.lidColBase)!==-1) ? UI.lidColBase : "GERAL";
+  var so = UI.lidColSo || "todos", ord = UI.lidColOrd || "osDia";
+  var vis = lista.filter(function(p){ return (bf==="GERAL" || p.base===bf) && (so!=="alerta" || p.alertas.length); });
+  vis.sort(function(a, b){ return ord==="valor" ? (b.valor-a.valor) : ord==="nome" ? a.nome.localeCompare(b.nome, "pt-BR") : (a.nDias ? a.osDia : 1e9) - (b.nDias ? b.osDia : 1e9); });
+  var alertas = lista.filter(function(p){ return p.alertas.length && (bf==="GERAL" || p.base===bf); });
+  var mxOS = Math.max.apply(null, vis.map(function(p){ return p.osDia; }).concat([c.metaProd*1.1]));
+  var foto = function(n){ var fo = painelFoto(n); return fo ? '<img src="'+fo+'" alt="">' : esc(initials(n)); };
+  var lider = function(b){ var l = c.lideres[b]; return l && l.nome && c.semLider.indexOf(b)===-1 ? titleCase(l.nome).split(" ").slice(0,2).join(" ") : ""; };
+  var aberto = UI.lidColAberto || {};
+  var nOs = alertas.filter(function(p){ return p.alertas.some(function(a){ return a.k==="os"; }); }).length, nAr = alertas.filter(function(p){ return p.alertas.some(function(a){ return a.k==="ar"; }); }).length;
+  el.innerHTML = topo
+    + '<div class="lcl-al'+(alertas.length?"":" ok")+'">'
+      + '<div class="lcl-al-h"><span class="lcl-al-i">'+IC(alertas.length ? 'alert' : 'check')+'</span><div><b>'+(alertas.length ? fmtInt(alertas.length)+' colaborador(es) em alerta' : 'Ninguém em alerta')+'</b>'
+        + '<span>abaixo de <b>'+dec1(c.alertaOS)+' OS por dia</b> ('+fmtInt(nOs)+') ou arrecadação abaixo de <b>'+arBRLc(c.alertaAr)+' no mês</b> ('+fmtInt(nAr)+')'+(ym===lidISO(new Date()).slice(0,7) ? ' · mês em andamento: a arrecadação é comparada com o proporcional aos dias que já passaram' : '')+'</span></div>'
+        + '<button type="button" class="btn btn-sm btn-ghost" id="lclLim">'+IC('settings','i-sm')+' Limites</button></div>'
+      + (alertas.length ? '<div class="lcl-al-l">'+alertas.sort(function(a, b){ return b.alertas.length - a.alertas.length || a.osDia - b.osDia; }).map(function(p){
+          return '<button type="button" class="lcl-ac" data-perfil="'+esc(p.nome)+'" style="--c:'+arCor(p.base)+'"><span class="lcl-av">'+foto(p.nome)+'</span><div><b>'+esc(titleCase(p.nome))+'</b><small><i></i>'+esc(p.base)+(lider(p.base) ? ' · líder '+esc(lider(p.base)) : '')+'</small>'
+            + '<div class="lcl-tags">'+p.alertas.map(function(a){ return '<em class="'+a.k+'" title="'+esc(a.tit)+'">'+IC(a.k==="os" ? 'clipboard' : 'coin','i-sm')+esc(a.txt)+'</em>'; }).join("")+'</div></div></button>'; }).join("")+'</div>' : '')
+    + '</div>'
+    + '<div class="card">'
+      + cardHead("OS por dia de cada colaborador", esc(arMesNome(ym))+" · produtivas + não produtivas ÷ dias trabalhados · clique numa linha para ver dia a dia")
+      + '<div class="lcl-bar"><div class="seg ar-seg">'+[["GERAL","Todas"]].concat(bases.map(function(b){ return [b, b]; })).map(function(x){ return '<button type="button" data-lb="'+esc(x[0])+'" class="'+(bf===x[0]?"on":"")+'">'+(x[0]!=="GERAL" ? '<i style="background:'+arCor(x[0])+'"></i>' : '')+esc(x[1])+'</button>'; }).join("")+'</div>'
+        + '<div class="seg"><button type="button" data-so="todos" class="'+(so==="todos"?"on":"")+'">Todos</button><button type="button" data-so="alerta" class="'+(so==="alerta"?"on":"")+'">Só alertas</button></div>'
+        + '<label class="lcl-ord">Ordenar <select id="lclOrd"><option value="osDia"'+(ord==="osDia"?" selected":"")+'>menor OS/dia</option><option value="valor"'+(ord==="valor"?" selected":"")+'>maior arrecadação</option><option value="nome"'+(ord==="nome"?" selected":"")+'>nome</option></select></label></div>'
+      + '<div class="lcl-h"><span>Colaborador</span><span>OS por dia</span><span>Dias</span><span>OS</span><span>Arrecadado</span><span></span></div>'
+      + (vis.length ? vis.map(function(p){
+          var al = p.alertas.length, aOs = p.alertas.some(function(a){ return a.k==="os"; }), aAr = p.alertas.some(function(a){ return a.k==="ar"; });
+          return '<div class="lcl-r'+(al?" al":"")+(aberto[p.nome]?" open":"")+'" data-lcl="'+esc(p.nome)+'" style="--c:'+arCor(p.base)+'">'
+            + '<span class="lcl-who"><span class="lcl-av">'+foto(p.nome)+'</span><span><b>'+esc(titleCase(p.nome))+'</b><small><i></i>'+esc(p.base)+'</small></span></span>'
+            + '<span class="lcl-os'+(aOs?" bad":p.osDia>=c.metaProd?" good":"")+'"><b>'+(p.nDias ? dec1(p.osDia) : "—")+'</b><u><i style="width:'+Math.min(100, p.osDia/mxOS*100).toFixed(1)+'%"></i><em style="left:'+(c.alertaOS/mxOS*100).toFixed(1)+'%" class="a"></em><em style="left:'+Math.min(100, c.metaProd/mxOS*100).toFixed(1)+'%"></em></u></span>'
+            + '<span class="lcl-n">'+fmtInt(p.nDias)+'</span><span class="lcl-n">'+fmtInt(p.os)+'</span>'
+            + '<span class="lcl-ar'+(aAr?" bad":"")+'">'+(p.ar ? (p.temPos ? '<b>'+arBRLc(p.valor)+'</b>' : '<b class="mu">'+(p.ar.nDupla ? 'em dupla' : 'sem POS')+'</b>')+(p.ar.duplaSem ? '<small>'+fmtInt(p.ar.duplaSem)+' sem. em dupla</small>' : '') : '<b class="mu">—</b>')+'</span>'
+            + '<span class="lcl-st">'+(al ? '<em>'+IC('alert','i-sm')+'alerta</em>' : '')+'<i class="lcl-chev">'+IC('chevR','i-sm')+'</i></span>'
+            + (aberto[p.nome] ? '<div class="lcl-det"><div class="lcl-det-h"><span>Dia a dia</span><span class="lg"><i style="background:var(--good)"></i>na meta ('+dec1(c.metaProd)+'+)<i style="background:var(--ac)"></i>entre<i style="background:#e5484d"></i>abaixo de '+dec1(c.alertaOS)+'</span><button type="button" class="lid-tg" data-perfil="'+esc(p.nome)+'">Ver as OS</button></div>'+lidMiniDias(p, ym, c.metaProd, c.alertaOS)+'</div>' : '')
+          + '</div>'; }).join("") : '<div class="empty-state">Ninguém aqui.</div>')
+    + '</div>';
+}
+function lidColabEventos(el){
+  var re = function(){ renderLideranca(); };
+  el.querySelectorAll("[data-lb]").forEach(function(b){ b.onclick = function(){ UI.lidColBase = b.dataset.lb; re(); }; });
+  el.querySelectorAll("[data-so]").forEach(function(b){ b.onclick = function(){ UI.lidColSo = b.dataset.so; re(); }; });
+  var o = document.getElementById("lclOrd"); if (o) o.onchange = function(){ UI.lidColOrd = o.value; re(); };
+  el.querySelectorAll(".lcl-r[data-lcl]").forEach(function(r){ r.onclick = function(e){
+    if (e.target.closest("[data-perfil]")) return;
+    var a = UI.lidColAberto || (UI.lidColAberto = {}); if (a[r.dataset.lcl]) delete a[r.dataset.lcl]; else a[r.dataset.lcl] = 1; re();
+  }; });
+  el.querySelectorAll("[data-perfil]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); try { openEmployeeOS(b.dataset.perfil); } catch(x){} }; });
+  var lim = document.getElementById("lclLim"); if (lim) lim.onclick = lidConfigModal;
+}
+
 /* barras horizontais com linha de meta */
 function lidHBarsMeta(w, it, meta){
   var rowH = 40, padL = 104, padR = 120, h = it.length*rowH + 26, iw = Math.max(60, w-padL-padR);
