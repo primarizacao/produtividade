@@ -8554,7 +8554,9 @@ function lidCfg(){
   if (c.pct==null) c.pct = 25;
   /* regra oficial: bônus máximo = 25% do salário (35 pontos de peso = 8,75%) */
   if (!c.v25){ if (c.pct===10) c.pct = 25; c.v25 = 1; }
-  if (!c.prodModo) c.prodModo = "colab";
+  if (!c.prodModo) c.prodModo = "media";
+  /* padrão: soma das médias de cada colaborador ÷ nº de colaboradores */
+  if (!c.vMedia){ if (c.prodModo==="colab") c.prodModo = "media"; c.vMedia = 1; }
   if (!c.tpn) c.tpn = {};
   if (!c.ddsOk) c.ddsOk = {};
   if (!c.semLider) c.semLider = ["Pinheiros"];
@@ -8583,9 +8585,14 @@ function lidProd(ym, base){
     (pessoasDia[d] || (pessoasDia[d] = {}))[r.equipe] = 1;
   });
   var np = Object.keys(pares).length, nd = Object.keys(dias).length;
-  return { os:os, pares:np, dias:nd, porColab: np ? os/np : 0, porEquipe: nd ? os/nd : 0, porDia:porDia,
+  /* média das médias: OS/dia de cada colaborador, somadas e divididas pelo nº de colaboradores */
+  var pp = {}; Object.keys(pares).forEach(function(k){ var n = k.split("|")[0]; pp[n] = (pp[n]||0)+1; });
+  var osP = {}; STATE.records.forEach(function(r){ if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio) return; if (base && r._area!==base) return; if (lidISO(r.dataInicio).slice(0,7)!==ym) return; osP[r.equipe] = (osP[r.equipe]||0)+1; });
+  var nomesP = Object.keys(pp), somaMed = nomesP.reduce(function(a, n){ return a + osP[n]/pp[n]; }, 0);
+  return { os:os, pares:np, dias:nd, porColab: np ? os/np : 0, porEquipe: nd ? os/nd : 0, porMedia: nomesP.length ? somaMed/nomesP.length : 0, somaMed:somaMed, nPessoas:nomesP.length, porDia:porDia,
     serie: Object.keys(porDia).sort().map(function(d){ var n = Object.keys(pessoasDia[d]).length; return [d, porDia[d], n ? porDia[d]/n : 0]; }) };
 }
+function lidProdVal(pr){ var m = lidCfg().prodModo; return m==="equipe" ? pr.porEquipe : m==="colab" ? pr.porColab : pr.porMedia; }
 /* arrecadação POS: média por POS no mês (dupla conta como 1 só — o valor fica com quem tem a POS) */
 function lidPos(ym, base){
   if (arMesesDisp().indexOf(ym)===-1) return null;
@@ -8615,10 +8622,10 @@ function lidTpnOk(ym, base){ var t = lidCfg().tpn; if (base) return t[ym+"|"+bas
 function lidResultado(ym, base){
   var c = lidCfg(), cargo = base ? "lider" : "enc";
   var pr = lidProd(ym, base), po = lidPos(ym, base), dd = lidDds(ym, base);
-  var vProd = c.prodModo==="equipe" ? pr.porEquipe : pr.porColab;
+  var vProd = lidProdVal(pr);
   var inds = LID_IND[cargo].map(function(d){
     var o = { k:d.k, nome:d.nome, peso:d.peso };
-    if (d.k==="prod"){ o.valor = vProd; o.meta = c.metaProd; o.ok = pr.os>0 && vProd >= c.metaProd; o.sem = !pr.os; o.pct = c.metaProd ? vProd/c.metaProd : 0; o.txt = dec1(vProd)+" OS/dia"; o.sub = c.prodModo==="equipe" ? fmtInt(pr.os)+" OS em "+fmtInt(pr.dias)+" dia(s)" : fmtInt(pr.os)+" OS · "+fmtInt(pr.pares)+" dia(s)-pessoa"; }
+    if (d.k==="prod"){ o.valor = vProd; o.meta = c.metaProd; o.ok = pr.os>0 && vProd >= c.metaProd; o.sem = !pr.os; o.pct = c.metaProd ? vProd/c.metaProd : 0; o.txt = dec1(vProd)+" OS/dia"; o.sub = c.prodModo==="equipe" ? fmtInt(pr.os)+" OS em "+fmtInt(pr.dias)+" dia(s)" : c.prodModo==="colab" ? fmtInt(pr.os)+" OS · "+fmtInt(pr.pares)+" dia(s)-pessoa" : "média de "+fmtInt(pr.nPessoas)+" colaborador(es) · "+fmtInt(pr.os)+" OS"; }
     else if (d.k==="pos"){ o.sem = !po; o.valor = po ? po.media : 0; o.meta = c.metaPos; o.ok = !!po && po.unidades>0 && po.media >= c.metaPos; o.pct = c.metaPos ? o.valor/c.metaPos : 0; o.txt = po ? arBRLc(po.media)+" por POS" : "sem dados"; o.sub = po ? arBRLc(po.total)+" ÷ "+fmtInt(po.unidades)+" POS (dupla = 1)" : "conecte o Painel de Controle"; }
     else if (d.k==="tpn"){ o.ok = lidTpnOk(ym, base); o.pct = o.ok ? 1 : 0; o.txt = o.ok ? "Batido" : "Não batido"; o.sub = "TPN ≥ 5"; o.manual = true; }
     else { o.ok = dd.ok; o.pct = dd.exige ? (dd.dias ? (dd.dias - dd.faltam.length)/dd.dias : 1) : 1; o.txt = !dd.exige ? "Batido" : dd.ok ? "Batido" : fmtInt(dd.faltam.length)+" dia(s) sem registro"; o.sub = !dd.exige ? "registro com foto vale a partir de dez/2026" : fmtInt(dd.dias - dd.faltam.length)+" de "+fmtInt(dd.dias)+" dia(s) com foto"+(dd.manual ? " · liberado à mão" : ""); o.dds = dd; }
@@ -8749,8 +8756,8 @@ function lidConfigModal(){
       + '<label><span>Alerta: OS por dia abaixo de</span><input type="number" min="0" step="0.5" id="lcAlOS" value="'+c.alertaOS+'"></label>'
       + '<label><span>Alerta: arrecadação abaixo de (R$ no mês)</span><input type="number" min="0" step="100" id="lcAlAr" value="'+c.alertaAr+'"></label>'
     + '</div>'
-    + '<div class="lid-mt1"><span>Como contar a produtividade média</span><div class="seg" id="lcModo"><button type="button" data-m="colab" class="'+(c.prodModo==="colab"?"on":"")+'">Por colaborador por dia</button><button type="button" data-m="equipe" class="'+(c.prodModo==="equipe"?"on":"")+'">Equipe inteira por dia</button></div>'
-      + '<em>Por colaborador: total de OS ÷ dias trabalhados de cada pessoa. Equipe inteira: total de OS da base ÷ dias com execução. Produtivas e não produtivas contam.</em></div>'
+    + '<div class="lid-mt1"><span>Como contar a produtividade média</span><div class="seg" id="lcModo"><button type="button" data-m="media" class="'+(c.prodModo==="media"?"on":"")+'">Média dos colaboradores</button><button type="button" data-m="colab" class="'+(c.prodModo==="colab"?"on":"")+'">Total ÷ dias-pessoa</button><button type="button" data-m="equipe" class="'+(c.prodModo==="equipe"?"on":"")+'">Equipe inteira por dia</button></div>'
+      + '<em>Média dos colaboradores (padrão): calcula as OS por dia de cada pessoa, soma tudo e divide pelo número de colaboradores. Total ÷ dias-pessoa: todas as OS ÷ soma dos dias trabalhados. Equipe inteira: OS da base ÷ dias com execução. Produtivas e não produtivas contam.</em></div>'
     + '<div class="nv-acts"><button type="button" class="btn btn-primary" id="lcOk">'+IC('check','i-sm')+' Salvar</button><button type="button" class="btn btn-ghost" data-x>Cancelar</button></div></div>';
   document.body.appendChild(m);
   var fecha = function(){ m.remove(); };
@@ -8855,7 +8862,7 @@ function renderLideranca(){
     + '</div>'
 
     + '<div class="ar-g2">'
-      + '<div class="card">'+cardHead("Produtividade média por dia", "OS por "+(c.prodModo==="equipe" ? "dia (equipe inteira)" : "colaborador por dia")+" · produtivas + não produtivas · linha = meta de "+dec1(c.metaProd))+'<div class="chart-box" id="ldChProd"></div><div id="ldLegProd"></div></div>'
+      + '<div class="card">'+cardHead("Produtividade média por dia", (c.prodModo==="equipe" ? "OS por dia (equipe inteira)" : c.prodModo==="colab" ? "OS ÷ dias-pessoa" : "média das OS/dia de cada colaborador")+" · produtivas + não produtivas · linha = meta de "+dec1(c.metaProd))+'<div class="chart-box" id="ldChProd"></div><div id="ldLegProd"></div></div>'
       + '<div class="card">'+cardHead("Arrecadação média por POS", "no mês · dupla conta como 1 POS · meta "+arBRLc(c.metaPos))+'<div class="chart-box" id="ldChPos"></div></div>'
     + '</div>'
     + '<div class="card">'+cardHead("Atingimento mês a mês", "soma dos pesos batidos de cada cargo")+'<div class="chart-box" id="ldChHist"></div><div id="ldLegHist"></div></div>'
@@ -8882,8 +8889,8 @@ function renderLideranca(){
     + '</div>';
 
   /* gráficos */
-  var serProd = [{ name:"Todas as bases", color:"var(--text-secondary)", data:hist.map(function(m){ var p = lidProd(m, null); return p.os ? (c.prodModo==="equipe" ? p.porEquipe : p.porColab) : null; }) }]
-    .concat(BASE_ORDER.map(function(b){ return { name:b, color:arCor(b), data:hist.map(function(m){ var p = lidProd(m, b); return p.os ? (c.prodModo==="equipe" ? p.porEquipe : p.porColab) : null; }) }; }));
+  var serProd = [{ name:"Todas as bases", color:"var(--text-secondary)", data:hist.map(function(m){ var p = lidProd(m, null); return p.os ? lidProdVal(p) : null; }) }]
+    .concat(BASE_ORDER.map(function(b){ return { name:b, color:arCor(b), data:hist.map(function(m){ var p = lidProd(m, b); return p.os ? lidProdVal(p) : null; }) }; }));
   drawChart("ldChProd", function(w){ return chartLinhas(w, { height:250, labels:hist.map(function(m){ return arMesNome(m, true); }), series:serProd, meta:c.metaProd, metaTxt:"meta "+dec1(c.metaProd), fmt:function(v){ return dec1(v)+" OS/dia"; }, fmtEixo:function(v){ return dec1(v); } }); });
   var lg = document.getElementById("ldLegProd"); if (lg) lg.innerHTML = chartLegend(serProd.map(function(s){ return { label:s.name, color:s.color }; }));
   drawChart("ldChPos", function(w){
@@ -9062,16 +9069,19 @@ function lidDetalhe(ym, base, k){
   else if (k==="prod"){
     var recs = lidRecsMes(ym, base), porP = {}, porD = {};
     recs.forEach(function(r){ var d = lidISO(r.dataInicio), n = up(r.equipe); var p = porP[n] || (porP[n] = { nome:n, base:r._area, os:0, prod:0, dias:{} }); p.os++; if (r._cls==="P") p.prod++; p.dias[d] = (p.dias[d]||0)+1; var x = porD[d] || (porD[d] = { os:0, pessoas:{} }); x.os++; x.pessoas[n] = 1; });
-    var pr = res.prod, modoC = c.prodModo!=="equipe", val = modoC ? pr.porColab : pr.porEquipe;
+    var pr = res.prod, modoC = c.prodModo==="colab", val = lidProdVal(pr);
     titulo = "Produtividade média — como foi calculada";
-    corpo = formula(modoC
+    corpo = formula(c.prodModo==="media"
+        ? [["Soma das OS/dia de cada colaborador (veja a aba Por colaborador)", String(+pr.somaMed.toFixed(2)).replace(".",",")], ["÷ Número de colaboradores", fmtInt(pr.nPessoas)], ["= Média de OS por dia", "<u>"+dec1(val)+"</u>"], ["Meta", dec1(c.metaProd)+" OS/dia → "+(ind.ok ? "batida" : "não batida"), 1]]
+        : modoC
         ? [["Total de OS no mês (produtivas + não produtivas)", fmtInt(pr.os)], ["÷ Dias-pessoa (cada colaborador em cada dia que teve OS)", fmtInt(pr.pares)], ["= OS por colaborador por dia", "<u>"+dec1(val)+"</u>"], ["Meta", dec1(c.metaProd)+" OS/dia → "+(ind.ok ? "batida" : "não batida"), 1]]
         : [["Total de OS no mês (produtivas + não produtivas)", fmtInt(pr.os)], ["÷ Dias com execução", fmtInt(pr.dias)], ["= OS por dia da equipe", "<u>"+dec1(val)+"</u>"], ["Meta", dec1(c.metaProd)+" OS/dia → "+(ind.ok ? "batida" : "não batida"), 1]])
       + '<p class="ldc-p">Entram as OS do mês '+(base ? 'dos colaboradores da base <b>'+esc(base)+'</b>' : 'de <b>todas as bases</b>')+'. Ficam de fora: OS ignoradas na classificação, excluídas, de PDA sem dono e de nomes fora do Painel.</p>'
       + '<div class="ldc-tabs seg"><button type="button" data-lt="p" class="on">Por colaborador</button><button type="button" data-lt="d">Por dia</button><button type="button" data-lt="o">Todas as OS ('+fmtInt(recs.length)+')</button></div>'
       + '<div class="ldc-sec" data-ls="p"><table class="ldc-t"><thead><tr><th>Colaborador</th><th>Base</th><th>OS</th><th>Produtivas</th><th>Dias</th><th>OS/dia</th></tr></thead><tbody>'
         + Object.keys(porP).map(function(n){ return porP[n]; }).sort(function(a, b){ return b.os - a.os; }).map(function(p){ var nd = Object.keys(p.dias).length; return '<tr><td>'+esc(titleCase(p.nome))+'</td><td>'+esc(p.base||"")+'</td><td>'+fmtInt(p.os)+'</td><td>'+fmtInt(p.prod)+'</td><td>'+fmtInt(nd)+'</td><td class="'+(nd && p.os/nd < c.metaProd ? "bad" : "good")+'"><b>'+dec1(nd ? p.os/nd : 0)+'</b></td></tr>'; }).join("")
-        + '<tr class="tot"><td colspan="2">Total</td><td>'+fmtInt(pr.os)+'</td><td>'+fmtInt(recs.filter(function(r){ return r._cls==="P"; }).length)+'</td><td>'+fmtInt(pr.pares)+' dias-pessoa</td><td><b>'+dec1(pr.porColab)+'</b></td></tr></tbody></table></div>'
+        + '<tr class="tot"><td colspan="2">Total</td><td>'+fmtInt(pr.os)+'</td><td>'+fmtInt(recs.filter(function(r){ return r._cls==="P"; }).length)+'</td><td>'+fmtInt(pr.pares)+' dias-pessoa</td><td><b>'+dec1(pr.porColab)+'</b> <span class="muted">total ÷ dias</span></td></tr>'
+        + '<tr class="tot"><td colspan="5">Soma das OS/dia ('+String((+pr.somaMed.toFixed(2))).replace(".",",")+') ÷ '+fmtInt(pr.nPessoas)+' colaboradores</td><td><b>'+dec1(pr.porMedia)+'</b> <span class="muted">média</span></td></tr></tbody></table></div>'
       + '<div class="ldc-sec" data-ls="d" hidden><table class="ldc-t"><thead><tr><th>Dia</th><th>OS</th><th>Colaboradores</th><th>OS por colaborador</th></tr></thead><tbody>'
         + Object.keys(porD).sort().map(function(d){ var x = porD[d], np = Object.keys(x.pessoas).length; return '<tr><td>'+fmtDateBR(lid2Date(d))+' <span class="muted">'+DOW[lid2Date(d).getDay()]+'</span></td><td>'+fmtInt(x.os)+'</td><td>'+fmtInt(np)+'</td><td class="'+(x.os/np < c.metaProd ? "bad" : "good")+'"><b>'+dec1(x.os/np)+'</b></td></tr>'; }).join("")
         + '<tr class="tot"><td>'+fmtInt(pr.dias)+' dias</td><td>'+fmtInt(pr.os)+'</td><td>'+fmtInt(pr.pares)+' dias-pessoa</td><td><b>'+dec1(pr.porColab)+'</b></td></tr></tbody></table></div>'
