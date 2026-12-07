@@ -2636,6 +2636,8 @@ body.pres-on{overflow:hidden;}
 .pld-i{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:15px;} .pld-i i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
 .pld-i.ok i{background:rgba(48,164,108,.18);} .pld-i.ok i svg{stroke:var(--good);} .pld-i.no i{background:rgba(229,72,77,.16);} .pld-i.no i svg{stroke:#e5484d;}
 .pld-i span{flex:1;color:var(--text-secondary);} .pld-i span em{font-style:normal;font-size:12px;color:var(--text-muted);} .pld-i b{font-weight:750;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.res-fdn{display:inline-flex;min-width:18px;height:17px;padding:0 5px;margin-left:4px;border-radius:99px;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;background:rgba(var(--ink),.1);}
+#resFimSeg button.on .res-fdn{background:rgba(var(--ac-rgb),.2);}
 .ex-box{max-width:520px;}
 .nv-box .nv-h .nv-i.ex-i{background:rgba(229,72,77,.16) !important;background-image:none !important;color:#e5484d !important;box-shadow:none !important;} .nv-box .nv-h .nv-i.ex-i svg{stroke:#e5484d !important;}
 .ex-bar .search-input-wrap input{width:100%;height:36px;}
@@ -9923,14 +9925,23 @@ function tiposStats(f, atc){
     return Object.keys(m).map(function(k){ return m[k]; }).sort(function(a,b){ return b.total-a.total; });
   });
 }
+/* OS de "Fim do dia": resultado, tipo ou finalização (coluna U) com o texto FIM DO DIA */
+function ehFimDia(r){
+  if (r._fdV === r.resultado+"|"+r.fin) return r._fd;
+  r._fdV = r.resultado+"|"+r.fin; r._fd = /FIM DO DIA/.test(A.normKey([r.resultado, r.tipo, r.fin].join(" | ")));
+  return r._fd;
+}
+function fimDiaOk(r, modo){ return !modo || (modo==="sem" ? !ehFimDia(r) : ehFimDia(r)); }
 function resultadoStats(f, tipo, atc){
   /* chamado sem argumentos (tela Resultados das OS) usa os filtros da tela; com tipo explícito (ex.: relatório Excel) não aplica ATC */
-  if (tipo===undefined){ tipo = UI.resTipo || ""; if (atc===undefined) atc = UI.resAtc || ""; }
+  var fim = "";
+  if (tipo===undefined){ tipo = UI.resTipo || ""; if (atc===undefined) atc = UI.resAtc || ""; fim = UI.resFim || ""; }
   atc = atc || "";
-  return A.memo("resStats|"+A.fkey(f)+"|"+tipo+"|"+atc, function(){
+  return A.memo("resStats|"+A.fkey(f)+"|"+tipo+"|"+atc+"|"+fim, function(){
     var recs = A.filterRecords(Object.assign({}, f, { incluirIgnorados:true }));
     if (tipo) recs = recs.filter(function(r){ return tipoKey(r)===tipo; });
     if (atc) recs = recs.filter(function(r){ return atcKey(r)===atc; });
+    if (fim) recs = recs.filter(function(r){ return fimDiaOk(r, fim); });
     var map = new Map();
     recs.forEach(function(r){
       var k = r._rk;
@@ -10015,6 +10026,7 @@ function exportarResultadosOSCSV(f){
   var recs = A.filterRecords(Object.assign({}, f, { incluirIgnorados:true })).filter(function(r){
     if (UI.resTipo && tipoKey(r)!==UI.resTipo) return false;
     if (UI.resAtc && atcKey(r)!==UI.resAtc) return false;
+    if (UI.resFim && !fimDiaOk(r, UI.resFim)) return false;
     if (UI.resClasse && UI.resClasse!=="todos" && r._cls!==UI.resClasse) return false;
     if (busca && up(r.resultado).indexOf(busca)===-1) return false;
     return true;
@@ -10061,7 +10073,15 @@ function renderResultados(){
         + '<button class="btn btn-sm" id="resMesInteiro">Mês inteiro</button>'
       + '</div></div>'
       + '<div class="field"><label>ATC</label><select id="resAtcSel" title="ATC da OS (coluna P da planilha)" style="min-width:200px;">'+atcOpts+'</select></div>'
-      + '<div class="note" style="align-self:center;margin-left:auto;">'+IC('calendar','i-sm')+' '+esc(periodLabel())+' · '+esc(STATE.filters.base)+(UI.resAtc ? ' · '+esc(atcNome(UI.resAtc)) : '')+'</div>'
+      + (function(){
+          var nFd = A.memo("fdN|"+A.fkey(f)+"|"+(UI.resTipo||"")+"|"+(UI.resAtc||""), function(){ return A.filterRecords(Object.assign({}, f, { incluirIgnorados:true })).filter(function(r){ return (!UI.resTipo || tipoKey(r)===UI.resTipo) && (!UI.resAtc || atcKey(r)===UI.resAtc) && ehFimDia(r); }).length; });
+          var fm = UI.resFim || "";
+          return '<div class="field"><label>Fim do dia</label><div class="seg" id="resFimSeg" title="OS com FIM DO DIA no resultado, tipo ou coluna U">'
+            + '<button type="button" data-fim="" class="'+(fm===""?"on":"")+'">Todas</button>'
+            + '<button type="button" data-fim="sem" class="'+(fm==="sem"?"on":"")+'">Sem fim do dia</button>'
+            + '<button type="button" data-fim="so" class="'+(fm==="so"?"on":"")+'">Só fim do dia <span class="res-fdn">'+fmtInt(nFd)+'</span></button></div></div>';
+        })()
+      + '<div class="note" style="align-self:center;margin-left:auto;">'+IC('calendar','i-sm')+' '+esc(periodLabel())+' · '+esc(STATE.filters.base)+(UI.resAtc ? ' · '+esc(atcNome(UI.resAtc)) : '')+(UI.resFim ? ' · '+(UI.resFim==="sem" ? 'sem fim do dia' : 'só fim do dia') : '')+'</div>'
     + '</div>'
     + ((!temAtc && atcs.length) ? '<div class="note" style="margin:-4px 0 12px;">'+IC('alert','i-sm')+' As OS salvas ainda não têm a ATC (coluna P). Reimporte as planilhas de Execução em <b>Importar Planilhas</b>: o painel não duplica nada, só completa a ATC.</div>' : '')
 
@@ -10153,6 +10173,7 @@ function renderResultados(){
   if (tSel) tSel.addEventListener("change", function(e){ UI.resTipo = e.target.value; UI.resSelecionado = ""; renderResultados(); });
   var aSel = document.getElementById("resAtcSel");
   if (aSel) aSel.addEventListener("change", function(e){ UI.resAtc = e.target.value; UI.resSelecionado = ""; renderResultados(); });
+  el.querySelectorAll("#resFimSeg [data-fim]").forEach(function(b){ b.onclick = function(){ UI.resFim = b.dataset.fim; UI.resSelecionado = ""; renderResultados(); }; });
 
   /* um único ouvinte para a tabela inteira (mais leve do que um por linha) */
   document.getElementById("resOsBody").addEventListener("click", function(e){
@@ -13294,6 +13315,56 @@ function gerarRelatorioExcel(){
   C.freeze = { r:4, c:2 };
   C.set(nTot+1+(rows.length?1:0), 2, "Status usa o % da dupla quando a pessoa tem meta em dupla. Totais incluem lançamentos manuais.", S.note);
   sheets.push(C);
+
+  /* ===== 2b. OS sem "Fim do dia" ===== */
+  var ehFimDia = function(r){ return /FIM DO DIA/.test(A.normKey([r.resultado, r.tipo, r.fin].join(" | "))); };
+  var recsV = recs.filter(function(r){ return r._cls!=="X"; });
+  var porC = {}, fdTot = 0, fdValores = {};
+  recsV.forEach(function(r){
+    var n = up(r.equipe), d = r.dataInicio ? lidISO(r.dataInicio) : "", fd = ehFimDia(r);
+    var x = porC[n] || (porC[n] = { nome:n, base:employeeArea(n) || r._area || "Sem base", os:0, fd:0, prod:0, nprod:0, dias:{}, diasT:{} });
+    x.os++; if (d) x.diasT[d] = 1;
+    if (fd){ x.fd++; fdTot++; var v = titleCase(r.resultado||r.tipo||"Fim do dia"); fdValores[v] = (fdValores[v]||0)+1; return; }
+    if (r._cls==="P") x.prod++; else x.nprod++;
+    if (d) x.dias[d] = 1;
+  });
+  var lc = Object.keys(porC).map(function(n){ return porC[n]; }).sort(function(a, b){ return (b.os-b.fd) - (a.os-a.fd) || a.nome.localeCompare(b.nome, "pt-BR"); });
+  var FD = new XR.Sheet("OS sem Fim do dia", "6D4AFF");
+  cabec(FD, "Todas as OS, menos as de Fim do dia", 11);
+  [6,34,16,11,13,15,13,15,13,14,13].forEach(function(w, i){ FD.widths[i+1] = w; });
+  FD.heights[4] = 32;
+  FD.row(4, 1, ["#","Colaborador","Base","Todas as OS","OS Fim do dia","OS sem Fim do dia","Produtivas","Não produtivas","% Produtiva","Dias trabalhados","OS por dia"], [S.head,S.headL,S.headL,S.head,S.head,S.head,S.head,S.head,S.head,S.head,S.head]);
+  lc.forEach(function(x, i){
+    var n = 5+i, nd = Object.keys(x.dias).length, sem = x.os - x.fd;
+    FD.set(n,1,i+1,S.int).set(n,2,titleCase(x.nome),S.bold).set(n,3,x.base,S.txt)
+      .set(n,4,x.os,S.int).set(n,5,x.fd,S.int).set(n,6,sem,S.int,"D"+n+"-E"+n)
+      .set(n,7,x.prod,S.int).set(n,8,x.nprod,S.int).set(n,9,sem ? x.prod/sem : 0,S.pct,"IFERROR(G"+n+"/F"+n+",0)")
+      .set(n,10,nd,S.int).set(n,11,nd ? sem/nd : 0,S.dec,"IFERROR(F"+n+"/J"+n+",0)");
+  });
+  var fEnd = 4+Math.max(1, lc.length), fTot = fEnd+1;
+  if (lc.length){
+    var tos = lc.reduce(function(a, x){ return a + x.os; }, 0), tpr = lc.reduce(function(a, x){ return a + x.prod; }, 0), tnp = lc.reduce(function(a, x){ return a + x.nprod; }, 0);
+    FD.set(fTot,1,"",S.tTxt).set(fTot,2,"Total",S.tTxt).set(fTot,3,"",S.tTxt)
+      .set(fTot,4,tos,S.tInt,"SUM(D5:D"+fEnd+")").set(fTot,5,fdTot,S.tInt,"SUM(E5:E"+fEnd+")").set(fTot,6,tos-fdTot,S.tInt,"SUM(F5:F"+fEnd+")")
+      .set(fTot,7,tpr,S.tInt,"SUM(G5:G"+fEnd+")").set(fTot,8,tnp,S.tInt,"SUM(H5:H"+fEnd+")").set(fTot,9,(tos-fdTot) ? tpr/(tos-fdTot) : 0,S.tPct,"IFERROR(G"+fTot+"/F"+fTot+",0)")
+      .set(fTot,10,"",S.tTxt).set(fTot,11,"",S.tTxt);
+    FD.cf.push({ sqref:"I5:I"+fEnd, rule: XR.CF.bar() });
+    FD.filter = "A4:K"+fEnd;
+  }
+  /* por base */
+  var rB = fTot + 3, basesFD = {};
+  lc.forEach(function(x){ var b = basesFD[x.base] || (basesFD[x.base] = { os:0, fd:0, prod:0, n:0 }); b.os += x.os; b.fd += x.fd; b.prod += x.prod; b.n++; });
+  FD.set(rB-1,2,"Por base do colaborador",S.sec);
+  FD.row(rB, 2, ["Base","Colaboradores","Todas as OS","OS Fim do dia","OS sem Fim do dia","Produtivas","% Produtiva"], [S.headL,S.head,S.head,S.head,S.head,S.head,S.head]);
+  Object.keys(basesFD).sort(function(a, b){ var ia = BASE_ORDER.indexOf(a), ib = BASE_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); }).forEach(function(b, i){
+    var r = rB+1+i, x = basesFD[b];
+    FD.set(r,2,b,S.bold).set(r,3,x.n,S.int).set(r,4,x.os,S.int).set(r,5,x.fd,S.int).set(r,6,x.os-x.fd,S.int,"D"+r+"-E"+r).set(r,7,x.prod,S.int).set(r,8,(x.os-x.fd) ? x.prod/(x.os-x.fd) : 0,S.pct,"IFERROR(G"+r+"/F"+r+",0)");
+  });
+  var rN = rB + 2 + Object.keys(basesFD).length;
+  FD.set(rN,2,"OS de Fim do dia: resultado, tipo ou finalização (coluna U) com o texto “FIM DO DIA”. "+(fdTot ? fmtInt(fdTot)+" OS ficaram de fora ("+Object.keys(fdValores).sort(function(a, b){ return fdValores[b]-fdValores[a]; }).slice(0, 4).map(function(v){ return v+": "+fmtInt(fdValores[v]); }).join(" · ")+")." : "Nenhuma OS de Fim do dia no período."), S.note);
+  FD.set(rN+1,2,"Dias trabalhados e OS por dia contam só os dias com OS que não são de Fim do dia. OS com resultado marcado como Ignorar não entram.", S.note);
+  FD.freeze = { r:4, c:2 };
+  sheets.push(FD);
 
   /* ===== 3. Resultados ===== */
   var RS = new XR.Sheet("Resultados", "FF9A1F");
