@@ -2604,6 +2604,30 @@ body.pres-on{overflow:hidden;}
 .lcl-det-h{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-muted);margin-bottom:4px;} .lcl-det-h > span:first-child{font-weight:700;color:var(--text-secondary);} .lcl-det-h .lg{display:inline-flex;align-items:center;gap:5px;} .lcl-det-h .lg i{width:9px;height:9px;border-radius:3px;margin-left:6px;} .lcl-det-h .lid-tg{margin:0 0 0 auto;}
 .lcl-sv{width:100%;height:120px;display:block;}
 @media (max-width:860px){ .lcl-h{display:none;} .lcl-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;} .lcl-n,.lcl-ar{display:none;} }
+
+.lid-in,.lid-sc,.lid-c-b{cursor:pointer;transition:border-color .12s, transform .12s, background .12s;}
+.lid-in:hover{transform:translateY(-1px);border-color:rgba(var(--ac-rgb),.55);} .lid-sc:hover b,.lid-c-b:hover b{color:var(--brand);}
+.lid-c-b:hover{background:rgba(var(--ac-rgb),.08);}
+.lid-ver{position:absolute;right:10px;bottom:8px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--brand);opacity:0;transition:opacity .12s;} .lid-ver svg{stroke:var(--brand);width:11px;height:11px;}
+.lid-in:hover .lid-ver{opacity:1;}
+.nv-box.ldc-box{max-width:880px !important;width:calc(100vw - 32px) !important;max-height:calc(100vh - 40px);display:flex;flex-direction:column;}
+.ldc-box .nv-h{flex:none;} .ldc-box .nv-h > div{flex:1;}
+.ldc-c{overflow:auto;display:flex;flex-direction:column;gap:12px;min-height:0;padding-right:2px;}
+.ldc-st{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.ldc-st.ok{background:rgba(48,164,108,.15);color:var(--good);} .ldc-st.ok svg{stroke:var(--good);} .ldc-st.no{background:rgba(229,72,77,.14);color:#e5484d;} .ldc-st.no svg{stroke:#e5484d;}
+.ldc-f{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--border);overflow:hidden;}
+.ldc-fl{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;font-size:13px;} .ldc-fl + .ldc-fl{border-top:1px solid var(--border);}
+.ldc-fl span{color:var(--text-secondary);} .ldc-fl b{color:var(--text-primary);text-align:right;font-variant-numeric:tabular-nums;} .ldc-fl b u{text-decoration:none;font-size:15px;color:var(--brand);}
+.ldc-fl.r{background:rgba(var(--ac-rgb),.08);}
+.ldc-p{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-muted);} .ldc-p b{color:var(--text-secondary);}
+.ldc-tabs{align-self:flex-start;}
+.ldc-t{width:100%;border-collapse:collapse;font-size:12.5px;}
+.ldc-t th{position:sticky;top:0;background:var(--surface-1);text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--border);}
+.ldc-t td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text-secondary);font-variant-numeric:tabular-nums;} .ldc-t td b{color:var(--text-primary);}
+.ldc-t td.bad b{color:#e5484d;} .ldc-t td.good b{color:var(--good);} .ldc-t td.bad{color:#e5484d;}
+.ldc-t tr.tot td{background:rgba(var(--ink),.04);font-weight:700;color:var(--text-primary);}
+.ldc-bs{width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:13px;margin-bottom:8px;}
+.ldc-box .nv-acts{flex:none;}
 /* slide da liderança */
 .pld{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;width:100%;}
 .pld-c{padding:22px;border-radius:22px;background:var(--surface-1);border:1px solid var(--border);border-top:4px solid var(--c);animation:psUp .6s cubic-bezier(.2,.8,.2,1) both;}
@@ -8249,6 +8273,7 @@ function renderConfig(){
 /* Regra do Painel: só "Normal" soma para o funcionário; "Em dupla" e "Sem POS" não somam.
    Modo "dividir": o valor de quem tem a POS na semana é dividido igualmente com quem estava em dupla com ele. */
 var AR_CACHE = { k:null };
+var AR_SIT_N = { normal:"Normal", dupla:"Em dupla", sem_pos:"Sem POS" };
 function arRows(){ var p = A.painelCfg(); return p.arrec || []; }
 function arModo(){ return SETTINGS.arDupla==="divide" ? "divide" : "pos"; }
 function arNomes(){
@@ -8520,7 +8545,9 @@ function lidCfg(){
   var c = SETTINGS.lid || (SETTINGS.lid = {});
   if (!c.lideres) c.lideres = {};
   if (!c.enc) c.enc = { nome:"", salario:0 };
-  if (c.metaProd==null) c.metaProd = 32;
+  if (c.metaProd==null) c.metaProd = 22;
+  /* meta oficial de produtividade: 22 OS por dia */
+  if (!c.v22){ if (c.metaProd===32) c.metaProd = 22; c.v22 = 1; }
   if (c.metaPos==null) c.metaPos = 40000;
   if (c.alertaOS==null) c.alertaOS = 22;
   if (c.alertaAr==null) c.alertaAr = 20000;
@@ -8759,10 +8786,10 @@ function lidIndHtml(x, ym, base, comAcoes){
   var acoes = "";
   if (comAcoes && x.k==="tpn") acoes = '<button type="button" class="lid-tg" data-tpn="'+esc(ym+"|"+(base||"*"))+'">'+(x.ok ? "Marcar não batido" : "Marcar batido")+'</button>';
   if (comAcoes && x.k==="dds" && x.dds && x.dds.exige) acoes = '<button type="button" class="lid-tg" data-ddsreg="'+esc(base||"")+'">'+IC('camera','i-sm')+'Registrar</button>';
-  return '<div class="lid-in '+st+'"><div class="lid-in-h"><span class="lid-pe" title="peso '+x.peso+' · vale '+String(vale).replace(".",",")+'% do salário">'+x.peso+' pts · '+String(+vale.toFixed(2)).replace(".",",")+'%</span><b>'+esc(x.nome)+'</b><i class="lid-st">'+(st==="ok" ? IC('check','i-sm')+'Batido' : st==="nd" ? 'Sem dados' : IC('x','i-sm')+'Não batido')+'</i></div>'
+  return '<div class="lid-in '+st+'" data-ldet="'+x.k+'|'+esc(base||"")+'" title="Clique para ver como foi calculado"><div class="lid-in-h"><span class="lid-pe" title="peso '+x.peso+' · vale '+String(vale).replace(".",",")+'% do salário">'+x.peso+' pts · '+String(+vale.toFixed(2)).replace(".",",")+'%</span><b>'+esc(x.nome)+'</b><i class="lid-st">'+(st==="ok" ? IC('check','i-sm')+'Batido' : st==="nd" ? 'Sem dados' : IC('x','i-sm')+'Não batido')+'</i></div>'
     + '<div class="lid-in-v"><strong>'+esc(x.txt)+'</strong>'+(x.meta!=null ? '<span>meta '+(x.k==="pos" ? arBRLc(x.meta) : dec1(x.meta)+" OS/dia")+'</span>' : '')+'</div>'
     + (x.k==="prod" || x.k==="pos" || (x.k==="dds" && x.dds && x.dds.exige) ? '<span class="lid-bar"><u style="width:'+(barra*100).toFixed(1)+'%"></u>'+(x.k!=="dds" ? '<em style="left:'+Math.min(100, 100/Math.max(1, x.pct||0)).toFixed(1)+'%"></em>' : '')+'</span>' : '')
-    + '<small>'+esc(x.sub||"")+'</small>'+acoes+'</div>';
+    + '<small>'+esc(x.sub||"")+'</small>'+acoes+'<span class="lid-ver">'+IC('search','i-sm')+'ver cálculo</span></div>';
 }
 function renderLideranca(){
   var el = document.getElementById("page-lideranca"); if (!el) return;
@@ -8810,7 +8837,7 @@ function renderLideranca(){
     /* encarregado */
     + '<div class="lid-enc">'
       + '<div class="lid-enc-l"><div class="lid-who"><span class="lid-av">'+foto(c.enc.nome)+'</span><div><small>Encarregado · todas as bases</small><b>'+esc(nomeP(c.enc.nome))+'</b></div></div>'
-        + '<div class="lid-sc">'+lidAnel(enc.score, corScore(enc.score), 116)+'<div><span>'+esc(arMesNome(ym))+' · '+String(+(enc.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+' possíveis ('+String(c.pct).replace(".",",")+'%)</em></div></div></div>'
+        + '<div class="lid-sc" data-ldet="bonus|" title="Clique para ver como o bônus foi calculado">'+lidAnel(enc.score, corScore(enc.score), 116)+'<div><span>'+esc(arMesNome(ym))+' · '+String(+(enc.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+' possíveis ('+String(c.pct).replace(".",",")+'%)</em></div></div></div>'
       + '<div class="lid-ins">'+enc.inds.map(function(x){ return lidIndHtml(x, ym, null, false); }).join("")+'</div>'
     + '</div>'
 
@@ -8819,7 +8846,7 @@ function renderLideranca(){
         var b = l.base;
         return '<div class="card lid-c" style="--c:'+arCor(b)+'">'
           + '<div class="lid-c-h"><div class="lid-who"><span class="lid-av">'+foto(l.pessoa.nome)+'</span><div><small><i></i>Líder · '+esc(b)+'</small><b>'+esc(nomeP(l.pessoa.nome))+'</b></div></div>'+lidAnel(l.score, corScore(l.score), 74)+'</div>'
-          + '<div class="lid-c-b"><span>Bônus · '+String(+(l.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(l.bonus)+'</b><em>de '+R(l.alvo)+'</em></div>'
+          + '<div class="lid-c-b" data-ldet="bonus|'+esc(b)+'" title="Clique para ver como o bônus foi calculado"><span>Bônus · '+String(+(l.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(l.bonus)+'</b><em>de '+R(l.alvo)+'</em></div>'
           + '<div class="lid-ins sm">'+l.inds.map(function(x){ return lidIndHtml(x, ym, b, true); }).join("")+'</div>'
         + '</div>'; }).join("")
       + (c.semLider.length ? '<div class="card lid-c sem">'+cardHead("Sem líder", c.semLider.join(", "))+'<p class="lid-sem-t">Os números '+(c.semLider.length>1 ? 'dessas bases' : 'dessa base')+' entram só na meta do encarregado.</p>'
@@ -8874,6 +8901,10 @@ function renderLideranca(){
 
   /* eventos */
   ligaTopo();
+  el.querySelectorAll("[data-ldet]").forEach(function(d){ d.onclick = function(e){
+    if (e.target.closest("button,label,input,select")) return;
+    var p2 = d.dataset.ldet.split("|"); lidDetalhe(ym, p2[1] || null, p2[0]);
+  }; });
   document.getElementById("ldCfg").onclick = lidConfigModal;
   document.getElementById("ldOlho").onclick = function(){ UI.lidSal = !mostra; renderLideranca(); };
   document.getElementById("ldDds").onclick = function(){ ddsModal(bl[0] || BASE_ORDER[0], null); };
@@ -8994,6 +9025,119 @@ function lidColabEventos(el){
   }; });
   el.querySelectorAll("[data-perfil]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); try { openEmployeeOS(b.dataset.perfil); } catch(x){} }; });
   var lim = document.getElementById("lclLim"); if (lim) lim.onclick = lidConfigModal;
+}
+
+/* ---------- Liderança: "como foi calculado" — abre ao clicar num indicador ou no bônus ---------- */
+function lidRecsMes(ym, base){
+  A.ensurePrepared();
+  return STATE.records.filter(function(r){
+    if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio) return false;
+    if (base && r._area!==base) return false;
+    return lidISO(r.dataInicio).slice(0,7)===ym;
+  });
+}
+function lidCsv(nome, linhas){
+  var csv = "﻿"+linhas.map(function(l){ return l.map(function(v){ v = String(v==null?"":v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(";"); }).join("\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8" })); a.download = nome; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+function lidDetalhe(ym, base, k){
+  var c = lidCfg(), res = lidResultado(ym, base), quem = base ? "Líder · "+base : "Encarregado · todas as bases";
+  var ind = res.inds.filter(function(x){ return x.k===k; })[0];
+  var ant = document.getElementById("lidDet"); if (ant) ant.remove();
+  var m = document.createElement("div"); m.id = "lidDet"; m.className = "nv-back";
+  var n2 = function(v){ return String(+(+v).toFixed(2)).replace(".",","); };
+  var titulo = "", corpo = "", rodape = "", depois = null;
+  var formula = function(linhas){ return '<div class="ldc-f">'+linhas.map(function(l){ return '<div class="ldc-fl'+(l[2]?" r":"")+'"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'; }).join("")+'</div>'; };
+  var status = function(ok){ return '<span class="ldc-st '+(ok?"ok":"no")+'">'+(ok ? IC('check','i-sm')+'Batido' : IC('x','i-sm')+'Não batido')+'</span>'; };
+
+  if (k==="bonus"){
+    titulo = "Como o bônus foi calculado";
+    corpo = '<p class="ldc-p">Cada indicador batido soma o seu peso. A soma dos pesos (0 a 100) vira a porcentagem do bônus máximo de <b>'+n2(c.pct)+'% do salário</b>. Cada ponto de peso vale <b>'+n2(c.pct/100)+'% do salário</b>.</p>'
+      + '<table class="ldc-t"><thead><tr><th>Indicador</th><th>Resultado</th><th>Peso</th><th>Batido?</th><th>Pontos</th><th>% do salário</th></tr></thead><tbody>'
+      + res.inds.map(function(x){ return '<tr><td>'+esc(x.nome)+'</td><td>'+esc(x.txt)+'</td><td>'+x.peso+'</td><td>'+status(x.ok)+'</td><td><b>'+(x.ok ? x.peso : 0)+'</b></td><td>'+(x.ok ? n2(x.peso*c.pct/100)+'%' : '0%')+'</td></tr>'; }).join("")
+      + '<tr class="tot"><td colspan="4">Total</td><td><b>'+res.score+'</b> de 100</td><td><b>'+n2(res.score*c.pct/100)+'%</b></td></tr></tbody></table>'
+      + formula([["Pontos batidos", res.score+" de 100"], ["× bônus máximo", n2(c.pct)+"% do salário"], ["= % do salário", n2(res.score)+"% × "+n2(c.pct)+"% = <u>"+n2(res.score*c.pct/100)+"%</u>"],
+          ["Salário", res.salario ? arBRL(res.salario) : "não informado (Líderes e metas)"], ["= Bônus do mês", res.salario ? arBRL(res.salario)+" × "+n2(res.score*c.pct/100)+"% = <u>"+arBRL(res.bonus)+"</u>" : "—", 1]]);
+  }
+  else if (k==="prod"){
+    var recs = lidRecsMes(ym, base), porP = {}, porD = {};
+    recs.forEach(function(r){ var d = lidISO(r.dataInicio), n = up(r.equipe); var p = porP[n] || (porP[n] = { nome:n, base:r._area, os:0, prod:0, dias:{} }); p.os++; if (r._cls==="P") p.prod++; p.dias[d] = (p.dias[d]||0)+1; var x = porD[d] || (porD[d] = { os:0, pessoas:{} }); x.os++; x.pessoas[n] = 1; });
+    var pr = res.prod, modoC = c.prodModo!=="equipe", val = modoC ? pr.porColab : pr.porEquipe;
+    titulo = "Produtividade média — como foi calculada";
+    corpo = formula(modoC
+        ? [["Total de OS no mês (produtivas + não produtivas)", fmtInt(pr.os)], ["÷ Dias-pessoa (cada colaborador em cada dia que teve OS)", fmtInt(pr.pares)], ["= OS por colaborador por dia", "<u>"+dec1(val)+"</u>"], ["Meta", dec1(c.metaProd)+" OS/dia → "+(ind.ok ? "batida" : "não batida"), 1]]
+        : [["Total de OS no mês (produtivas + não produtivas)", fmtInt(pr.os)], ["÷ Dias com execução", fmtInt(pr.dias)], ["= OS por dia da equipe", "<u>"+dec1(val)+"</u>"], ["Meta", dec1(c.metaProd)+" OS/dia → "+(ind.ok ? "batida" : "não batida"), 1]])
+      + '<p class="ldc-p">Entram as OS do mês '+(base ? 'dos colaboradores da base <b>'+esc(base)+'</b>' : 'de <b>todas as bases</b>')+'. Ficam de fora: OS ignoradas na classificação, excluídas, de PDA sem dono e de nomes fora do Painel.</p>'
+      + '<div class="ldc-tabs seg"><button type="button" data-lt="p" class="on">Por colaborador</button><button type="button" data-lt="d">Por dia</button><button type="button" data-lt="o">Todas as OS ('+fmtInt(recs.length)+')</button></div>'
+      + '<div class="ldc-sec" data-ls="p"><table class="ldc-t"><thead><tr><th>Colaborador</th><th>Base</th><th>OS</th><th>Produtivas</th><th>Dias</th><th>OS/dia</th></tr></thead><tbody>'
+        + Object.keys(porP).map(function(n){ return porP[n]; }).sort(function(a, b){ return b.os - a.os; }).map(function(p){ var nd = Object.keys(p.dias).length; return '<tr><td>'+esc(titleCase(p.nome))+'</td><td>'+esc(p.base||"")+'</td><td>'+fmtInt(p.os)+'</td><td>'+fmtInt(p.prod)+'</td><td>'+fmtInt(nd)+'</td><td class="'+(nd && p.os/nd < c.metaProd ? "bad" : "good")+'"><b>'+dec1(nd ? p.os/nd : 0)+'</b></td></tr>'; }).join("")
+        + '<tr class="tot"><td colspan="2">Total</td><td>'+fmtInt(pr.os)+'</td><td>'+fmtInt(recs.filter(function(r){ return r._cls==="P"; }).length)+'</td><td>'+fmtInt(pr.pares)+' dias-pessoa</td><td><b>'+dec1(pr.porColab)+'</b></td></tr></tbody></table></div>'
+      + '<div class="ldc-sec" data-ls="d" hidden><table class="ldc-t"><thead><tr><th>Dia</th><th>OS</th><th>Colaboradores</th><th>OS por colaborador</th></tr></thead><tbody>'
+        + Object.keys(porD).sort().map(function(d){ var x = porD[d], np = Object.keys(x.pessoas).length; return '<tr><td>'+fmtDateBR(lid2Date(d))+' <span class="muted">'+DOW[lid2Date(d).getDay()]+'</span></td><td>'+fmtInt(x.os)+'</td><td>'+fmtInt(np)+'</td><td class="'+(x.os/np < c.metaProd ? "bad" : "good")+'"><b>'+dec1(x.os/np)+'</b></td></tr>'; }).join("")
+        + '<tr class="tot"><td>'+fmtInt(pr.dias)+' dias</td><td>'+fmtInt(pr.os)+'</td><td>'+fmtInt(pr.pares)+' dias-pessoa</td><td><b>'+dec1(pr.porColab)+'</b></td></tr></tbody></table></div>'
+      + '<div class="ldc-sec" data-ls="o" hidden><input type="search" class="ldc-bs" id="ldcBusca" placeholder="Buscar nº da OS, colaborador, tipo ou resultado..."><div id="ldcOs"></div></div>';
+    rodape = '<button type="button" class="btn btn-sm" id="ldcCsv">'+IC('download','i-sm')+' Baixar as OS (CSV)</button>';
+    depois = function(){
+      var ord = recs.slice().sort(function(a, b){ return a.dataInicio - b.dataInicio; });
+      var desenha = function(q){
+        q = A.normKey(q||"");
+        var l = q ? ord.filter(function(r){ return A.normKey([r.numOS, r.equipe, r.tipo, r.resultado].join(" ")).indexOf(q)!==-1; }) : ord;
+        document.getElementById("ldcOs").innerHTML = '<table class="ldc-t"><thead><tr><th>Data</th><th>Nº OS</th><th>Colaborador</th><th>Tipo</th><th>Resultado</th><th>Classif.</th></tr></thead><tbody>'
+          + l.slice(0, 400).map(function(r){ return '<tr><td>'+fmtDateTimeBR(r.dataInicio)+'</td><td>'+esc(r.numOS||"")+'</td><td>'+esc(titleCase(r.equipe))+'</td><td>'+esc(titleCase(r.tipo||""))+'</td><td>'+esc(titleCase(r.resultado||""))+'</td><td>'+(r._cls==="P" ? '<span class="badge good">Produtiva</span>' : '<span class="badge">Não produtiva</span>')+'</td></tr>'; }).join("")
+          + '</tbody></table>'+(l.length > 400 ? '<p class="ldc-p">Mostrando 400 de '+fmtInt(l.length)+' — use a busca ou baixe o CSV para ver todas.</p>' : '');
+      };
+      desenha("");
+      var bs = document.getElementById("ldcBusca"); bs.oninput = A.debounce(function(){ desenha(bs.value); }, 200);
+      document.getElementById("ldcCsv").onclick = function(){ lidCsv("produtividade-"+ym+"-"+(base||"todas")+".csv", [["Data","Numero OS","Numero TSS","Colaborador","Base","Tipo","Resultado","Classificacao"]].concat(ord.map(function(r){ return [fmtDateTimeBR(r.dataInicio), r.numOS||"", r.tss||"", titleCase(r.equipe), r._area||"", r.tipo||"", r.resultado||"", r._cls==="P" ? "Produtiva" : "Nao produtiva"]; }))); };
+    };
+  }
+  else if (k==="pos"){
+    titulo = "Arrecadação POS — como foi calculada";
+    var po = res.pos;
+    if (!po){ corpo = '<p class="ldc-p">Não há arrecadação deste mês no painel. Ela vem do Painel de Controle (menu Arrecadação › atualizar).</p>'; }
+    else {
+      var cc = arCalc(ym, "pos"), pes = cc.pessoas.filter(function(p){ return !base || p.base===base; }).sort(function(a, b){ return b.real - a.real; });
+      var rows = arRows().filter(function(r){ return r.s && r.s.slice(0,7)===ym; }), nm = arNomes();
+      corpo = formula([["Arrecadado no mês ("+(base ? esc(base) : "todas as bases")+")", arBRL(po.total)], ["÷ POS com arrecadação (dupla conta como 1)", fmtInt(po.unidades)], ["= Média por POS", "<u>"+arBRL(po.media)+"</u>"], ["Meta", arBRL(c.metaPos)+" por POS → "+(ind.ok ? "batida" : "não batida"), 1]])
+        + '<p class="ldc-p">Regra do Painel de Controle: só lançamentos <b>Normal</b> somam. Em dupla, o valor fica com quem estava com a POS e o parceiro não conta como outra POS, então a dupla vale 1. "Sem POS" não entra.</p>'
+        + '<div class="ldc-tabs seg"><button type="button" data-lt="p" class="on">Por colaborador</button><button type="button" data-lt="s">Lançamentos semanais</button></div>'
+        + '<div class="ldc-sec" data-ls="p"><table class="ldc-t"><thead><tr><th>Colaborador</th><th>Base</th><th>Arrecadado</th><th>Conta como POS?</th><th>Semanas</th><th>Dupla</th></tr></thead><tbody>'
+          + pes.map(function(p){ var parc = Object.keys(p.parc); return '<tr><td>'+esc(titleCase(p.nome))+'</td><td>'+esc(p.base)+'</td><td><b>'+arBRL(p.real)+'</b></td><td>'+(p.real > 0 ? '<span class="badge good">sim</span>' : '<span class="badge">não</span> <span class="muted">'+(p.nDupla ? 'só em dupla' : p.nSemPos ? 'sem POS' : 'R$ 0')+'</span>')+'</td><td>'+fmtInt(p.nSem)+(p.mensal ? ' + mês' : '')+'</td><td>'+(parc.length ? esc(parc.map(function(n){ return titleCase(n).split(" ")[0]+" ("+p.parc[n]+" sem.)"; }).join(", ")) : '—')+'</td></tr>'; }).join("")
+          + '<tr class="tot"><td colspan="2">Total</td><td><b>'+arBRL(po.total)+'</b></td><td>'+fmtInt(po.unidades)+' POS</td><td colspan="2">média '+arBRL(po.media)+'</td></tr></tbody></table></div>'
+        + '<div class="ldc-sec" data-ls="s" hidden><table class="ldc-t"><thead><tr><th>Semana</th><th>Colaborador</th><th>Situação</th><th>Valor</th><th>Conta?</th></tr></thead><tbody>'
+          + rows.filter(function(r){ var n = arPessoa(r.c); return n && (!base || arBaseDe(n, r.b)===base); }).sort(function(a, b){ return a.s.localeCompare(b.s); }).map(function(r){
+              var n = arPessoa(r.c), d = r.d && nm[r.d] ? titleCase(nm[r.d].nome).split(" ")[0] : "";
+              return '<tr><td>'+(r.m ? 'mês inteiro' : arLbl(r.s))+'</td><td>'+esc(titleCase(n))+'</td><td>'+esc(AR_SIT_N[r.t]||r.t)+(d ? ' <span class="muted">com '+esc(d)+'</span>' : '')+'</td><td>'+arBRL(r.v)+'</td><td>'+(r.t==="normal" ? '<span class="badge good">soma</span>' : '<span class="badge">não soma</span>')+'</td></tr>'; }).join("")
+          + '</tbody></table></div>';
+      rodape = '<button type="button" class="btn btn-sm" id="ldcCsv">'+IC('download','i-sm')+' Baixar (CSV)</button>';
+      depois = function(){ document.getElementById("ldcCsv").onclick = function(){ lidCsv("arrecadacao-"+ym+"-"+(base||"todas")+".csv", [["Colaborador","Base","Arrecadado","Conta como POS","Semanas"]].concat(pes.map(function(p){ return [titleCase(p.nome), p.base, String(p.real.toFixed(2)).replace(".",","), p.real > 0 ? "sim" : "nao", p.nSem]; }))); }; };
+    }
+  }
+  else if (k==="tpn"){
+    titulo = "TPN ≥ 5 — como foi considerado";
+    corpo = formula([["Regra", "TPN ≥ 5 no mês"], ["Como entra no painel", "batido, a não ser que você marque “não batido”"], ["Situação em "+esc(arMesNome(ym)), ind.ok ? "batido" : "marcado como não batido", 1]])
+      + (base ? '' : '<p class="ldc-p">Para o encarregado, o TPN conta como batido só se <b>todas as bases</b> estiverem batidas.</p><table class="ldc-t"><thead><tr><th>Base</th><th>TPN</th></tr></thead><tbody>'+BASE_ORDER.map(function(b){ return '<tr><td>'+esc(b)+'</td><td>'+status(lidTpnOk(ym, b))+'</td></tr>'; }).join("")+'</tbody></table>');
+  }
+  else if (k==="dds"){
+    titulo = "DDS — como foi considerado";
+    var dd = res.dds;
+    corpo = !dd.exige ? formula([["Regra", "antes de dez/2026 o DDS conta como batido"], ["Situação em "+esc(arMesNome(ym)), "batido", 1]])
+      : formula([["Dias com OS até hoje", fmtInt(dd.dias)], ["Dias com DDS registrado com foto", fmtInt(dd.feitos)], ["Dias sem registro", fmtInt(dd.faltam.length)], ["Regra", "batido quando todo dia com OS tem DDS com foto (ou o mês foi liberado à mão) → "+(ind.ok ? "batido" : "não batido"), 1]])
+        + '<table class="ldc-t"><thead><tr><th>Base</th><th>Dias com OS</th><th>Com DDS</th><th>Faltam</th><th>Liberado à mão</th></tr></thead><tbody>'
+        + Object.keys(dd.porBase).map(function(b){ var x = dd.porBase[b]; return '<tr><td>'+esc(b)+'</td><td>'+fmtInt(x.dias)+'</td><td>'+fmtInt(x.feitos)+'</td><td class="'+(x.faltam.length && !x.manual ? "bad" : "")+'">'+(x.faltam.length ? x.faltam.map(function(d){ return d.slice(8,10); }).join(", ") : "—")+'</td><td>'+(x.manual ? "sim" : "não")+'</td></tr>'; }).join("")+'</tbody></table>';
+  }
+  m.innerHTML = '<div class="nv-box ldc-box" role="dialog" aria-modal="true">'
+    + '<div class="nv-h"><span class="nv-i">'+IC(k==="bonus" ? 'target' : k==="pos" ? 'coin' : k==="dds" ? 'camera' : k==="tpn" ? 'check' : 'clipboard')+'</span><div><b>'+titulo+'</b><span>'+esc(quem)+' · '+esc(arMesNome(ym))+(ind ? ' · peso '+ind.peso+' ('+n2(ind.peso*c.pct/100)+'% do salário)' : '')+'</span></div>'+(ind ? status(ind.ok) : '')+'<button type="button" class="nv-x" data-x>×</button></div>'
+    + '<div class="ldc-c">'+corpo+'</div>'
+    + '<div class="nv-acts">'+rodape+'<button type="button" class="btn btn-ghost" data-x>Fechar</button></div></div>';
+  document.body.appendChild(m);
+  var fecha = function(){ m.remove(); document.removeEventListener("keydown", esc1); };
+  var esc1 = function(e){ if (e.key==="Escape") fecha(); };
+  document.addEventListener("keydown", esc1);
+  m.querySelectorAll("[data-x]").forEach(function(b){ b.onclick = fecha; });
+  m.addEventListener("mousedown", function(e){ if (e.target===m) fecha(); });
+  m.querySelectorAll("[data-lt]").forEach(function(b){ b.onclick = function(){ m.querySelectorAll("[data-lt]").forEach(function(x){ x.classList.toggle("on", x===b); }); m.querySelectorAll("[data-ls]").forEach(function(s2){ s2.hidden = s2.dataset.ls!==b.dataset.lt; }); }; });
+  if (depois) depois();
 }
 
 /* barras horizontais com linha de meta */
