@@ -2656,6 +2656,36 @@ body.pres-on{overflow:hidden;}
 .fdd-bs strong{display:block;font-size:20px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;} .fdd-bs strong small{font-size:11px;font-weight:600;color:var(--text-muted);}
 .fdd-bs strong.ok{color:var(--good);} .fdd-bs strong.no{color:#e5484d;} .fdd-bs span{font-size:11px;color:var(--text-muted);}
 @media (max-width:900px){ .fdd-g{grid-template-columns:1fr;} }
+
+/* Liderança — visual enxuto */
+.lid-sp{flex:1;} .lid-ib{width:34px;padding:0 !important;justify-content:center;}
+.lid-enc{grid-template-columns:minmax(250px,.75fr) minmax(0,2fr) !important;align-items:center;padding:20px 22px !important;}
+.lid-enc-l{gap:16px !important;}
+button.lid-sc{all:unset;display:flex;align-items:center;gap:14px;cursor:pointer;border-radius:16px;padding:4px;}
+button.lid-sc:focus-visible{outline:2px solid var(--brand);}
+.lt-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.lt{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:color-mix(in srgb, var(--surface-1) 85%, transparent);border:1px solid var(--border);cursor:pointer;transition:transform .12s, border-color .12s;}
+.lt:hover{transform:translateY(-2px);border-color:rgba(var(--ac-rgb),.5);}
+.lt-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:var(--text-secondary);}
+.lt-p{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex:none;background:rgba(var(--ink),.08);color:var(--text-muted);}
+.lt.ok .lt-p{background:rgba(48,164,108,.18);} .lt.ok .lt-p svg{stroke:var(--good);} .lt.no .lt-p{background:rgba(229,72,77,.16);} .lt.no .lt-p svg{stroke:#e5484d;}
+.lt b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:1.1;} .lt b small{font-size:12px;font-weight:600;color:var(--text-muted);}
+.lt-m{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);} .lt-m em{font-style:normal;font-weight:700;}
+.lt-b{display:block;height:5px;border-radius:99px;background:rgba(var(--ink),.08);overflow:hidden;} .lt-b u{display:block;height:100%;border-radius:99px;background:#e5484d;} .lt.ok .lt-b u{background:var(--good);} .lt.nd .lt-b u{background:transparent;}
+.lid-c{padding:16px !important;}
+.lid-c-h .lid-who b{font-size:15px;}
+.lid-c-b{all:unset;box-sizing:border-box;display:flex !important;align-items:baseline;gap:8px;width:100%;margin:12px 0 10px !important;padding:9px 12px !important;border-radius:12px;background:rgba(var(--ink),.04);cursor:pointer;}
+.lid-c-b span{font-size:12px;color:var(--text-muted);} .lid-c-b b{margin-left:auto;font-size:17px !important;font-weight:800;color:var(--text-primary);} .lid-c-b em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--text-muted);}
+.lid-c-b.sl{cursor:default;} .lid-c-b.sl span{font-style:italic;}
+.lr-l{display:flex;flex-direction:column;gap:2px;}
+.lr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto 26px;align-items:center;gap:8px;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:13px;transition:background .12s;}
+.lr:hover{background:rgba(var(--ink),.05);}
+.lr i{width:8px;height:8px;border-radius:50%;background:var(--text-muted);} .lr.ok i{background:var(--good);box-shadow:0 0 0 3px rgba(48,164,108,.18);} .lr.no i{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.16);}
+.lr span{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lr b{font-weight:750;color:var(--text-primary);font-variant-numeric:tabular-nums;white-space:nowrap;} .lr b small{font-size:10.5px;font-weight:600;color:var(--text-muted);}
+.lr.no b{color:#e5484d;}
+.lr em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--text-muted);text-align:right;}
+@media (max-width:1180px){ .lt-g{grid-template-columns:repeat(2,minmax(0,1fr));} .lid-enc{grid-template-columns:1fr !important;} }
 /* slide da liderança */
 .pld{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;width:100%;}
 .pld-c{padding:22px;border-radius:22px;background:var(--surface-1);border:1px solid var(--border);border-top:4px solid var(--c);animation:psUp .6s cubic-bezier(.2,.8,.2,1) both;}
@@ -8626,23 +8656,38 @@ function lidMeses(){
 }
 function lidISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 /* produtividade: OS por dia (produtivas + não produtivas) */
-function lidProd(ym, base){
-  A.ensurePrepared();
-  var os = 0, pares = {}, dias = {}, porDia = {}, pessoasDia = {};
-  STATE.records.forEach(function(r){
-    if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio || ehFimDia(r)) return;
-    if (base && r._area!==base) return;
-    var d = lidISO(r.dataInicio); if (d.slice(0,7)!==ym) return;
-    os++; pares[r.equipe+"|"+d] = 1; dias[d] = 1; porDia[d] = (porDia[d]||0)+1;
-    (pessoasDia[d] || (pessoasDia[d] = {}))[r.equipe] = 1;
+/* índice da Liderança: uma passada só pelas OS, agrupada por mês e base (refeito quando os dados mudam) */
+function lidIdx(){
+  return A.memo("lidIdx", function(){
+    A.ensurePrepared();
+    var M = {};
+    var bk = function(ym, b){ var m = M[ym] || (M[ym] = {}); return m[b] || (m[b] = { os:0, pares:{}, dias:{}, porDia:{}, pessoasDia:{}, osP:{}, diasP:{} }); };
+    var recs = STATE.records;
+    for (var i=0; i<recs.length; i++){
+      var r = recs[i];
+      if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio || ehFimDia(r)) continue;
+      var d = lidISO(r.dataInicio), ym = d.slice(0,7), n = r.equipe;
+      [bk(ym, "*"), bk(ym, r._area || "Sem base")].forEach(function(x){
+        x.os++; var pk = n+"|"+d;
+        if (!x.pares[pk]){ x.pares[pk] = 1; x.diasP[n] = (x.diasP[n]||0)+1; }
+        x.dias[d] = 1; x.porDia[d] = (x.porDia[d]||0)+1;
+        (x.pessoasDia[d] || (x.pessoasDia[d] = {}))[n] = 1;
+        x.osP[n] = (x.osP[n]||0)+1;
+      });
+    }
+    return M;
   });
-  var np = Object.keys(pares).length, nd = Object.keys(dias).length;
-  /* média das médias: OS/dia de cada colaborador, somadas e divididas pelo nº de colaboradores */
-  var pp = {}; Object.keys(pares).forEach(function(k){ var n = k.split("|")[0]; pp[n] = (pp[n]||0)+1; });
-  var osP = {}; STATE.records.forEach(function(r){ if (r._fora || r._pdaPend || r._cls==="X" || !r.dataInicio || ehFimDia(r)) return; if (base && r._area!==base) return; if (lidISO(r.dataInicio).slice(0,7)!==ym) return; osP[r.equipe] = (osP[r.equipe]||0)+1; });
-  var nomesP = Object.keys(pp), somaMed = nomesP.reduce(function(a, n){ return a + osP[n]/pp[n]; }, 0);
-  return { os:os, pares:np, dias:nd, porColab: np ? os/np : 0, porEquipe: nd ? os/nd : 0, porMedia: nomesP.length ? somaMed/nomesP.length : 0, somaMed:somaMed, nPessoas:nomesP.length, porDia:porDia,
-    serie: Object.keys(porDia).sort().map(function(d){ var n = Object.keys(pessoasDia[d]).length; return [d, porDia[d], n ? porDia[d]/n : 0]; }) };
+}
+var LID_VAZIO = { os:0, pares:0, dias:0, porColab:0, porEquipe:0, porMedia:0, somaMed:0, nPessoas:0, porDia:{}, serie:[] };
+function lidProd(ym, base){
+  return A.memo("lidProd|"+ym+"|"+(base||"*"), function(){
+    var x = (lidIdx()[ym] || {})[base || "*"]; if (!x) return LID_VAZIO;
+    var np = Object.keys(x.pares).length, nd = Object.keys(x.dias).length;
+    /* média das médias: OS/dia de cada colaborador, somadas e divididas pelo nº de colaboradores */
+    var nomesP = Object.keys(x.diasP), somaMed = nomesP.reduce(function(a, n){ return a + x.osP[n]/x.diasP[n]; }, 0);
+    return { os:x.os, pares:np, dias:nd, porColab: np ? x.os/np : 0, porEquipe: nd ? x.os/nd : 0, porMedia: nomesP.length ? somaMed/nomesP.length : 0, somaMed:somaMed, nPessoas:nomesP.length, porDia:x.porDia,
+      serie: Object.keys(x.porDia).sort().map(function(d){ var k = Object.keys(x.pessoasDia[d]).length; return [d, x.porDia[d], k ? x.porDia[d]/k : 0]; }) };
+  });
 }
 function lidProdVal(pr){ var m = lidCfg().prodModo; return m==="equipe" ? pr.porEquipe : m==="colab" ? pr.porColab : pr.porMedia; }
 /* arrecadação POS: média por POS no mês (dupla conta como 1 só — o valor fica com quem tem a POS) */
@@ -8672,6 +8717,9 @@ function lidDds(ym, base){
 function lidTpnOk(ym, base){ var t = lidCfg().tpn; if (base) return t[ym+"|"+base]!==false; return BASE_ORDER.every(function(b){ return t[ym+"|"+b]!==false; }); }
 /* resultado de um cargo (líder de uma base, ou encarregado com base = null) */
 function lidResultado(ym, base){
+  return A.memo("lidRes|"+ym+"|"+(base||"*")+"|"+JSON.stringify(lidCfg()).length+"|"+ddsLista().length, function(){ return lidResultado0(ym, base); });
+}
+function lidResultado0(ym, base){
   var c = lidCfg(), cargo = base ? "lider" : "enc";
   var pr = lidProd(ym, base), po = lidPos(ym, base), dd = lidDds(ym, base);
   var vProd = lidProdVal(pr);
@@ -8838,6 +8886,28 @@ function lidAnel(score, cor, tam){
     + '<circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" fill="none" stroke="'+cor+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+tam/2+' '+tam/2+')"/>'
     + '<text x="50%" y="50%" text-anchor="middle" dy=".35em" style="font-size:'+(tam*0.24)+'px;font-weight:800;fill:var(--text-primary)">'+Math.round(score)+'%</text></svg>';
 }
+var LID_CURTO = { prod:"Produtividade", pos:"Arrecadação POS", tpn:"TPN ≥ 5", dds:"DDS" };
+function lidIndVal(x){
+  if (x.k==="prod") return x.sem ? "—" : dec1(x.valor)+'<small> OS/dia</small>';
+  if (x.k==="pos") return x.sem ? "—" : arBRLc(x.valor).replace("R$ ","R$ ");
+  if (x.k==="tpn") return x.ok ? "OK" : "Não";
+  return x.dds && x.dds.exige ? (x.dds.dias - x.dds.faltam.length)+"/"+x.dds.dias+'<small> dias</small>' : "OK";
+}
+function lidIndSt(x){ return x.sem && (x.k==="prod" || x.k==="pos") ? "nd" : x.ok ? "ok" : "no"; }
+/* bloco do encarregado */
+function lidIndTile(x, base){
+  var st = lidIndSt(x), barra = Math.max(0, Math.min(1, x.pct||0));
+  return '<button type="button" class="lt '+st+'" data-ldet="'+x.k+'|'+esc(base||"")+'" title="'+esc(x.nome)+' — clique para ver o cálculo">'
+    + '<span class="lt-h"><span>'+LID_CURTO[x.k]+'</span><i class="lt-p">'+(st==="ok" ? IC('check','i-sm') : st==="no" ? IC('x','i-sm') : '–')+'</i></span>'
+    + '<b>'+lidIndVal(x)+'</b>'
+    + '<span class="lt-m">'+(x.meta!=null ? 'meta '+(x.k==="pos" ? arBRLc(x.meta) : dec1(x.meta)) : '&nbsp;')+'<em>'+x.peso+' pts</em></span>'
+    + '<span class="lt-b"><u style="width:'+(barra*100).toFixed(1)+'%"></u></span></button>';
+}
+/* linha compacta dos cards de base */
+function lidIndRow(x, base){
+  var st = lidIndSt(x);
+  return '<button type="button" class="lr '+st+'" data-ldet="'+x.k+'|'+esc(base||"")+'" title="'+esc(x.nome)+' · peso '+x.peso+' — clique para ver o cálculo"><i></i><span>'+(x.k==="pos" ? "Arrecadação" : LID_CURTO[x.k])+'</span><b>'+lidIndVal(x)+'</b><em>'+x.peso+'</em></button>';
+}
 function lidIndHtml(x, ym, base, comAcoes){
   var vale = x.peso*lidCfg().pct/100;
   var st = x.sem && x.k!=="tpn" && x.k!=="dds" ? "nd" : x.ok ? "ok" : "no";
@@ -8887,39 +8957,39 @@ function renderLideranca(){
   el.innerHTML =
     '<div class="ar-top">'
       + navMes + abasHtml
-      + '<span class="lid-reg">'+IC('info','i-sm')+'Bônus máximo = '+String(c.pct).replace(".",",")+'% do salário · cada ponto de peso vale '+String(+(c.pct/100).toFixed(3)).replace(".",",")+'%</span>'
-      + '<button type="button" class="btn btn-sm btn-ghost" id="ldOlho" title="Mostrar/esconder valores em reais">'+IC('eye','i-sm')+(mostra ? ' Esconder R$' : ' Mostrar R$')+'</button>'
+      + '<span class="lid-sp"></span>'
+      + '<button type="button" class="btn btn-sm btn-ghost lid-ib" id="ldOlho" title="'+(mostra ? 'Esconder' : 'Mostrar')+' valores em reais">'+IC('eye','i-sm')+'</button>'
       + '<button type="button" class="btn btn-sm" id="ldDds">'+IC('camera','i-sm')+' Registrar DDS</button>'
       + '<button type="button" class="btn btn-sm btn-primary" id="ldCfg">'+IC('settings','i-sm')+' Líderes e metas</button>'
     + '</div>'
-    + (semCfg ? '<div class="lid-aviso">'+IC('info','i-sm')+'<span>Defina quem é o encarregado e o líder de cada base, e os salários, em <b>Líderes e metas</b> para calcular o bônus. Os indicadores já aparecem abaixo.</span></div>' : '')
+    + (semCfg ? '<div class="lid-aviso">'+IC('info','i-sm')+'<span>Defina o encarregado, os líderes e os salários em <b>Líderes e metas</b>.</span></div>' : '')
 
     /* encarregado */
     + '<div class="lid-enc">'
-      + '<div class="lid-enc-l"><div class="lid-who"><span class="lid-av">'+foto(c.enc.nome)+'</span><div><small>Encarregado · todas as bases</small><b>'+esc(nomeP(c.enc.nome))+'</b></div></div>'
-        + '<div class="lid-sc" data-ldet="bonus|" title="Clique para ver como o bônus foi calculado">'+lidAnel(enc.score, corScore(enc.score), 116)+'<div><span>'+esc(arMesNome(ym))+' · '+String(+(enc.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+' possíveis ('+String(c.pct).replace(".",",")+'%)</em></div></div></div>'
-      + '<div class="lid-ins">'+enc.inds.map(function(x){ return lidIndHtml(x, ym, null, false); }).join("")+'</div>'
+      + '<div class="lid-enc-l"><div class="lid-who"><span class="lid-av">'+foto(c.enc.nome)+'</span><div><small>Encarregado</small><b>'+esc(nomeP(c.enc.nome))+'</b></div></div>'
+        + '<button type="button" class="lid-sc" data-ldet="bonus|" title="Ver como o bônus foi calculado">'+lidAnel(enc.score, corScore(enc.score), 104)+'<div><span>Bônus · '+String(+(enc.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(enc.bonus)+'</b><em>de '+R(enc.alvo)+'</em></div></button></div>'
+      + '<div class="lt-g">'+enc.inds.map(function(x){ return lidIndTile(x, null); }).join("")+'</div>'
     + '</div>'
 
     /* líderes */
     + '<div class="lid-gl">'+cardsBase.map(function(l){
         var b = l.base, sem = l.semLider;
         return '<div class="card lid-c'+(sem?" sl":"")+'" style="--c:'+arCor(b)+'">'
-          + '<div class="lid-c-h"><div class="lid-who"><span class="lid-av">'+(sem ? IC('users','i-sm') : foto(l.pessoa.nome))+'</span><div><small><i></i>'+(sem ? 'Base sem líder' : 'Líder')+' · '+esc(b)+'</small><b>'+(sem ? esc(b) : esc(nomeP(l.pessoa.nome)))+'</b></div></div>'+lidAnel(l.score, corScore(l.score), 74)+'</div>'
-          + (sem ? '<div class="lid-c-b sl"><span>Sem líder — os números contam só para o encarregado</span><b>'+l.score+'%</b><em>atingido</em></div>'
-                 : '<div class="lid-c-b" data-ldet="bonus|'+esc(b)+'" title="Clique para ver como o bônus foi calculado"><span>Bônus · '+String(+(l.score*c.pct/100).toFixed(2)).replace(".",",")+'% do salário</span><b>'+R(l.bonus)+'</b><em>de '+R(l.alvo)+'</em></div>')
-          + '<div class="lid-ins sm">'+l.inds.map(function(x){ return lidIndHtml(x, ym, b, true); }).join("")+'</div>'
+          + '<div class="lid-c-h"><div class="lid-who"><span class="lid-av">'+(sem ? IC('users','i-sm') : foto(l.pessoa.nome))+'</span><div><small><i></i>'+esc(b)+'</small><b>'+(sem ? 'Sem líder' : esc(nomeP(l.pessoa.nome)))+'</b></div></div>'+lidAnel(l.score, corScore(l.score), 62)+'</div>'
+          + (sem ? '<div class="lid-c-b sl"><span>Conta só para o encarregado</span></div>'
+                 : '<button type="button" class="lid-c-b" data-ldet="bonus|'+esc(b)+'" title="Ver como o bônus foi calculado"><span>Bônus</span><b>'+R(l.bonus)+'</b><em>'+String(+(l.score*c.pct/100).toFixed(2)).replace(".",",")+'%</em></button>')
+          + '<div class="lr-l">'+l.inds.map(function(x){ return lidIndRow(x, b); }).join("")+'</div>'
         + '</div>'; }).join("")
     + '</div>'
 
     + '<div class="ar-g2">'
-      + '<div class="card">'+cardHead("Produtividade média por dia", (c.prodModo==="equipe" ? "OS por dia (equipe inteira)" : c.prodModo==="colab" ? "OS ÷ dias-pessoa" : "média das OS/dia de cada colaborador")+" · sem Fim do dia · produtivas + não produtivas · linha = meta de "+dec1(c.metaProd))+'<div class="chart-box" id="ldChProd"></div><div id="ldLegProd"></div></div>'
-      + '<div class="card">'+cardHead("Arrecadação média por POS", "no mês · dupla conta como 1 POS · meta "+arBRLc(c.metaPos))+'<div class="chart-box" id="ldChPos"></div></div>'
+      + '<div class="card">'+cardHead("Produtividade média", "OS por dia, sem Fim do dia · meta "+dec1(c.metaProd))+'<div class="chart-box" id="ldChProd"></div><div id="ldLegProd"></div></div>'
+      + '<div class="card">'+cardHead("Arrecadação por POS", esc(arMesNome(ym))+" · meta "+arBRLc(c.metaPos))+'<div class="chart-box" id="ldChPos"></div></div>'
     + '</div>'
-    + '<div class="card">'+cardHead("Atingimento mês a mês", "soma dos pesos batidos de cada cargo")+'<div class="chart-box" id="ldChHist"></div><div id="ldLegHist"></div></div>'
+    + '<div class="card">'+cardHead("Atingimento mês a mês", "% das metas batidas")+'<div class="chart-box" id="ldChHist"></div><div id="ldLegHist"></div></div>'
 
     /* DDS */
-    + '<div class="card lid-dds">'+cardHead("DDS — Diálogo diário de segurança", ym >= DDS_DESDE ? "a partir de dez/2026 cada dia trabalhado precisa de registro com foto · "+esc(arMesNome(ym)) : "antes de dez/2026 o DDS conta como batido sem registro")
+    + '<div class="card lid-dds">'+cardHead("DDS", ym >= DDS_DESDE ? "um registro com foto por dia trabalhado" : "antes de dez/2026 conta como batido")
       + '<div class="dds-cal">'+BASE_ORDER.map(function(b){
           var dd = lidDds(ym, b).porBase[b], regs = {}; ddsLista().forEach(function(x){ if (x.b===b && x.d.slice(0,7)===ym) (regs[x.d] || (regs[x.d] = [])).push(x); });
           var diasMes = new Date(+ym.slice(0,4), +ym.slice(5,7), 0).getDate(), trab = {}; Object.keys(lidProd(ym, b).porDia).forEach(function(d){ trab[d] = 1; });
@@ -8929,7 +8999,7 @@ function renderLideranca(){
             cel += '<button type="button" class="dds-d '+cls+(fut?" fut":"")+'" data-dia="'+d+'" data-db="'+esc(b)+'" title="'+fmtDateBR(lid2Date(d))+(r ? ' · DDS registrado ('+r.reduce(function(a, x){ return a + (x.fotos||[]).length; }, 0)+' foto(s))' : t ? ' · teve OS'+(cls==="falta" ? ' · falta o DDS' : '') : '')+'">'+i+'</button>'; }
           return '<div class="dds-row" style="--c:'+arCor(b)+'"><div class="dds-rb"><b><i></i>'+esc(b)+'</b><span>'+(ym >= DDS_DESDE ? fmtInt(dd.feitos)+'/'+fmtInt(dd.dias)+' dias' : 'não exigido')+'</span>'
             + (ym >= DDS_DESDE && dd.faltam.length ? '<label class="lid-lib" title="Considerar o DDS batido neste mês mesmo sem as fotos"><input type="checkbox" data-ddsok="'+esc(ym+"|"+b)+'"'+(dd.manual?" checked":"")+'> liberar</label>' : '')+'</div><div class="dds-ds">'+cel+'</div></div>'; }).join("")
-        + '<div class="dds-leg"><span><i class="ok"></i>DDS com foto</span><span><i class="falta"></i>teve OS e falta o DDS</span><span><i class="t"></i>teve OS</span><span><i></i>sem OS</span><em>Clique num dia para registrar.</em></div></div>'
+        + '<div class="dds-leg"><span><i class="ok"></i>com foto</span><span><i class="falta"></i>falta</span><span><i class="t"></i>teve OS</span></div></div>'
       + (function(){
           var regs = ddsLista().filter(function(x){ return x.d.slice(0,7)===ym; }).sort(function(a, b){ return b.d.localeCompare(a.d) || (b.h||"").localeCompare(a.h||""); });
           if (!regs.length) return '<div class="empty-state" style="padding:16px;">Nenhum DDS registrado em '+esc(arMesNome(ym))+'.</div>';
@@ -8960,7 +9030,7 @@ function renderLideranca(){
   /* eventos */
   ligaTopo();
   el.querySelectorAll("[data-ldet]").forEach(function(d){ d.onclick = function(e){
-    if (e.target.closest("button,label,input,select")) return;
+    var alvo = e.target.closest("button,label,input,select"); if (alvo && alvo!==d) return;
     var p2 = d.dataset.ldet.split("|"); lidDetalhe(ym, p2[1] || null, p2[0]);
   }; });
   document.getElementById("ldCfg").onclick = lidConfigModal;
@@ -8984,7 +9054,8 @@ function renderLideranca(){
   ddsSobe().then(function(){ var nuvemOk = !ddsLista().some(function(x){ return (x.fotos||[]).some(function(f){ return !f.up; }); }); if (nuvemOk) el.querySelectorAll(".dds-ith em").forEach(function(e){ e.remove(); }); });
 }
 /* ---------- Liderança › Colaboradores: OS por dia e arrecadação de cada um, com alertas ---------- */
-function lidColabs(ym){
+function lidColabs(ym){ return A.memo("lidCol|"+ym+"|"+lidCfg().alertaOS+"|"+lidCfg().alertaAr, function(){ return lidColabs0(ym); }); }
+function lidColabs0(ym){
   var c = lidCfg(), hoje = new Date(), ymHoje = hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0");
   A.ensurePrepared();
   var P = {};
@@ -9196,7 +9267,9 @@ function lidDetalhe(ym, base, k){
   else if (k==="tpn"){
     titulo = "TPN ≥ 5 — como foi considerado";
     corpo = formula([["Regra", "TPN ≥ 5 no mês"], ["Como entra no painel", "batido, a não ser que você marque “não batido”"], ["Situação em "+esc(arMesNome(ym)), ind.ok ? "batido" : "marcado como não batido", 1]])
-      + (base ? '' : '<p class="ldc-p">Para o encarregado, o TPN conta como batido só se <b>todas as bases</b> estiverem batidas.</p><table class="ldc-t"><thead><tr><th>Base</th><th>TPN</th></tr></thead><tbody>'+BASE_ORDER.map(function(b){ return '<tr><td>'+esc(b)+'</td><td>'+status(lidTpnOk(ym, b))+'</td></tr>'; }).join("")+'</tbody></table>');
+      + (base ? '' : '<p class="ldc-p">Para o encarregado, o TPN conta como batido só se <b>todas as bases</b> estiverem batidas.</p>')
+      + '<table class="ldc-t"><thead><tr><th>Base</th><th>TPN</th><th></th></tr></thead><tbody>'+(base ? [base] : BASE_ORDER).map(function(b){ var ok = lidTpnOk(ym, b); return '<tr><td>'+esc(b)+'</td><td>'+status(ok)+'</td><td style="text-align:right"><button type="button" class="lid-tg" data-tpnm="'+esc(ym+"|"+b)+'">'+(ok ? "Marcar não batido" : "Marcar batido")+'</button></td></tr>'; }).join("")+'</tbody></table>';
+    depois = function(){ m.querySelectorAll("[data-tpnm]").forEach(function(bt){ bt.onclick = function(){ var t = lidCfg().tpn, kk = bt.dataset.tpnm; if (t[kk]===false) delete t[kk]; else t[kk] = false; saveSettings(); renderLideranca(); lidDetalhe(ym, base, "tpn"); }; }); };
   }
   else if (k==="dds"){
     titulo = "DDS — como foi considerado";
