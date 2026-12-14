@@ -2751,6 +2751,22 @@ button.lid-sc:focus-visible{outline:2px solid var(--brand);}
 .t40-acb i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;} .t40-acb div{flex:1;min-width:0;} .t40-acb b{display:block;font-size:13.5px;color:var(--text-primary);} .t40-acb span{font-size:11px;color:var(--text-muted);} .t40-acb strong{font-size:18px;font-weight:800;color:var(--text-primary);} .t40-acb strong small{font-size:10.5px;}
 .t40-rl{display:flex;flex-direction:column;gap:8px;} .t40-rl div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:12.5px;} .t40-rl span{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .t40-rl u{height:7px;border-radius:99px;background:rgba(var(--ink),.08);overflow:hidden;} .t40-rl u i{display:block;height:100%;border-radius:99px;background:var(--ac);} .t40-rl b{text-align:right;color:var(--text-primary);}
 @media (max-width:1100px){ .t40-hero{grid-template-columns:1fr;} .t40-k{grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+/* PDA: filtros e passo a passo */
+.pda-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.pda-how > div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--ac-rgb),.07);border:1px solid rgba(var(--ac-rgb),.2);font-size:12.5px;color:var(--text-secondary);}
+.pda-how i{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;background:var(--brand);color:#fff;}
+.pda-how b{color:var(--text-primary);}
+.pda-fl2{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin-bottom:8px;}
+.pda-f{display:flex;flex-direction:column;gap:4px;min-width:0;} .pda-f > span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
+.pda-f select{height:34px;max-width:230px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:12.5px;padding:0 8px;}
+.pda-f.grow{flex:1;min-width:220px;} .pda-f .search-input-wrap input{height:34px;}
+.pda-f .seg button{display:inline-flex;align-items:center;gap:5px;}
+.pda-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;} .pda-dot.p{background:var(--good);} .pda-dot.n{background:#e5484d;}
+.pda-res{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(var(--ink),.04);font-size:12.5px;color:var(--text-secondary);}
+.pda-res span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;} .pda-res b{color:var(--text-primary);}
+.pda-r2 .res{display:inline-flex;align-items:center;gap:6px;}
+@media (max-width:900px){ .pda-how{grid-template-columns:1fr;} }
 /* slide da liderança */
 .pld{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;width:100%;}
 .pld-c{padding:22px;border-radius:22px;background:var(--surface-1);border:1px solid var(--border);border-top:4px solid var(--c);animation:psUp .6s cubic-bezier(.2,.8,.2,1) both;}
@@ -7220,11 +7236,18 @@ function renderPDA(){
   var meses = {}; todas.forEach(function(r){ if (r.dataInicio){ var k = r.dataInicio.getFullYear()+"-"+String(r.dataInicio.getMonth()+1).padStart(2,"0"); meses[k] = (meses[k]||0)+1; } });
   var mesK = Object.keys(meses).sort().reverse();
   var fP = UI.pdaFiltroNome || "todos", fM = UI.pdaMes || "todos", fS = UI.pdaFiltro || "pend", qOS = String(UI.pdaBuscaOS||"").trim();
+  var fT = UI.pdaTipo || "todos", fC = UI.pdaCls || "todas";
+  /* serviços (tipo de OS) das OS dos PDAs, com quantidade */
+  var tiposP = {}; todas.forEach(function(r){ var t = titleCase(r.tipo || "Sem tipo"); tiposP[t] = (tiposP[t]||0)+1; });
+  var tiposK = Object.keys(tiposP).sort(function(a, b){ return tiposP[b]-tiposP[a]; });
+  if (fT!=="todos" && !tiposP[fT]) fT = UI.pdaTipo = "todos";
   var porPda = {}; todas.forEach(function(r){ var k = A.normKey(r._orig); var e = porPda[k] || (porPda[k] = { orig:r._orig, n:0, pend:0 }); e.n++; if (r._pdaPend || r._pdaPad) e.pend++; });
   var filtradas = todas.filter(function(r){
     if (fP!=="todos" && A.normKey(r._orig)!==fP) return false;
     if (fM!=="todos" && (!r.dataInicio || (r.dataInicio.getFullYear()+"-"+String(r.dataInicio.getMonth()+1).padStart(2,"0"))!==fM)) return false;
     if (fS==="pend" && !r._pdaPend && !r._pdaPad) return false; if (fS==="atr" && (r._pdaPend || r._pdaPad)) return false;
+    if (fT!=="todos" && titleCase(r.tipo || "Sem tipo")!==fT) return false;
+    if (fC==="P" && r._cls!=="P") return false; if (fC==="N" && r._cls==="P") return false;
     if (qOS && String(r.numOS||"").indexOf(qOS)===-1 && A.normKey((r.obs||"")+" "+(r.nota||"")).indexOf(A.normKey(qOS))===-1) return false;
     return true;
   }).sort(function(a,b){ return b._t-a._t; });
@@ -7254,13 +7277,20 @@ function renderPDA(){
     + '</div>'
 
     + '<div class="card pda-os">'
-      + cardHead("OS para ligar", fmtInt(todas.length)+" OS em "+fmtInt(Object.keys(porPda).length)+" nome(s) · "+fmtInt(nPend)+" sem dono · todos os meses importados")
+      + cardHead("Ligar as OS a quem fez", fmtInt(nPend)+" sem dono de "+fmtInt(todas.length)+" OS dos PDAs · elas só contam na produtividade depois de ligadas")
       + (todas.length ? (
-        '<div class="pda-fl">'
-          + '<div class="field"><select id="pdaFP"><option value="todos">Todos os PDAs</option>'+Object.keys(porPda).map(function(k){ return '<option value="'+esc(k)+'"'+(fP===k?" selected":"")+'>'+esc(porPda[k].orig)+' ('+fmtInt(porPda[k].pend)+(modos[k]==="comp" ? ' com o dono' : ' sem dono')+')</option>'; }).join("")+'</select></div>'
-          + '<div class="field"><select id="pdaFM"><option value="todos">Todos os meses</option>'+mesK.map(function(k){ var p2 = k.split("-"); return '<option value="'+k+'"'+(fM===k?" selected":"")+'>'+MC[+p2[1]-1]+'/'+p2[0]+' ('+fmtInt(meses[k])+')</option>'; }).join("")+'</select></div>'
-          + '<div class="seg">'+[["pend","Sem dono"],["atr","Ligadas"],["todas","Todas"]].map(function(o){ return '<button type="button" data-fs="'+o[0]+'" class="'+(fS===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div>'
-          + '<div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBO" placeholder="Nº da OS ou texto da observação" value="'+esc(UI.pdaBuscaOS||"")+'"></div>'
+        '<div class="pda-how"><div><i>1</i><span><b>Filtre</b> as OS (PDA, mês, serviço, produtiva…)</span></div><div><i>2</i><span><b>Marque</b> as OS — ou o dia inteiro</span></div><div><i>3</i><span><b>Escolha</b> o colaborador e clique em <b>Ligar</b></span></div></div>'
+        + '<div class="pda-fl2">'
+          + '<label class="pda-f"><span>PDA</span><select id="pdaFP"><option value="todos">Todos os PDAs</option>'+Object.keys(porPda).map(function(k){ return '<option value="'+esc(k)+'"'+(fP===k?" selected":"")+'>'+esc(porPda[k].orig)+' ('+fmtInt(porPda[k].pend)+(modos[k]==="comp" ? ' com o dono' : ' sem dono')+')</option>'; }).join("")+'</select></label>'
+          + '<label class="pda-f"><span>Mês</span><select id="pdaFM"><option value="todos">Todos os meses</option>'+mesK.map(function(k){ var p2 = k.split("-"); return '<option value="'+k+'"'+(fM===k?" selected":"")+'>'+MC[+p2[1]-1]+'/'+p2[0]+' ('+fmtInt(meses[k])+')</option>'; }).join("")+'</select></label>'
+          + '<label class="pda-f"><span>Serviço</span><select id="pdaFT"><option value="todos">Todos os serviços</option>'+tiposK.map(function(t){ return '<option value="'+esc(t)+'"'+(fT===t?" selected":"")+'>'+esc(t)+' ('+fmtInt(tiposP[t])+')</option>'; }).join("")+'</select></label>'
+          + '<div class="pda-f"><span>Situação</span><div class="seg">'+[["pend","Sem dono"],["atr","Já ligadas"],["todas","Todas"]].map(function(o){ return '<button type="button" data-fs="'+o[0]+'" class="'+(fS===o[0]?"on":"")+'">'+o[1]+'</button>'; }).join("")+'</div></div>'
+          + '<div class="pda-f"><span>Produtividade</span><div class="seg">'+[["todas","Todas"],["P","Produtivas"],["N","Não produtivas"]].map(function(o){ return '<button type="button" data-fc="'+o[0]+'" class="'+(fC===o[0]?"on":"")+'">'+(o[0]!=="todas" ? '<i class="pda-dot '+(o[0]==="P"?"p":"n")+'"></i>' : '')+o[1]+'</button>'; }).join("")+'</div></div>'
+          + '<label class="pda-f grow"><span>Buscar</span><div class="search-input-wrap"><span class="sic">'+IC('search')+'</span><input type="search" id="pdaBO" placeholder="Nº da OS ou texto da observação/nota" value="'+esc(UI.pdaBuscaOS||"")+'"></div></label>'
+        + '</div>'
+        + '<div class="pda-res">'
+          + '<span><b>'+fmtInt(filtradas.length)+'</b> OS no filtro · <i class="pda-dot p"></i>'+fmtInt(filtradas.filter(function(r){ return r._cls==="P"; }).length)+' produtivas · <i class="pda-dot n"></i>'+fmtInt(filtradas.filter(function(r){ return r._cls!=="P"; }).length)+' não produtivas · '+fmtInt(filtradas.filter(function(r){ return r._pdaPend || r._pdaPad; }).length)+' sem dono</span>'
+          + ((fP!=="todos" || fM!=="todos" || fT!=="todos" || fC!=="todas" || qOS || fS!=="pend") ? '<button type="button" class="iv-link" id="pdaLimpaF">limpar filtros</button>' : '')
         + '</div>'
         + (Object.keys(SETTINGS.osExcluidas||{}).length ? '<div class="pda-exc">'+IC('trash','i-sm')+' <span>'+fmtInt(Object.keys(SETTINGS.osExcluidas).length)+' OS excluída(s) da produtividade — não voltam ao importar de novo.</span><button type="button" class="btn btn-sm btn-ghost" id="pdaRestaurar">Ver em Configurações</button></div>' : '')
         + (!temObs ? '<div class="note" style="margin-bottom:10px;">'+IC('alert','i-sm')+' As observações das OS ainda não foram lidas. Importe de novo as planilhas de Execução (nada é duplicado) para trazer a coluna de observação.</div>' : '')
@@ -7279,7 +7309,7 @@ function renderPDA(){
             return '<div class="pda-d2"><label class="pda-dh2"><input type="checkbox" data-dia="'+esc(dk)+'"><b>'+(dt ? fmtDateBR(dt)+' · '+DOW[dt.getDay()] : d)+'</b><span class="pn">'+IC('phone','i-sm')+esc(rs[0]._orig)+'</span><span>'+fmtInt(rs.length)+' OS · '+(rs[0].dataInicio ? rs[0].dataInicio.toTimeString().slice(0,5) : "")+' → '+(rs[rs.length-1].dataInicio ? rs[rs.length-1].dataInicio.toTimeString().slice(0,5) : "")+'</span>'
               + (Object.keys(donos).length ? '<em>'+Object.keys(donos).map(function(n){ return esc(titleCase(n).split(" ")[0]); }).join(", ")+'</em>' : '')+'</label>'
               + rs.map(function(r){ var key = A.osKey(r), dono = atr[key];
-                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'">'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span>'+(r.nota ? '<button type="button" class="pda-nb'+(UI.pdaNotas?" on":"")+'" data-nota="'+esc(key)+'" title="Ver a nota da OS (coluna V)">'+IC('file','i-sm')+'Nota</button>' : '<span></span>')+'<span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (r._pdaPad && !sug[key] ? '<em class="pad" title="PDA compartilhado: conta para o dono até você ligar a outra pessoa">com '+esc(titleCase(r.equipe).split(" ").slice(0,2).join(" "))+'</em>' : sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
+                  return '<label class="pda-r2'+(dono?" atr":"")+'"><input type="checkbox" data-os="'+esc(key)+'" data-d="'+esc(dk)+'"><span class="h">'+(r.dataInicio ? r.dataInicio.toTimeString().slice(0,5) : "—")+'</span><span class="n">OS '+esc(r.numOS||"—")+'</span><span class="t">'+esc(titleCase(r.tipo||""))+'</span><span class="res '+(r._cls==="P"?"p":"")+'" title="'+(r._cls==="P" ? "Produtiva" : "Não produtiva")+'"><i class="pda-dot '+(r._cls==="P"?"p":"n")+'"></i>'+esc(titleCase(r.resultado||""))+'</span><span class="e">'+esc(r.endereco||r.bairro||"")+'</span>'+(r.nota ? '<button type="button" class="pda-nb'+(UI.pdaNotas?" on":"")+'" data-nota="'+esc(key)+'" title="Ver a nota da OS (coluna V)">'+IC('file','i-sm')+'Nota</button>' : '<span></span>')+'<span class="w">'+(dono ? IC('check','i-sm')+esc(titleCase(dono)) : (r._pdaPad && !sug[key] ? '<em class="pad" title="PDA compartilhado: conta para o dono até você ligar a outra pessoa">com '+esc(titleCase(r.equipe).split(" ").slice(0,2).join(" "))+'</em>' : sug[key] ? '<button type="button" class="pda-sug" data-sug="'+esc(key)+'" data-sn="'+esc(sug[key])+'" title="Nome encontrado na observação">Ligar a '+esc(titleCase(sug[key]).split(" ").slice(0,2).join(" "))+'?</button>' : '<em>sem dono</em>'))+'</span>'
                     + (r.nota ? '<span class="nt" data-nt="'+esc(key)+'"'+(UI.pdaNotas ? '' : ' hidden')+'><b>Nota</b>'+pdaMarca(r.nota, sug[key] || dono)+'</span>' : '')
                     + (r.obs ? '<span class="o">'+IC('file','i-sm')+pdaMarca(r.obs, sug[key] || dono)+'</span>' : '')+'</label>';
                 }).join("")
@@ -7314,6 +7344,9 @@ function renderPDA(){
   document.getElementById("pdaFP").onchange = function(e){ UI.pdaFiltroNome = e.target.value; UI.pdaLimite = 12; renderPDA(); };
   document.getElementById("pdaFM").onchange = function(e){ UI.pdaMes = e.target.value; UI.pdaLimite = 12; renderPDA(); };
   box.querySelectorAll("[data-fs]").forEach(function(b){ b.onclick = function(){ UI.pdaFiltro = b.dataset.fs; UI.pdaLimite = 12; renderPDA(); }; });
+  box.querySelectorAll("[data-fc]").forEach(function(b){ b.onclick = function(){ UI.pdaCls = b.dataset.fc; UI.pdaLimite = 12; renderPDA(); }; });
+  var ft = document.getElementById("pdaFT"); if (ft) ft.onchange = function(e){ UI.pdaTipo = e.target.value; UI.pdaLimite = 12; renderPDA(); };
+  var lf = document.getElementById("pdaLimpaF"); if (lf) lf.onclick = function(){ UI.pdaFiltroNome = "todos"; UI.pdaMes = "todos"; UI.pdaTipo = "todos"; UI.pdaCls = "todas"; UI.pdaBuscaOS = ""; UI.pdaFiltro = "pend"; UI.pdaLimite = 12; renderPDA(); };
   var bo = document.getElementById("pdaBO"); bo.addEventListener("input", debounce(function(){ UI.pdaBuscaOS = bo.value; renderPDA(); var b3 = document.getElementById("pdaBO"); b3.focus(); b3.setSelectionRange(b3.value.length, b3.value.length); }, 250));
   box.querySelectorAll(".pda-r2 .nt").forEach(function(t){ t.onclick = function(e){ e.preventDefault(); e.stopPropagation(); }; });
   box.querySelectorAll("[data-nota]").forEach(function(b){ b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); var t = box.querySelector('[data-nt="'+b.dataset.nota+'"]'); if (t){ t.hidden = !t.hidden; b.classList.toggle("on", !t.hidden); } }; });
