@@ -2759,6 +2759,9 @@ button.lid-sc:focus-visible{outline:2px solid var(--brand);}
 .t40-rl{display:flex;flex-direction:column;gap:8px;} .t40-rl div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:12.5px;} .t40-rl span{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .t40-rl u{height:7px;border-radius:99px;background:rgba(var(--ink),.08);overflow:hidden;} .t40-rl u i{display:block;height:100%;border-radius:99px;background:var(--ac);} .t40-rl b{text-align:right;color:var(--text-primary);}
 @media (max-width:1100px){ .t40-hero{grid-template-columns:1fr;} .t40-k{grid-template-columns:repeat(2,minmax(0,1fr));} }
 
+.nm-desl{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(229,72,77,.07);border:1px solid rgba(229,72,77,.22);font-size:12.5px;color:var(--text-secondary);}
+.nm-desl summary{cursor:pointer;display:flex;align-items:center;gap:6px;} .nm-desl summary svg{stroke:#e5484d;} .nm-desl b{color:var(--text-primary);}
+.nm-desl div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .nm-desl span{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-primary);} .nm-desl em{font-style:normal;color:var(--text-muted);font-size:11px;}
 /* PDA: filtros e passo a passo */
 .pda-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
 .pda-how > div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--ac-rgb),.07);border:1px solid rgba(var(--ac-rgb),.2);font-size:12.5px;color:var(--text-secondary);}
@@ -3490,7 +3493,7 @@ function resKey(resultado){ return upc(resultado) || "(vazio)"; }
    base efetiva e se o colaborador está inativo. Uma passada por versão de dados. */
 function ensurePrepared(){
   if (PREP_VER===DATA_VER) return;
-  var S = SET(), rules = S.resultRules, cb = S.colabBase, off = S.colabOff;
+  var S = SET(), rules = S.resultRules, cb = S.colabBase, off = S.colabOff, dsl = deslMapa();
   var byEmp = new Map();
   var recs = STATE.records;
   /* BASE DO COLABORADOR: cadastro em Colaboradores > região onde ele mais trabalhou
@@ -3518,7 +3521,7 @@ function ensurePrepared(){
     r._area = cb[r.equipe] || (pi && painelBaseNome(pi.base)) || home.get(r.equipe) || r.area || "";
     r._areaExec = r.area || "";
     r._areaU = upc(r._area);
-    r._off = !!off[r.equipe];
+    r._off = !!off[r.equipe] || (r.equipe in dsl && !(r._t < dsl[r.equipe]));
     var l = byEmp.get(r.equipe); if (!l){ l = []; byEmp.set(r.equipe, l); } l.push(r);
   }
   STATE._byEmp = byEmp;
@@ -3528,7 +3531,7 @@ function ensurePrepared(){
     if (d._t===undefined){ var dd = dayKeyToDate(d.day); d._t = dd ? dd.getTime() : NaN; }
     var pd = painelAtivo() ? painelInfo(d.equipe) : null;
     d._areaU = upc(cb[d.equipe] || (pd && painelBaseNome(pd.base)) || home.get(d.equipe) || d.area || "");
-    d._off = !!off[d.equipe];
+    d._off = !!off[d.equipe] || (d.equipe in dsl && !(d._t < dsl[d.equipe]));
   }
   PREP_VER = DATA_VER;
 }
@@ -3913,6 +3916,16 @@ function nomeScore(a, b){
 var PAINEL_BASES = { "ipiranga":"Ipiranga", "pinheiros":"Pinheiros", "santo-andre":"Santo André", "sao-mateus":"São Mateus" };
 function painelBaseNome(slug){ var k = String(slug||"").toLowerCase().trim(); return PAINEL_BASES[k] || (k ? k.split("-").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(" ") : ""); }
 function painelCfg(){ var S = SET(); if (!S.painel) S.painel = { lista:[], ativo:true }; return S.painel; }
+/* desligados no Painel de Controle: nome -> dia (ms) a partir do qual nada mais conta */
+function deslMapa(){
+  var p = painelCfg(), k = (p.em||"")+"|"+(p.deslig||[]).length;
+  if (p._dsK===k) return p._ds;
+  var m = {}; (p.deslig||[]).forEach(function(c){ var d = String(c.desde||"").split("-"); m[upc(c.nome)] = d.length===3 ? new Date(+d[0], +d[1]-1, +d[2]).getTime() : 0; });
+  Object.defineProperty(p, "_ds", { value:m, writable:true, configurable:true, enumerable:false });
+  Object.defineProperty(p, "_dsK", { value:k, writable:true, configurable:true, enumerable:false });
+  return m;
+}
+function ehDesligado(nome){ return upc(nome) in deslMapa(); }
 function painelAtivo(){ var p = painelCfg(); return !!(p.ativo && p.lista && p.lista.length); }
 function nomeMap(){ var S = SET(); if (!S.nomeMap) S.nomeMap = {}; return S.nomeMap; }
 function pdaNomes(){ var S = SET(); if (!Array.isArray(S.pdaNomes)) S.pdaNomes = []; return S.pdaNomes; }
@@ -4006,7 +4019,7 @@ function restaurarOS(chaves){
 function painelIdx(){
   var p = painelCfg();
   if (p._idx && p._idxN===(p.lista||[]).length && p._idxEm===p.em) return p._idx;
-  var idx = {}; (p.lista||[]).forEach(function(c){ var nm = upc(c.nome); idx[normKey(nm)] = nm; });
+  var idx = {}; (p.lista||[]).concat(p.deslig||[]).forEach(function(c){ var nm = upc(c.nome); idx[normKey(nm)] = nm; });
   Object.defineProperty(p, "_idx", { value:idx, writable:true, configurable:true, enumerable:false });
   Object.defineProperty(p, "_idxN", { value:(p.lista||[]).length, writable:true, configurable:true, enumerable:false });
   Object.defineProperty(p, "_idxEm", { value:p.em, writable:true, configurable:true, enumerable:false });
@@ -4015,7 +4028,7 @@ function painelIdx(){
 function painelInfo(nome){
   var p = painelCfg(), k = normKey(nome);
   if (!p._info || p._infoEm!==p.em){
-    var m = {}; (p.lista||[]).forEach(function(c){ m[normKey(c.nome)] = c; });
+    var m = {}; (p.lista||[]).concat(p.deslig||[]).forEach(function(c){ m[normKey(c.nome)] = c; });
     Object.defineProperty(p, "_info", { value:m, writable:true, configurable:true, enumerable:false });
     Object.defineProperty(p, "_infoEm", { value:p.em, writable:true, configurable:true, enumerable:false });
   }
@@ -4954,6 +4967,7 @@ function aplicarBackup(data){
 
 /* placeholder — as funções de render (seção 7+) são anexadas em app-ui.js */
 window.__APP__ = {
+  deslMapa: deslMapa, ehDesligado: ehDesligado,
   STATE: STATE, MESES: MESES, MESES_CURTO: MESES_CURTO, BASE_ORDER: BASE_ORDER,
   BASE_COLORS: BASE_COLORS, BASE_COLORS_HEX: BASE_COLORS_HEX,
   up: up, titleCase: titleCase, esc: esc, initials: initials, fmtInt: fmtInt, fmtPct: fmtPct, fracToHHMM: fracToHHMM,
@@ -6078,6 +6092,7 @@ function frotaPessoas(){
   A.distinctEmployees({}).forEach(function(n){ if (n.indexOf("PDA · ")!==0) set[up(n)] = 1; });
   (A.painelCfg().lista||[]).forEach(function(c){ set[up(c.nome)] = 1; });
   Object.keys(SETTINGS.colabBase || {}).forEach(function(n){ set[up(n)] = 1; });
+  var ds = A.deslMapa(); Object.keys(ds).forEach(function(n){ delete set[n]; });
   return Object.keys(set).sort(function(a,b){ return a.localeCompare(b, "pt-BR"); });
 }
 function frotaGrupo(f, tipo){
@@ -7021,15 +7036,39 @@ function painelBaixar(sessao, lembrar){
       var t = veic[c.veiculo_id] || ""; return { id:c.id||"", nome:String(c.nome).trim(), base:c.base||"", matricula:c.matricula||"", cargo:c.cargo||"", status:c.status||"", telefone:c.telefone||"", fotoPath:c.foto||"", veic: t==="carro"||t==="moto" ? t : "" };
     });
     if (!lista.length) throw new Error("Nenhum colaborador visível para este usuário no Painel.");
-    var p = A.painelCfg(); p.lista = lista; p.em = new Date().toISOString(); p.email = (sessao.user && sessao.user.email) || p.email || "";
+    var p = A.painelCfg();
+    /* desligados: saem da lista, param de contar a partir de hoje (ou da data já anotada) e perdem o acesso */
+    var hojeD = new Date(), hojeS = hojeD.getFullYear()+"-"+String(hojeD.getMonth()+1).padStart(2,"0")+"-"+String(hojeD.getDate()).padStart(2,"0");
+    var antes = {}; (p.deslig||[]).forEach(function(c){ antes[up(c.nome)] = c.desde; });
+    var desl = lista.filter(function(c){ return String(c.status||"").toLowerCase()==="desligado"; });
+    desl.forEach(function(c){ c.desde = antes[up(c.nome)] || hojeS; });
+    var novosDesl = desl.filter(function(c){ return !antes[up(c.nome)]; }).map(function(c){ return up(c.nome); });
+    lista = lista.filter(function(c){ return String(c.status||"").toLowerCase()!=="desligado"; });
+    p.lista = lista; p.deslig = desl; p.deslNovos = novosDesl; p.em = new Date().toISOString(); p.email = (sessao.user && sessao.user.email) || p.email || "";
     /* arrecadação semanal de cada funcionário (só o que a conta pode ver) */
     if (Array.isArray(res[2])){
-      p.arrec = res[2].map(function(r){ return { c:r.colaborador_id, b:r.base||"", s:String(r.semana||"").slice(0,10), v:+r.valor||0, t:r.situacao||"normal", d:r.dupla_com||null, m:r.mensal ? 1 : 0 }; });
+      var corte = {}; desl.forEach(function(c){ if (c.id) corte[c.id] = c.desde; });
+      p.arrec = res[2].filter(function(r){ var dc = corte[r.colaborador_id]; return !dc || String(r.semana||"").slice(0,10) < dc; }).map(function(r){ return { c:r.colaborador_id, b:r.base||"", s:String(r.semana||"").slice(0,10), v:+r.valor||0, t:r.situacao||"normal", d:r.dupla_com||null, m:r.mensal ? 1 : 0 }; });
       p.arrecEm = p.em;
     }
     if (p.ativo===undefined) p.ativo = true;
+    deslTiraAcesso();
     return painelBaixarFotos(tk, lista).catch(function(){}).then(function(){ return lista; });
   });
+}
+/* tira a chave do celular de quem foi desligado e apaga do Supabase (republica sem eles) */
+function deslTiraAcesso(){
+  var a = acessoCfg(), ds = A.deslMapa(), tirou = [];
+  Object.keys(a.codigos||{}).forEach(function(n){ if (up(n) in ds){ delete a.codigos[n]; tirou.push(n); } });
+  if (tirou.length) a.deslPend = true;
+  if (!a.deslPend) return;
+  saveSettings();
+  var ch = acessoSenha();
+  if (!ch){ A.toast(tirou.length ? tirou.length+" desligado(s) perderam a chave. Publique os acessos (com a senha de admin) para apagar do celular." : "Publique os acessos para apagar os desligados do celular.", "err"); return; }
+  var temQuem = Object.keys(a.codigos||{}).length;
+  (temQuem ? acessoPublicar(ch) : acessoRpc("admin_publicar", { chave:ch, linhas:[], limpar_ausentes:true, lote_final:true, codigos_ativos:[] }))
+    .then(function(){ a.deslPend = false; saveSettings(); if (tirou.length) A.toast("Acesso tirado de "+tirou.map(titleCase).join(", ")+" (desligado no Painel).", "ok"); })
+    .catch(function(err){ A.toast("Não deu para tirar o acesso dos desligados agora: "+err.message, "err"); });
 }
 function painelSincronizar(email, senha, lembrar){
   var ses = (email && senha) ? painelEntrar(email, senha) : painelRenovar();
@@ -7069,6 +7108,8 @@ function painelCardHtml(){
     + '</span></div>'
     + (on ? '<div class="toggle-pill '+(p.ativo!==false?"on":"")+'" id="nmAtivo" title="Quando ligado, só entram nos números os nomes que estão no Painel"><span class="dot"></span> Usar só quem está no Painel</div>' : '')
     + '</div>'
+    + ((p.deslig||[]).length ? '<details class="nm-desl"><summary>'+IC('x','i-sm')+' <b>'+fmtInt(p.deslig.length)+' desligado(s)</b> no Painel — fora das listas, sem acesso no celular e sem contar a partir do desligamento</summary><div>'
+        + p.deslig.slice().sort(function(x, y){ return (y.desde||"").localeCompare(x.desde||""); }).map(function(c){ return '<span>'+esc(titleCase(c.nome))+'<em>desde '+esc((c.desde||"").split("-").reverse().join("/"))+'</em></span>'; }).join("")+'</div></details>' : '')
     + '<div class="nm-login">'
       + (temRT ? '<button type="button" class="btn btn-primary" id="nmSync">'+IC('download','i-sm')+' Sincronizar agora</button><button type="button" class="btn btn-ghost" id="nmSair">Desconectar</button>' : '')
       + '<details'+(temRT ? '' : ' open')+'><summary>'+(temRT ? 'Entrar com outra conta' : 'Entrar com a conta do Painel')+'</summary>'
@@ -7443,6 +7484,7 @@ function acessoPessoas(){
   var lista = A.painelCfg().lista || [];
   if (lista.length) lista.forEach(function(c){ if (String(c.status||"ativo").toLowerCase()!=="desligado") set[up(c.nome)] = 1; });
   else A.distinctEmployees({}).forEach(function(n){ if (n.indexOf("PDA · ")!==0) set[up(n)] = 1; });
+  var ds = A.deslMapa(); Object.keys(ds).forEach(function(n){ delete set[n]; });
   return Object.keys(set).sort(function(a,b){ return a.localeCompare(b, "pt-BR"); });
 }
 /* números de uma pessoa, mês a mês — só dela, sem nomes de colegas */
@@ -8099,9 +8141,10 @@ function gestaoBind(){}
 function colabPessoas(){
   var set = {};
   var mz = A.mesclas();
+  var ds = A.deslMapa();
   A.allEmployees().forEach(function(n){ if (n.indexOf("PDA · ")!==0) set[up(n)] = 1; });
   (A.painelCfg().lista||[]).forEach(function(c){ set[up(c.nome)] = 1; });
-  return Object.keys(set).filter(function(n){ return !mz[n]; });
+  return Object.keys(set).filter(function(n){ return !mz[n] && !(n in ds); });
 }
 /* ---------- Mesclar perfis duplicados ---------- */
 function mesclarAplicar(dups, principal){
@@ -8506,10 +8549,10 @@ var AR_SIT_N = { normal:"Normal", dupla:"Em dupla", sem_pos:"Sem POS" };
 function arRows(){ var p = A.painelCfg(); return p.arrec || []; }
 function arModo(){ return SETTINGS.arDupla==="divide" ? "divide" : "pos"; }
 function arNomes(){
-  var p = A.painelCfg(), k = (p.em||"")+"|"+(p.lista||[]).length+"|"+Object.keys(A.mesclas()).length;
+  var p = A.painelCfg(), k = (p.em||"")+"|"+(p.lista||[]).length+"|"+(p.deslig||[]).length+"|"+Object.keys(A.mesclas()).length;
   if (AR_CACHE.nk===k) return AR_CACHE.nm;
   var nm = {}; (p.lista||[]).forEach(function(c){ if (c.id) nm[c.id] = c; });
-  (p.arrecEx||[]).forEach(function(c){ if (c.id && !nm[c.id]) nm[c.id] = c; });
+  (p.arrecEx||[]).concat(p.deslig||[]).forEach(function(c){ if (c.id && !nm[c.id]) nm[c.id] = c; });
   AR_CACHE.nk = k; AR_CACHE.nm = nm; return nm;
 }
 function arPessoa(cid){ var c = arNomes()[cid]; if (!c) return null; return up(A.mesclaFinal(up(c.nome))); }
